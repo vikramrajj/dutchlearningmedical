@@ -168,6 +168,13 @@
                             </svg>
                             Sprek Examen
                         </button>
+                        <button class="mode-btn" id="modeConversations" data-mode="conversations">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            Conversations
+                        </button>
                         <button class="mode-btn" id="modeDerdeRonde" data-mode="derderonde">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2.5">
@@ -533,6 +540,60 @@
                     </svg>
                 </button>
                 <button id="vulinNextBtn" class="btn btn-primary">Next</button>
+            </div>
+        </section>
+
+        <!-- ===================== MEDICAL CONVERSATIONS MODE ===================== -->
+        <section class="conversations-section hidden" id="conversationsSection">
+            <div class="spelling-card">
+                <div class="spelling-card-header">
+                    <span class="category-tag" id="convTitle">Nurse-Patient Daily Check-in</span>
+                    <button class="speak-btn text-blue-muted" id="speakBtnConv" title="Hear line in Dutch">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="conv-meta-row">
+                    <span class="conv-badge" id="convSetting">Hospital, morning rounds</span>
+                    <span class="conv-badge" id="convLevel">A2–B1</span>
+                    <span class="conv-badge" id="convVocab">bloeddruk, nachtrust, ontbijt</span>
+                </div>
+
+                <!-- Progress: scenario X / Y -->
+                <div class="conv-progress-bar">
+                    <div class="conv-progress-text">Scenario <span id="convCurrent">1</span> / <span id="convTotal">15</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="convProgressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Exchange counter -->
+                <div class="conv-exchange-counter" id="convExchangeCounter">Exchange 1 / 8</div>
+
+                <!-- Conversation dialogue area -->
+                <div class="conv-dialogue" id="convDialogue">
+                    <!-- Dynamically filled -->
+                </div>
+
+                <!-- Controls: Prev/Next exchange, Prev/Next scenario -->
+                <div class="conv-controls">
+                    <div class="conv-exchange-nav">
+                        <button class="btn btn-secondary" id="convPrevExchange">← Prev Exchange</button>
+                        <button class="btn btn-primary" id="convNextExchange">Next Exchange →</button>
+                    </div>
+                    <div class="conv-scenario-nav">
+                        <button class="btn btn-secondary" id="convPrevScenario">← Prev Scenario</button>
+                        <span class="conv-scenario-indicator">
+                            <select id="convScenarioSelect"></select>
+                        </span>
+                        <button class="btn btn-primary" id="convNextScenario">Next Scenario →</button>
+                    </div>
+                </div>
             </div>
         </section>
 

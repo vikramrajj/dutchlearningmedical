@@ -1,0 +1,19 @@
+{
+  "scenarios": {
+    "01-nurse-patient-daily-checkin": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "02-nurse-elderly-care-home-morning": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "03-doctor-patient-symptoms": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "04-nurse-patient-vitals-check": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "05-nurse-elderly-medication-reminder": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "06-nurse-patient-post-surgery": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "07-nurse-elderly-mobility-fall-risk": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "08-doctor-patient-diagnosis-explanation": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "09-nurse-patient-pain-assessment": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "10-nurse-elderly-meal-and-medication": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "11-nurse-patient-discharge-instructions": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "12-nurse-elderly-night-check": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "13-doctor-patient-lab-results": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "14-nurse-patient-admission-intake": {"status": "done", "completed": "2026-07-04T12:00:00Z"},
+    "15-nurse-elderly-family-visit-update": {"status": "done", "completed": "2026-07-04T12:00:00Z"}
+  }
+}

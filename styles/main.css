@@ -2613,6 +2613,153 @@ details[open]>.type-toggle-btn .chevron-icon {
     white-space: nowrap;
 }
 
+/* ===================== MEDICAL CONVERSATIONS MODE ===================== */
+
+.conversations-section {
+    width: 100%;
+    max-width: 780px;
+}
+
+.conv-meta-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.conv-badge {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--primary);
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.conv-progress-bar {
+    margin-bottom: 1rem;
+}
+
+.conv-progress-text {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+}
+
+.conv-exchange-counter {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.conv-dialogue {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.conv-exchange-pair {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    animation: fadeSlideUp 0.3s ease;
+}
+
+.conv-speaker-line {
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+}
+
+.conv-speaker-line:last-child {
+    border-bottom: none;
+}
+
+.conv-speaker-line.speaker1 {
+    background: rgba(59, 130, 246, 0.03);
+}
+
+.conv-speaker-line.speaker2 {
+    background: rgba(239, 68, 68, 0.03);
+}
+
+.conv-speaker-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.25rem;
+}
+
+.conv-speaker-line.speaker1 .conv-speaker-label {
+    color: var(--primary);
+}
+
+.conv-speaker-line.speaker2 .conv-speaker-label {
+    color: var(--danger);
+}
+
+.conv-dutch-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.5;
+    margin-bottom: 0.2rem;
+}
+
+.conv-english-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.conv-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+.conv-exchange-nav {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.conv-scenario-nav {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.conv-scenario-indicator select {
+    padding: 0.5rem 0.75rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    min-width: 220px;
+}
+
+.conv-scenario-indicator select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+@media (max-width: 640px) {
+    .conv-scenario-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+
 .kns-source-btn:hover {
     color: #334155;
     background: #e2e8f0;

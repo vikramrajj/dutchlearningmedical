@@ -4,6 +4,8 @@ import { knsData } from './knsData.js';
 import { oefenexamensData } from './oefenexamensData.js';
 import { speakingExamData } from './speakingExamData.js';
 import { derdeRondeVulinData } from './derdeRondeVulinData.js';
+import { medicalVulinData } from './medicalVulinData.js';
+import { conversationsData } from './conversationsData.js';
 
 
 class FlashcardGame {
@@ -545,6 +547,28 @@ class FlashcardGame {
         this.drHintShown = false;
         this.drAnswerInputs = [];
 
+        // DOM — Conversations mode
+        this.modeConversations = document.getElementById('modeConversations');
+        this.conversationsSection = document.getElementById('conversationsSection');
+        this.convTitle = document.getElementById('convTitle');
+        this.convSetting = document.getElementById('convSetting');
+        this.convLevel = document.getElementById('convLevel');
+        this.convVocab = document.getElementById('convVocab');
+        this.convCurrent = document.getElementById('convCurrent');
+        this.convTotal = document.getElementById('convTotal');
+        this.convProgressFill = document.getElementById('convProgressFill');
+        this.convExchangeCounter = document.getElementById('convExchangeCounter');
+        this.convDialogue = document.getElementById('convDialogue');
+        this.convPrevExchange = document.getElementById('convPrevExchange');
+        this.convNextExchange = document.getElementById('convNextExchange');
+        this.convPrevScenario = document.getElementById('convPrevScenario');
+        this.convNextScenario = document.getElementById('convNextScenario');
+        this.convScenarioSelect = document.getElementById('convScenarioSelect');
+        this.speakBtnConv = document.getElementById('speakBtnConv');
+        this.convScenarioKeys = Object.keys(conversationsData).sort();
+        this.convCurrentScenario = this.convScenarioKeys[0];
+        this.convCurrentExchange = 0;
+
         // DOM — writing mode
         this.modeWriting = document.getElementById('modeWriting');
         this.writingSection = document.getElementById('writingSection');
@@ -712,6 +736,7 @@ class FlashcardGame {
         // ---- Speaking Exam events ----
         this.modeSpeakingExam.addEventListener('click', () => this.switchMode('speakingexam'));
         this.modeDerdeRonde.addEventListener('click', () => this.switchMode('derderonde'));
+        this.modeConversations.addEventListener('click', () => this.switchMode('conversations'));
         this.seStartFullExamBtn.addEventListener('click', () => this.startSpeakingExam('full'));
         this.seBackToTopics.addEventListener('click', () => this.showSpeakingExamTopics());
         this.seMicBtn.addEventListener('click', () => this.toggleSpeakingExamRecording());
@@ -854,6 +879,145 @@ class FlashcardGame {
     }
 
     // ============================================================
+    //  MEDICAL CONVERSATIONS MODE
+    // ============================================================
+    initConversations() {
+        // Build scenario selector
+        this.convScenarioSelect.innerHTML = '';
+        this.convScenarioKeys.forEach((key, index) => {
+            const scenario = conversationsData[key];
+            const option = document.createElement('option');
+            option.value = key;
+            option.textContent = `${index + 1}. ${scenario.title}`;
+            this.convScenarioSelect.appendChild(option);
+        });
+
+        this.convTotal.textContent = this.convScenarioKeys.length;
+        this.convScenarioSelect.value = this.convCurrentScenario;
+
+        this.convScenarioSelect.addEventListener('change', () => {
+            this.convCurrentScenario = this.convScenarioSelect.value;
+            this.convCurrentExchange = 0;
+            this.renderConversation();
+        });
+
+        this.convPrevScenario.addEventListener('click', () => {
+            const idx = this.convScenarioKeys.indexOf(this.convCurrentScenario);
+            if (idx > 0) {
+                this.convCurrentScenario = this.convScenarioKeys[idx - 1];
+                this.convCurrentExchange = 0;
+                this.convScenarioSelect.value = this.convCurrentScenario;
+                this.renderConversation();
+            }
+        });
+
+        this.convNextScenario.addEventListener('click', () => {
+            const idx = this.convScenarioKeys.indexOf(this.convCurrentScenario);
+            if (idx < this.convScenarioKeys.length - 1) {
+                this.convCurrentScenario = this.convScenarioKeys[idx + 1];
+                this.convCurrentExchange = 0;
+                this.convScenarioSelect.value = this.convCurrentScenario;
+                this.renderConversation();
+            }
+        });
+
+        this.convPrevExchange.addEventListener('click', () => {
+            if (this.convCurrentExchange > 0) {
+                this.convCurrentExchange--;
+                this.renderConversation();
+            }
+        });
+
+        this.convNextExchange.addEventListener('click', () => {
+            const scenario = conversationsData[this.convCurrentScenario];
+            if (scenario && this.convCurrentExchange < scenario.exchanges.length - 1) {
+                this.convCurrentExchange++;
+                this.renderConversation();
+            }
+        });
+
+        this.speakBtnConv.addEventListener('click', () => this.speakConversationLine());
+
+        this.renderConversation();
+    }
+
+    renderConversation() {
+        const scenario = conversationsData[this.convCurrentScenario];
+        if (!scenario) return;
+
+        const idx = this.convScenarioKeys.indexOf(this.convCurrentScenario);
+        this.convCurrent.textContent = idx + 1;
+        this.convProgressFill.style.width = `${((idx + 1) / this.convScenarioKeys.length) * 100}%`;
+
+        this.convTitle.textContent = scenario.title;
+        this.convSetting.textContent = scenario.setting;
+        this.convLevel.textContent = scenario.level;
+        this.convVocab.textContent = scenario.focusVocabulary || '';
+
+        const totalExchanges = scenario.exchanges.length;
+        this.convExchangeCounter.textContent = `Exchange ${this.convCurrentExchange + 1} / ${totalExchanges}`;
+
+        // Render current exchange pair
+        const exchange = scenario.exchanges[this.convCurrentExchange];
+        if (!exchange) return;
+
+        this.convDialogue.innerHTML = '';
+
+        // Render all exchanges up to and including current one (show history)
+        for (let i = 0; i <= this.convCurrentExchange; i++) {
+            const ex = scenario.exchanges[i];
+            const pair = document.createElement('div');
+            pair.className = 'conv-exchange-pair';
+
+            // Speaker 1
+            const s1Line = document.createElement('div');
+            s1Line.className = 'conv-speaker-line speaker1';
+            s1Line.innerHTML = `
+                <div class="conv-speaker-label">${ex.speaker1.label}</div>
+                <div class="conv-dutch-text">${ex.speaker1.dutch}</div>
+                <div class="conv-english-text">${ex.speaker1.english}</div>
+            `;
+            pair.appendChild(s1Line);
+
+            // Speaker 2
+            const s2Line = document.createElement('div');
+            s2Line.className = 'conv-speaker-line speaker2';
+            s2Line.innerHTML = `
+                <div class="conv-speaker-label">${ex.speaker2.label}</div>
+                <div class="conv-dutch-text">${ex.speaker2.dutch}</div>
+                <div class="conv-english-text">${ex.speaker2.english}</div>
+            `;
+            pair.appendChild(s2Line);
+
+            this.convDialogue.appendChild(pair);
+        }
+
+        // Disable/enable nav buttons
+        this.convPrevExchange.disabled = this.convCurrentExchange === 0;
+        this.convNextExchange.disabled = this.convCurrentExchange >= totalExchanges - 1;
+        this.convPrevScenario.disabled = idx === 0;
+        this.convNextScenario.disabled = idx >= this.convScenarioKeys.length - 1;
+    }
+
+    speakConversationLine() {
+        const scenario = conversationsData[this.convCurrentScenario];
+        if (!scenario) return;
+        const exchange = scenario.exchanges[this.convCurrentExchange];
+        if (!exchange) return;
+
+        // Speak the last Speaker 2's Dutch line (most recently revealed)
+        const text = exchange.speaker2.dutch || exchange.speaker1.dutch;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'nl-NL';
+        utterance.rate = 0.85;
+        const voices = window.speechSynthesis.getVoices();
+        const nlVoice = voices.find(v => v.lang.startsWith('nl'));
+        if (nlVoice) utterance.voice = nlVoice;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // ============================================================
     //  MODE SWITCHING
     // ============================================================
     switchMode(newMode) {
@@ -868,6 +1032,8 @@ class FlashcardGame {
         this.modePicWrite.classList.toggle('active', newMode === 'picwriting');
         this.modeKnsQuiz.classList.toggle('active', newMode === 'knsquiz');
         this.modeSpeakingExam.classList.toggle('active', newMode === 'speakingexam');
+        this.modeDerdeRonde.classList.toggle('active', newMode === 'derderonde');
+        this.modeConversations.classList.toggle('active', newMode === 'conversations');
 
         this.flashcardSection.classList.toggle('hidden', newMode !== 'flashcard');
         this.spellingSection.classList.toggle('hidden', newMode !== 'spelling');
@@ -879,6 +1045,7 @@ class FlashcardGame {
         this.knsQuizSection.classList.toggle('hidden', newMode !== 'knsquiz');
         this.speakingExamSection.classList.toggle('hidden', newMode !== 'speakingexam');
         this.derdeRondeSection.classList.toggle('hidden', newMode !== 'derderonde');
+        this.conversationsSection.classList.toggle('hidden', newMode !== 'conversations');
 
         if (newMode === 'knsquiz') {
             this.initKnsTopics();
@@ -890,6 +1057,10 @@ class FlashcardGame {
 
         if (newMode === 'derderonde') {
             this.initDerdeRonde();
+        }
+
+        if (newMode === 'conversations') {
+            this.initConversations();
         }
 
         // Reset state for new mode
@@ -947,8 +1118,9 @@ class FlashcardGame {
         this.modePicWrite.style.display = (newDomain === 'general') ? '' : 'none';
         this.modeKnsQuiz.style.display = (newDomain === 'general') ? '' : 'none';
         this.modeSpeakingExam.style.display = (newDomain === 'general') ? '' : 'none';
-        // Derde Ronde is Medical-only
+        // Derde Ronde + Conversations are Medical-only
         this.modeDerdeRonde.style.display = (newDomain === 'medical') ? '' : 'none';
+        this.modeConversations.style.display = (newDomain === 'medical') ? '' : 'none';
 
         // If switching away from General while in specialized modes, fall back to writing or flashcard
         if (newDomain === 'medical') {
@@ -966,9 +1138,9 @@ class FlashcardGame {
             }
         }
 
-        // If switching away from Medical while in Derde Ronde, fall back to flashcard
+        // If switching away from Medical while in Derde Ronde or Conversations, fall back to flashcard
         if (newDomain === 'general') {
-            if (this.mode === 'derderonde') {
+            if (this.mode === 'derderonde' || this.mode === 'conversations') {
                 this.switchMode('flashcard');
                 return;
             }
@@ -1788,18 +1960,23 @@ class FlashcardGame {
     // ============================================================
     //  DERDE RONDE MODE
     // ============================================================
+    drData() {
+        return this.domain === 'medical' ? medicalVulinData : derdeRondeVulinData;
+    }
+
     initDerdeRonde() {
         this.loadDrProgress();
+        const data = this.drData();
 
         // Build chapter buttons in numerical order
         this.drChapterButtons.innerHTML = '';
-        const chapters = Object.keys(derdeRondeVulinData).sort((a, b) => {
+        const chapters = Object.keys(data).sort((a, b) => {
             const na = parseInt(a.split('_')[1]);
             const nb = parseInt(b.split('_')[1]);
             return na - nb;
         });
         chapters.forEach(chKey => {
-            const ch = derdeRondeVulinData[chKey];
+            const ch = data[chKey];
             const progress = this.getDrChapterProgress(chKey, ch.exercises.length);
             const btn = document.createElement('button');
             btn.className = 'dr-chapter-btn';
@@ -1822,7 +1999,7 @@ class FlashcardGame {
 
         // Load first chapter
         this.drCurrentChapter = chapters[0];
-        const firstCh = derdeRondeVulinData[this.drCurrentChapter];
+        const firstCh = this.drData()[this.drCurrentChapter];
         this.drExercises = [...firstCh.exercises];
         this.drCurrentIndex = 0;
         this.drStats = { correct: 0, wrong: 0 };
@@ -1832,9 +2009,10 @@ class FlashcardGame {
     }
 
     updateDrChapterButtons() {
+        const data = this.drData();
         this.drChapterButtons.querySelectorAll('.dr-chapter-btn').forEach(btn => {
             const chKey = btn.dataset.chapter;
-            const ch = derdeRondeVulinData[chKey];
+            const ch = data[chKey];
             const progress = this.getDrChapterProgress(chKey, ch?.exercises?.length || 0);
             btn.classList.toggle('active', chKey === this.drCurrentChapter);
             btn.classList.toggle('has-progress', progress.completed > 0);
@@ -1843,7 +2021,7 @@ class FlashcardGame {
                 meta.textContent = `${progress.completed}/${progress.total} done`;
             }
         });
-        const ch = derdeRondeVulinData[this.drCurrentChapter];
+        const ch = data[this.drCurrentChapter];
         this.drChapterLabel.textContent = ch ? `${ch.title} — Derde Ronde` : 'Derde Ronde';
         this.updateDrProgressUI();
     }
@@ -2023,10 +2201,12 @@ class FlashcardGame {
     }
 
     updateDrProgressUI() {
-        const currentChapter = this.drCurrentChapter || 'chapter_8';
-        const chapter = derdeRondeVulinData[currentChapter];
+        const data = this.drData();
+        const keys = Object.keys(data);
+        const currentChapter = this.drCurrentChapter || (keys.length > 0 ? keys[0] : 'chapter_8');
+        const chapter = data[currentChapter];
         const chapterProgress = this.getDrChapterProgress(currentChapter, chapter?.exercises?.length || 0);
-        const overallTotal = Object.values(derdeRondeVulinData).reduce((sum, item) => sum + (item.exercises?.length || 0), 0);
+        const overallTotal = Object.values(data).reduce((sum, item) => sum + (item.exercises?.length || 0), 0);
         const overallCompleted = this.getOverallDrCompletedCount();
 
         if (this.drQuestionCounter) {
@@ -2042,7 +2222,7 @@ class FlashcardGame {
 
         this.drChapterButtons.querySelectorAll('.dr-chapter-btn').forEach(btn => {
             const chKey = btn.dataset.chapter;
-            const chData = derdeRondeVulinData[chKey];
+            const chData = data[chKey];
             const progress = this.getDrChapterProgress(chKey, chData?.exercises?.length || 0);
             btn.classList.toggle('has-progress', progress.completed > 0);
             const meta = btn.querySelector('.dr-chapter-btn-meta');
