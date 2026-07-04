@@ -564,6 +564,12 @@
                     <span class="conv-badge" id="convVocab">bloeddruk, nachtrust, ontbijt</span>
                 </div>
 
+                <!-- Study / Practice toggle -->
+                <div class="conv-mode-toggle">
+                    <button class="conv-mode-btn active" id="convModeStudy" data-mode="study">📖 Study</button>
+                    <button class="conv-mode-btn" id="convModePractice" data-mode="practice">✍️ Fill-in-the-Blank</button>
+                </div>
+
                 <!-- Progress: scenario X / Y -->
                 <div class="conv-progress-bar">
                     <div class="conv-progress-text">Scenario <span id="convCurrent">1</span> / <span id="convTotal">15</span></div>
@@ -580,7 +586,18 @@
                     <!-- Dynamically filled -->
                 </div>
 
-                <!-- Controls: Prev/Next exchange, Prev/Next scenario -->
+                <!-- Check button (Practice mode only) -->
+                <div class="conv-check-row hidden" id="convCheckRow">
+                    <button class="btn btn-primary" id="convCheckBtn">Check Answers ✓</button>
+                </div>
+
+                <!-- Feedback -->
+                <div class="conv-feedback hidden" id="convFeedback">
+                    <span id="convFeedbackIcon"></span>
+                    <span id="convFeedbackMessage"></span>
+                </div>
+
+                <!-- Controls -->
                 <div class="conv-controls">
                     <div class="conv-exchange-nav">
                         <button class="btn btn-secondary" id="convPrevExchange">← Prev Exchange</button>

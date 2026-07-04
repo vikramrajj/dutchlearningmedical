@@ -565,9 +565,17 @@ class FlashcardGame {
         this.convNextScenario = document.getElementById('convNextScenario');
         this.convScenarioSelect = document.getElementById('convScenarioSelect');
         this.speakBtnConv = document.getElementById('speakBtnConv');
+        this.convModeStudy = document.getElementById('convModeStudy');
+        this.convModePractice = document.getElementById('convModePractice');
+        this.convCheckRow = document.getElementById('convCheckRow');
+        this.convCheckBtn = document.getElementById('convCheckBtn');
+        this.convFeedback = document.getElementById('convFeedback');
+        this.convFeedbackIcon = document.getElementById('convFeedbackIcon');
+        this.convFeedbackMessage = document.getElementById('convFeedbackMessage');
         this.convScenarioKeys = Object.keys(conversationsData).sort();
         this.convCurrentScenario = this.convScenarioKeys[0];
         this.convCurrentExchange = 0;
+        this.convMode = 'study'; // 'study' | 'practice'
 
         // DOM — writing mode
         this.modeWriting = document.getElementById('modeWriting');
@@ -895,6 +903,10 @@ class FlashcardGame {
         this.convTotal.textContent = this.convScenarioKeys.length;
         this.convScenarioSelect.value = this.convCurrentScenario;
 
+        // Mode toggle
+        this.convModeStudy.addEventListener('click', () => this.setConvMode('study'));
+        this.convModePractice.addEventListener('click', () => this.setConvMode('practice'));
+
         this.convScenarioSelect.addEventListener('change', () => {
             this.convCurrentScenario = this.convScenarioSelect.value;
             this.convCurrentExchange = 0;
@@ -936,8 +948,22 @@ class FlashcardGame {
             }
         });
 
+        this.convCheckBtn.addEventListener('click', () => this.checkConversationAnswers());
         this.speakBtnConv.addEventListener('click', () => this.speakConversationLine());
 
+        this.setConvMode(this.convMode);
+        this.renderConversation();
+    }
+
+    setConvMode(mode) {
+        this.convMode = mode;
+        this.convModeStudy.classList.toggle('active', mode === 'study');
+        this.convModePractice.classList.toggle('active', mode === 'practice');
+        this.convCheckRow.classList.toggle('hidden', mode !== 'practice');
+        this.convFeedback.classList.add('hidden');
+        if (mode === 'practice') {
+            this.convExchangeCounter.textContent = `Fill the blanks — Exchange ${this.convCurrentExchange + 1}`;
+        }
         this.renderConversation();
     }
 
@@ -955,38 +981,38 @@ class FlashcardGame {
         this.convVocab.textContent = scenario.focusVocabulary || '';
 
         const totalExchanges = scenario.exchanges.length;
-        this.convExchangeCounter.textContent = `Exchange ${this.convCurrentExchange + 1} / ${totalExchanges}`;
+        if (this.convMode === 'study') {
+            this.convExchangeCounter.textContent = `Exchange ${this.convCurrentExchange + 1} / ${totalExchanges}`;
+        } else {
+            this.convExchangeCounter.textContent = `Fill the blanks — Exchange ${this.convCurrentExchange + 1} / ${totalExchanges}`;
+        }
 
-        // Render current exchange pair
         const exchange = scenario.exchanges[this.convCurrentExchange];
         if (!exchange) return;
 
         this.convDialogue.innerHTML = '';
+        this.convFeedback.classList.add('hidden');
 
-        // Render all exchanges up to and including current one (show history)
+        // Show all history exchanges (clean) + current exchange with inline blanks
         for (let i = 0; i <= this.convCurrentExchange; i++) {
             const ex = scenario.exchanges[i];
+            const oneSpeaker = (i < this.convCurrentExchange || this.convMode === 'study');
+
             const pair = document.createElement('div');
             pair.className = 'conv-exchange-pair';
 
             // Speaker 1
             const s1Line = document.createElement('div');
             s1Line.className = 'conv-speaker-line speaker1';
-            s1Line.innerHTML = `
-                <div class="conv-speaker-label">${ex.speaker1.label}</div>
-                <div class="conv-dutch-text">${ex.speaker1.dutch}</div>
-                <div class="conv-english-text">${ex.speaker1.english}</div>
-            `;
+            const s1Html = oneSpeaker ? this._buildStudyLine(ex.speaker1) : this._buildPracticeLine(ex.speaker1, 's1');
+            s1Line.innerHTML = s1Html;
             pair.appendChild(s1Line);
 
             // Speaker 2
             const s2Line = document.createElement('div');
             s2Line.className = 'conv-speaker-line speaker2';
-            s2Line.innerHTML = `
-                <div class="conv-speaker-label">${ex.speaker2.label}</div>
-                <div class="conv-dutch-text">${ex.speaker2.dutch}</div>
-                <div class="conv-english-text">${ex.speaker2.english}</div>
-            `;
+            const s2Html = oneSpeaker ? this._buildStudyLine(ex.speaker2) : this._buildPracticeLine(ex.speaker2, 's2');
+            s2Line.innerHTML = s2Html;
             pair.appendChild(s2Line);
 
             this.convDialogue.appendChild(pair);
@@ -999,14 +1025,87 @@ class FlashcardGame {
         this.convNextScenario.disabled = idx >= this.convScenarioKeys.length - 1;
     }
 
+    _buildStudyLine(speaker) {
+        return `
+            <div class="conv-speaker-label">${speaker.label}</div>
+            <div class="conv-dutch-text">${speaker.dutch}</div>
+            <div class="conv-english-text">${speaker.english}</div>
+        `;
+    }
+
+    _buildPracticeLine(speaker, prefix) {
+        if (!speaker.blanked || !speaker.answers || speaker.answers.length === 0) {
+            return `
+                <div class="conv-speaker-label">${speaker.label}</div>
+                <div class="conv-dutch-text">${speaker.dutch}</div>
+                <div class="conv-english-text">${speaker.english}</div>
+            `;
+        }
+
+        // Replace __________ with input elements, add hints below
+        const parts = speaker.blanked.split('__________');
+        let html = '';
+        for (let i = 0; i < parts.length - 1; i++) {
+            html += this._escapeHtml(parts[i]);
+            html += `<input type="text" class="conv-blank-input" data-answer="${this._escapeHtml(speaker.answers[i] || '')}" data-index="${i}" data-prefix="${prefix}" placeholder="...">`;
+        }
+        html += this._escapeHtml(parts[parts.length - 1]);
+
+        const hints = speaker.hints.map((h, i) => `<span class="conv-blank-hint">${h}</span>`).join(' ');
+
+        return `
+            <div class="conv-speaker-label">${speaker.label}</div>
+            <div class="conv-dutch-text">${html}</div>
+            <div class="conv-english-text">${speaker.english}</div>
+            <div class="conv-blank-hint">${hints}</div>
+        `;
+    }
+
+    _escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    checkConversationAnswers() {
+        const inputs = this.convDialogue.querySelectorAll('.conv-blank-input');
+        let allCorrect = 0;
+        let total = inputs.length;
+
+        inputs.forEach(input => {
+            const expected = input.dataset.answer.toLowerCase().trim();
+            const given = input.value.toLowerCase().trim();
+            input.disabled = true;
+            if (given === expected) {
+                input.classList.add('correct');
+                allCorrect++;
+            } else {
+                input.classList.add('wrong');
+                // Show the correct answer in the input
+                input.value = input.dataset.answer;
+                input.classList.add('correct-show');
+            }
+        });
+
+        this.convFeedback.classList.remove('hidden');
+        if (allCorrect === total && total > 0) {
+            this.convFeedbackIcon.innerHTML = '✅';
+            this.convFeedbackMessage.innerHTML = `<span class="correct">Correct! All ${total} blanks filled.</span>`;
+        } else if (total > 0) {
+            this.convFeedbackIcon.innerHTML = '❌';
+            this.convFeedbackMessage.innerHTML = `<span class="wrong">${allCorrect}/${total} correct. Try again!</span>`;
+        } else {
+            this.convFeedbackIcon.innerHTML = '💡';
+            this.convFeedbackMessage.innerHTML = 'No blanks to fill in this exchange.';
+        }
+    }
+
     speakConversationLine() {
         const scenario = conversationsData[this.convCurrentScenario];
         if (!scenario) return;
         const exchange = scenario.exchanges[this.convCurrentExchange];
         if (!exchange) return;
 
-        // Speak the last Speaker 2's Dutch line (most recently revealed)
-        const text = exchange.speaker2.dutch || exchange.speaker1.dutch;
+        // Speak the full Dutch of the current exchange
+        const text = exchange.speaker1.dutch + ' ' + exchange.speaker2.dutch;
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = 'nl-NL';
