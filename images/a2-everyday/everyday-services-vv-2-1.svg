@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Kapotte lantaarnpaal in donkere straat</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="145" fill="#1e293b"/>
+  <rect y="145" width="320" height="75" fill="#475569"/><line x1="160" y1="45" x2="160" y2="170" stroke="#94a3b8" stroke-width="6"/><line x1="160" y1="45" x2="198" y2="45" stroke="#94a3b8" stroke-width="5"/><circle cx="198" cy="54" r="10" fill="#334155" stroke="#64748b" stroke-width="2"/><line x1="190" y1="46" x2="206" y2="62" stroke="#ef4444" stroke-width="3"/>
+</svg>

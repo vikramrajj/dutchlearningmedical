@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <clipPath id="cardClip"><rect x="4" y="4" width="312" height="232" rx="16"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+<rect x="4" y="4" width="312" height="160" fill="#e0f2fe"/>
+    <rect x="4" y="164" width="312" height="72" fill="#86efac"/>
+    <circle cx="265" cy="42" r="18" fill="#fde047"/>
+    <circle cx="265" cy="42" r="24" fill="#fde047" opacity="0.25"/>
+    <rect x="32" y="146" width="8" height="22" fill="#92400e"/>
+    <circle cx="36" cy="136" r="22" fill="#22c55e"/>
+    <circle cx="29" cy="132" r="14" fill="#4ade80" opacity="0.7"/>
+    <rect x="78" y="152" width="8" height="16" fill="#92400e"/>
+    <circle cx="82" cy="142" r="17" fill="#22c55e"/>
+    <circle cx="75" cy="138" r="11" fill="#4ade80" opacity="0.7"/>
+    <rect x="278" y="148" width="8" height="20" fill="#92400e"/>
+    <circle cx="282" cy="138" r="20" fill="#22c55e"/>
+    <circle cx="275" cy="134" r="13" fill="#4ade80" opacity="0.7"/>
+    <path d="M4 214 Q160 182 316 210 L316 236 L4 236Z" fill="#fca5a5" opacity="0.85"/>
+<g transform="translate(152,134)">
+    <circle cx="-26" cy="48" r="16" fill="none" stroke="#334155" stroke-width="3.5"/>
+    <circle cx="28" cy="48" r="16" fill="none" stroke="#334155" stroke-width="3.5"/>
+    <path d="M-26 48 L-2 48 L12 24 L-12 24 Z" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round"/>
+    <line x1="28" y1="48" x2="12" y2="18" stroke="#475569" stroke-width="3.5"/>
+    <line x1="6" y1="16" x2="18" y2="16" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-16" y1="18" x2="-6" y2="18" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+    <rect x="18" y="16" width="16" height="14" rx="2" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+    <rect x="20" y="9" width="12" height="9" rx="1" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="24" y="11" width="4" height="5" fill="#16a34a"/>
+    <circle cx="-4" cy="-10" r="10" fill="#f4c7a1"/>
+    <path d="M-14 -12 Q-14 -22 -4 -22 Q6 -22 6 -12 Q0 -16 -14 -12Z" fill="#cbd5e1"/>
+    <circle cx="0" cy="-10" r="1.4" fill="#0f172a"/>
+    <path d="M-10 2 L4 2 L0 26 L-12 26 Z" fill="#0284c7"/>
+    <line x1="2" y1="6" x2="15" y2="16" stroke="#0284c7" stroke-width="5.5" stroke-linecap="round"/>
+    <line x1="-6" y1="26" x2="-2" y2="48" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

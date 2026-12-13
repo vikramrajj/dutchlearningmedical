@@ -3,6 +3,23 @@ import { generalVocab } from './generalData.js';
 import { knsData } from './knsData.js';
 import { oefenexamensData } from './oefenexamensData.js';
 import { speakingExamData } from './speakingExamData.js';
+import {
+    SPEAKING_TYPE_ORDER,
+    SPEAKING_TYPE_META,
+    mergeSpeakingBanks,
+    loadMergedSpeakingBank,
+    buildBalancedSpeakingSet,
+    getTopicPracticeSet,
+    filterQuestionsByDomain,
+    getChecklistPoints,
+    getFallbackTypeHints,
+    getSpeakingVisibility,
+    analyzeIndicativeResponse,
+    loadSpeakingProgress,
+    saveSpeakingQuestionProgress,
+    clearSpeakingProgress,
+    summarizeSpeakingProgress
+} from './speakingExamHelper.js';
 import { derdeRondeVulinData } from './derdeRondeVulinData.js';
 import { medicalVulinData } from './medicalVulinData.js';
 import { conversationsData } from './conversationsData.js';
@@ -352,22 +369,34 @@ class FlashcardGame {
         this.knsExamSets = null; // Pre-generated unique non-overlapping exam sets for Exam Test Mode
 
         // Speaking Exam state
+        const initialSpeakingBank = mergeSpeakingBanks(speakingExamData);
+        this.speakingBank = initialSpeakingBank;
+        this.speakingBankReadyPromise = null;
+        this.speakingProgress = loadSpeakingProgress();
         this.speakingExam = {
-            mode: null,        // 'full' | 'topic'
+            mode: null,        // 'full' | 'topic' | 'weak'
             topic: null,       // topic name if mode='topic'
+            studyMode: 'learn', // 'learn' | 'practice'
+            domainFilter: 'all',
+            playbackRate: 1.0, // 0.75 (slow) | 1.0 (normal)
             index: 0,
-            score: 0,
-            maxScore: 0,
             isRecording: false,
             isAnswered: false,
             isStarted: false,
+            peekedModel: false,
             transcript: '',
+            typedAnswer: '',
             selectedChoice: null,
+            checkedPoints: [],
+            currentRating: null,
             data: [],          // flat array of questions
-            wrongQuestions: [],
-            scores: [],        // per-question score tracking
+            attempts: [],      // per-question session attempt tracking
             timerInterval: null,
-            timerSeconds: 20
+            timerSeconds: 20,
+            mediaRecorder: null,
+            mediaStream: null,
+            recordedChunks: [],
+            recordedAudioUrl: null
         };
         this.speakingExamRecognition = null;
 
@@ -628,11 +657,24 @@ class FlashcardGame {
         this.modeSpeakingExam = document.getElementById('modeSpeakingExam');
         this.speakingExamSection = document.getElementById('speakingExamSection');
         this.seTopicsContainer = document.getElementById('seTopicsContainer');
+        this.seBankSubtitle = document.getElementById('seBankSubtitle');
+        this.seSavedProgressBar = document.getElementById('seSavedProgressBar');
+        this.seSavedProgressText = document.getElementById('seSavedProgressText');
+        this.seResetProgressBtn = document.getElementById('seResetProgressBtn');
+        this.seModeLearnBtn = document.getElementById('seModeLearnBtn');
+        this.seModePracticeBtn = document.getElementById('seModePracticeBtn');
+        this.seStudyModeDescription = document.getElementById('seStudyModeDescription');
+        this.seDomainFilters = document.getElementById('seDomainFilters');
+        this.seFullExamHint = document.getElementById('seFullExamHint');
         this.seAccordion = document.getElementById('seAccordion');
         this.seStartFullExamBtn = document.getElementById('seStartFullExamBtn');
         this.sePlayContainer = document.getElementById('sePlayContainer');
         this.seTopicBadge = document.getElementById('seTopicBadge');
+        this.seStudyModeBadge = document.getElementById('seStudyModeBadge');
+        this.seDomainBadge = document.getElementById('seDomainBadge');
         this.seBackToTopics = document.getElementById('seBackToTopics');
+        this.seRateSlowBtn = document.getElementById('seRateSlowBtn');
+        this.seRateNormalBtn = document.getElementById('seRateNormalBtn');
         this.seTimer = document.getElementById('seTimer');
         this.seTimerCircle = document.getElementById('seTimerCircle');
         this.seTimerText = document.getElementById('seTimerText');
@@ -643,27 +685,52 @@ class FlashcardGame {
         this.seScorePct = document.getElementById('seScorePct');
         this.sePromptText = document.getElementById('sePromptText');
         this.seReplayPromptBtn = document.getElementById('seReplayPromptBtn');
+        this.seAudioNotice = document.getElementById('seAudioNotice');
+        this.seHintsPanel = document.getElementById('seHintsPanel');
+        this.seHintsGenericTag = document.getElementById('seHintsGenericTag');
+        this.seHintStarterRow = document.getElementById('seHintStarterRow');
+        this.seHintStarter = document.getElementById('seHintStarter');
+        this.seSpeakStarterBtn = document.getElementById('seSpeakStarterBtn');
+        this.seHintGrammarRow = document.getElementById('seHintGrammarRow');
+        this.seHintGrammar = document.getElementById('seHintGrammar');
+        this.seHintPronunciationRow = document.getElementById('seHintPronunciationRow');
+        this.seHintPronunciation = document.getElementById('seHintPronunciation');
         this.seImagesGrid = document.getElementById('seImagesGrid');
         this.seChoicePrompt = document.getElementById('seChoicePrompt');
         this.seChoiceGrid = document.getElementById('seChoiceGrid');
         this.seMicBtn = document.getElementById('seMicBtn');
         this.sePulseRing = document.getElementById('sePulseRing');
         this.seStatusText = document.getElementById('seStatusText');
+        this.seMicSupportNote = document.getElementById('seMicSupportNote');
+        this.seSelfAudioWrap = document.getElementById('seSelfAudioWrap');
+        this.seSelfAudioPlayer = document.getElementById('seSelfAudioPlayer');
         this.seLiveTranscript = document.getElementById('seLiveTranscript');
+        this.seTypedAnswerInput = document.getElementById('seTypedAnswerInput');
+        this.seAttemptActions = document.getElementById('seAttemptActions');
+        this.seSubmitAttemptBtn = document.getElementById('seSubmitAttemptBtn');
+        this.sePeekModelBtn = document.getElementById('sePeekModelBtn');
         this.seFeedback = document.getElementById('seFeedback');
-        this.seFeedbackScore = document.getElementById('seFeedbackScore');
+        this.seChecklistBox = document.getElementById('seChecklistBox');
+        this.seChecklistItems = document.getElementById('seChecklistItems');
         this.seFeedbackKeywords = document.getElementById('seFeedbackKeywords');
         this.seFeedbackModel = document.getElementById('seFeedbackModel');
         this.seModelText = document.getElementById('seModelText');
         this.seListenModelBtn = document.getElementById('seListenModelBtn');
+        this.seFeedbackAlt = document.getElementById('seFeedbackAlt');
+        this.seAltModelText = document.getElementById('seAltModelText');
+        this.seListenAltBtn = document.getElementById('seListenAltBtn');
+        this.seRateGoodBtn = document.getElementById('seRateGoodBtn');
+        this.seRatePracticeBtn = document.getElementById('seRatePracticeBtn');
+        this.seRetryQuestionBtn = document.getElementById('seRetryQuestionBtn');
+        this.seFooter = document.getElementById('seFooter');
         this.seNextBtn = document.getElementById('seNextBtn');
         this.seResultContainer = document.getElementById('seResultContainer');
-        this.seResultRing = document.getElementById('seResultRing');
-        this.seResultPct = document.getElementById('seResultPct');
+        this.seResultSummaryPill = document.getElementById('seResultSummaryPill');
         this.seResultMsg = document.getElementById('seResultMsg');
         this.seResultBreakdown = document.getElementById('seResultBreakdown');
         this.seResultWeak = document.getElementById('seResultWeak');
         this.seWeakList = document.getElementById('seWeakList');
+        this.seRetryWeakBtn = document.getElementById('seRetryWeakBtn');
         this.seRestartBtn = document.getElementById('seRestartBtn');
         this.seFinishBtn = document.getElementById('seFinishBtn');
 
@@ -742,23 +809,40 @@ class FlashcardGame {
         });
 
         // ---- Speaking Exam events ----
+        this.ensureSpeakingBankLoaded();
         this.modeSpeakingExam.addEventListener('click', () => this.switchMode('speakingexam'));
         this.modeDerdeRonde.addEventListener('click', () => this.switchMode('derderonde'));
         this.modeConversations.addEventListener('click', () => this.switchMode('conversations'));
+        this.seModeLearnBtn.addEventListener('click', () => this.setSpeakingStudyMode('learn'));
+        this.seModePracticeBtn.addEventListener('click', () => this.setSpeakingStudyMode('practice'));
+        this.seResetProgressBtn.addEventListener('click', () => this.resetSpeakingExamProgress());
         this.seStartFullExamBtn.addEventListener('click', () => this.startSpeakingExam('full'));
         this.seBackToTopics.addEventListener('click', () => this.showSpeakingExamTopics());
+        this.seRateSlowBtn.addEventListener('click', () => this.setSpeakingExamRate(0.75));
+        this.seRateNormalBtn.addEventListener('click', () => this.setSpeakingExamRate(1.0));
         this.seMicBtn.addEventListener('click', () => this.toggleSpeakingExamRecording());
         this.seReplayPromptBtn.addEventListener('click', () => this.speakExamPrompt());
+        this.seSpeakStarterBtn.addEventListener('click', () => this.speakSpeakingStarter());
+        this.seSubmitAttemptBtn.addEventListener('click', () => this.submitSpeakingAttempt());
+        this.sePeekModelBtn.addEventListener('click', () => this.togglePeekModelInLearn());
+        this.seListenModelBtn.addEventListener('click', () => this.speakModelAnswer());
+        this.seListenAltBtn.addEventListener('click', () => this.speakAlternativeAnswer());
+        this.seRateGoodBtn.addEventListener('click', () => this.setSpeakingSelfRating('good'));
+        this.seRatePracticeBtn.addEventListener('click', () => this.setSpeakingSelfRating('practice'));
+        this.seRetryQuestionBtn.addEventListener('click', () => this.retryCurrentSpeakingQuestion());
         this.seNextBtn.addEventListener('click', () => this.nextSpeakingExamQuestion());
+        this.seRetryWeakBtn.addEventListener('click', () => this.retryWeakSpeakingQuestions());
         this.seRestartBtn.addEventListener('click', () => {
-            if (this.speakingExam.topic) {
+            if (this.speakingExam.mode === 'topic' && this.speakingExam.topic) {
                 this.startSpeakingExam('topic', this.speakingExam.topic);
             } else {
                 this.startSpeakingExam('full');
             }
         });
         this.seFinishBtn.addEventListener('click', () => this.showSpeakingExamTopics());
-        this.seListenModelBtn.addEventListener('click', () => this.speakModelAnswer());
+        this.seTypedAnswerInput.addEventListener('input', () => {
+            this.speakingExam.typedAnswer = this.seTypedAnswerInput.value;
+        });
 
         // ---- Pic Write mode events ----
         this.picWritingNextBtn.addEventListener('click', () => {
@@ -1145,6 +1229,10 @@ class FlashcardGame {
         this.speakingExamSection.classList.toggle('hidden', newMode !== 'speakingexam');
         this.derdeRondeSection.classList.toggle('hidden', newMode !== 'derderonde');
         this.conversationsSection.classList.toggle('hidden', newMode !== 'conversations');
+
+        if (newMode !== 'speakingexam') {
+            this.cleanupSpeakingExamMedia();
+        }
 
         if (newMode === 'knsquiz') {
             this.initKnsTopics();
@@ -3220,22 +3308,37 @@ class FlashcardGame {
     }
 
     // ============================================================
-    //  SPEAKING EXAM — INIT & TOPICS
+    //  SPEAKING EXAM — BANK LOADING, INIT & TOPICS
     // ============================================================
+    ensureSpeakingBankLoaded() {
+        if (!this.speakingBankReadyPromise) {
+            this.speakingBankReadyPromise = loadMergedSpeakingBank({ baseBank: speakingExamData })
+                .then((merged) => {
+                    this.speakingBank = merged;
+                    if (this.mode === 'speakingexam' && !this.speakingExam.isStarted) {
+                        this.renderSpeakingExamTopicsUI();
+                    }
+                    return merged;
+                })
+                .catch(() => this.speakingBank);
+        }
+        return this.speakingBankReadyPromise;
+    }
+
     initSpeakingExamRecognition() {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRecognition) {
-            console.warn('Speech Recognition API not supported in this browser.');
+            this.speakingExamRecognition = null;
             return;
         }
 
-        this.speakingExamRecognition = new SpeechRecognition();
-        this.speakingExamRecognition.lang = 'nl-NL';
-        this.speakingExamRecognition.continuous = true;
-        this.speakingExamRecognition.interimResults = true;
-        this.speakingExamRecognition.maxAlternatives = 1;
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'nl-NL';
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 1;
 
-        this.speakingExamRecognition.onresult = (event) => {
+        recognition.onresult = (event) => {
             let interimTranscript = '';
             let finalTranscript = '';
 
@@ -3247,65 +3350,207 @@ class FlashcardGame {
                 }
             }
 
-            this.seLiveTranscript.textContent = finalTranscript || interimTranscript;
-            if (finalTranscript) {
-                this.speakingExam.transcript = finalTranscript;
+            const combined = (finalTranscript || interimTranscript).trim();
+            if (combined) {
+                this.speakingExam.transcript = finalTranscript.trim() || combined;
+                this.seLiveTranscript.textContent = `Herkende spraak (indicatief): "${combined}"`;
+                this.seLiveTranscript.classList.remove('hidden');
             }
         };
 
-        this.speakingExamRecognition.onerror = (event) => {
-            console.error('Speaking exam speech error', event.error);
-            this.seStatusText.textContent = 'Fout bij spraakherkenning: ' + event.error;
-            this.seMicBtn.classList.remove('listening');
+        recognition.onerror = () => {
+            // SpeechRecognition is optional; local MediaRecorder & typed input stay usable.
         };
 
-        this.speakingExamRecognition.onend = () => {
+        recognition.onend = () => {
             if (this.speakingExam.isRecording && !this.speakingExam.isAnswered) {
-                try { this.speakingExamRecognition.start(); } catch (e) { }
-            } else if (!this.speakingExam.isAnswered) {
-                this.seMicBtn.classList.remove('listening');
-                this.seStatusText.textContent = 'Klik op de microfoon om te spreken';
+                try { recognition.start(); } catch (e) { }
             }
         };
+
+        this.speakingExamRecognition = recognition;
     }
 
-    initSpeakingExamTopics() {
+    async initSpeakingExamTopics() {
+        this.cleanupSpeakingExamMedia();
+        this.speakingExam.isStarted = false;
         this.seTopicsContainer.classList.remove('hidden');
         this.sePlayContainer.classList.add('hidden');
         this.seResultContainer.classList.add('hidden');
 
-        this.seAccordion.innerHTML = '';
+        this.renderSpeakingExamTopicsUI();
+        await this.ensureSpeakingBankLoaded();
+        if (this.mode === 'speakingexam' && !this.speakingExam.isStarted) {
+            this.renderSpeakingExamTopicsUI();
+        }
+    }
 
-        const topics = Object.keys(speakingExamData);
-        topics.forEach(topic => {
-            const qCount = speakingExamData[topic].length;
-            const sampleQ = speakingExamData[topic][0];
+    setSpeakingStudyMode(studyMode) {
+        this.speakingExam.studyMode = studyMode === 'practice' ? 'practice' : 'learn';
+        const isLearn = this.speakingExam.studyMode === 'learn';
+
+        this.seModeLearnBtn.classList.toggle('active', isLearn);
+        this.seModeLearnBtn.setAttribute('aria-pressed', String(isLearn));
+        this.seModePracticeBtn.classList.toggle('active', !isLearn);
+        this.seModePracticeBtn.setAttribute('aria-pressed', String(!isLearn));
+
+        this.seStudyModeDescription.textContent = isLearn
+            ? 'Leren toont direct zinsstarters, grammatica- en uitspraaktips.'
+            : 'Examen-oefening verbergt hints en voorbeelden totdat je antwoord hebt ingediend.';
+    }
+
+    setSpeakingDomainFilter(domainName) {
+        this.speakingExam.domainFilter = domainName || 'all';
+        this.renderSpeakingExamTopicsUI();
+    }
+
+    resetSpeakingExamProgress() {
+        clearSpeakingProgress();
+        this.speakingProgress = loadSpeakingProgress();
+        this.renderSpeakingExamTopicsUI();
+    }
+
+    renderSpeakingExamTopicsUI() {
+        const allQuestions = this.speakingBank?.all || [];
+        const domains = this.speakingBank?.domains || [];
+        const activeDomain = this.speakingExam.domainFilter;
+        const validDomain = activeDomain === 'all' || domains.some(d => d.name === activeDomain);
+        if (!validDomain) {
+            this.speakingExam.domainFilter = 'all';
+        }
+
+        const filteredQuestions = filterQuestionsByDomain(allQuestions, this.speakingExam.domainFilter);
+        const progressSummary = summarizeSpeakingProgress(allQuestions, this.speakingProgress);
+
+        this.seBankSubtitle.textContent = `Oefen voor het A2 Spreekexamen — ${SPEAKING_TYPE_ORDER.length} vraagtypen, ${allQuestions.length} vragen`;
+
+        this.seSavedProgressText.textContent =
+            `Voortgang: ${progressSummary.practicedCount}/${progressSummary.totalQuestions} geoefend` +
+            (progressSummary.goodCount > 0 ? ` • ${progressSummary.goodCount} goed gelukt` : '') +
+            (progressSummary.needsPracticeCount > 0 ? ` • ${progressSummary.needsPracticeCount} nog oefenen` : '');
+        this.seResetProgressBtn.classList.toggle('hidden', progressSummary.practicedCount === 0);
+
+        this.setSpeakingStudyMode(this.speakingExam.studyMode);
+
+        // Render Domain Filters safely
+        this.seDomainFilters.textContent = '';
+        const makeDomainBtn = (value, label) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'se-domain-btn';
+            const isActive = this.speakingExam.domainFilter === value;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-pressed', String(isActive));
+            btn.textContent = label;
+            btn.addEventListener('click', () => this.setSpeakingDomainFilter(value));
+            return btn;
+        };
+
+        this.seDomainFilters.appendChild(makeDomainBtn('all', `Alle domeinen (${allQuestions.length})`));
+        domains.forEach(d => {
+            this.seDomainFilters.appendChild(makeDomainBtn(d.name, `${d.name} (${d.count})`));
+        });
+
+        // Update balanced 16-question hero button label
+        const targetSetSize = Math.min(16, filteredQuestions.length);
+        if (filteredQuestions.length >= 16) {
+            this.seFullExamHint.textContent = 'Gebalanceerde set van 16 vragen (4 per vraagtype, zonder herhalingen)';
+            this.seStartFullExamBtn.textContent = '🎯 Start Gebalanceerde Set (16 vragen)';
+        } else {
+            this.seFullExamHint.textContent = `Gebalanceerde set uit dit domein (${targetSetSize} beschikbare vragen, zonder herhalingen)`;
+            this.seStartFullExamBtn.textContent = `🎯 Start Oefenset (${targetSetSize} vragen)`;
+        }
+        this.seStartFullExamBtn.disabled = filteredQuestions.length === 0;
+
+        // Render Per-Type Accordion safely
+        this.seAccordion.textContent = '';
+        SPEAKING_TYPE_ORDER.forEach(type => {
+            const meta = SPEAKING_TYPE_META[type];
+            const topicQuestions = filteredQuestions.filter(q => q.type === type);
+            const qCount = topicQuestions.length;
+            const sampleQ = topicQuestions[0] || allQuestions.find(q => q.type === type);
+            const typeStats = progressSummary.byType[type] || { practiced: 0, total: qCount };
 
             const item = document.createElement('div');
             item.className = 'se-accordion-item';
 
-            const header = document.createElement('div');
+            const header = document.createElement('button');
+            header.type = 'button';
             header.className = 'se-accordion-header';
-            header.innerHTML = `
-                <h4>${topic}</h4>
-                <span class="se-qcount">${qCount} vragen</span>
-                <svg class="se-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
-            `;
-            header.addEventListener('click', () => {
-                item.classList.toggle('open');
-            });
+            header.setAttribute('aria-expanded', 'false');
+
+            const titleWrap = document.createElement('div');
+            titleWrap.className = 'se-accordion-title-wrap';
+
+            const partSpan = document.createElement('span');
+            partSpan.className = 'se-part-pill';
+            partSpan.textContent = meta.partLabel;
+
+            const titleEl = document.createElement('h4');
+            titleEl.textContent = meta.key;
+
+            titleWrap.appendChild(partSpan);
+            titleWrap.appendChild(titleEl);
+
+            const countSpan = document.createElement('span');
+            countSpan.className = 'se-qcount';
+            countSpan.textContent = `${qCount} vragen`;
+
+            const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            chevron.setAttribute('class', 'se-chevron');
+            chevron.setAttribute('width', '18');
+            chevron.setAttribute('height', '18');
+            chevron.setAttribute('viewBox', '0 0 24 24');
+            chevron.setAttribute('fill', 'none');
+            chevron.setAttribute('stroke', 'currentColor');
+            chevron.setAttribute('stroke-width', '2.5');
+            chevron.setAttribute('stroke-linecap', 'round');
+            chevron.setAttribute('aria-hidden', 'true');
+            const polyline = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+            polyline.setAttribute('points', '6 9 12 15 18 9');
+            chevron.appendChild(polyline);
+
+            header.appendChild(titleWrap);
+            header.appendChild(countSpan);
+            header.appendChild(chevron);
 
             const body = document.createElement('div');
             body.className = 'se-accordion-body';
-            body.innerHTML = `
-                <div class="se-accordion-body-inner">
-                    <p>Voorbeeld: <em>"${sampleQ.promptNLShort}"</em></p>
-                    <button class="btn btn-secondary">Oefen ${topic} (${qCount} vragen)</button>
-                </div>
-            `;
-            body.querySelector('button').addEventListener('click', (e) => {
+
+            const bodyInner = document.createElement('div');
+            bodyInner.className = 'se-accordion-body-inner';
+
+            const descP = document.createElement('p');
+            descP.textContent = `${meta.description} (${typeStats.practiced}/${typeStats.total} totaal geoefend)`;
+            bodyInner.appendChild(descP);
+
+            if (sampleQ) {
+                const sampleP = document.createElement('p');
+                sampleP.appendChild(document.createTextNode('Voorbeeld: '));
+                const em = document.createElement('em');
+                em.textContent = `"${sampleQ.promptNLShort}"`;
+                sampleP.appendChild(em);
+                bodyInner.appendChild(sampleP);
+            }
+
+            const startBtn = document.createElement('button');
+            startBtn.type = 'button';
+            startBtn.className = 'btn btn-secondary';
+            startBtn.textContent = qCount > 0
+                ? `Oefen ${meta.key} (${qCount} vragen)`
+                : `Geen vragen in dit domein`;
+            startBtn.disabled = qCount === 0;
+            startBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                this.startSpeakingExam('topic', topic);
+                this.startSpeakingExam('topic', meta.key);
+            });
+            bodyInner.appendChild(startBtn);
+
+            body.appendChild(bodyInner);
+
+            header.addEventListener('click', () => {
+                const isOpen = item.classList.toggle('open');
+                header.setAttribute('aria-expanded', String(isOpen));
             });
 
             item.appendChild(header);
@@ -3315,53 +3560,76 @@ class FlashcardGame {
     }
 
     showSpeakingExamTopics() {
-        if (this.speakingExam.isRecording) {
-            this.stopSpeakingExamRecording();
-        }
-        this.clearSpeakingExamTimer();
+        this.cleanupSpeakingExamMedia();
         this.sePlayContainer.classList.add('hidden');
         this.seResultContainer.classList.add('hidden');
         this.seTopicsContainer.classList.remove('hidden');
         this.speakingExam.isStarted = false;
+        this.renderSpeakingExamTopicsUI();
     }
 
     // ============================================================
     //  SPEAKING EXAM — START & FLOW
     // ============================================================
-    startSpeakingExam(mode, topicName = null) {
+    async startSpeakingExam(mode, topicName = null, customQuestions = null) {
+        await this.ensureSpeakingBankLoaded();
+        this.cleanupSpeakingExamMedia();
+
+        const allQuestions = this.speakingBank?.all || [];
+        let selectedData = [];
+
+        if (Array.isArray(customQuestions) && customQuestions.length > 0) {
+            selectedData = [...customQuestions];
+        } else if (mode === 'topic' && topicName) {
+            selectedData = getTopicPracticeSet(allQuestions, topicName, {
+                domain: this.speakingExam.domainFilter
+            });
+        } else {
+            selectedData = buildBalancedSpeakingSet(allQuestions, {
+                domain: this.speakingExam.domainFilter,
+                totalCount: 16,
+                perType: 4
+            });
+        }
+
+        if (selectedData.length === 0) {
+            return;
+        }
+
         this.speakingExam.mode = mode;
         this.speakingExam.topic = topicName;
         this.speakingExam.index = 0;
-        this.speakingExam.score = 0;
-        this.speakingExam.maxScore = 0;
         this.speakingExam.isAnswered = false;
         this.speakingExam.isRecording = false;
+        this.speakingExam.peekedModel = false;
         this.speakingExam.selectedChoice = null;
         this.speakingExam.transcript = '';
-        this.speakingExam.wrongQuestions = [];
-        this.speakingExam.scores = [];
+        this.speakingExam.typedAnswer = '';
+        this.speakingExam.checkedPoints = [];
+        this.speakingExam.currentRating = null;
+        this.speakingExam.data = selectedData;
+        this.speakingExam.attempts = [];
         this.speakingExam.isStarted = true;
-
-        this.clearSpeakingExamTimer();
-
-        if (mode === 'topic' && topicName) {
-            this.speakingExam.data = [...speakingExamData[topicName]].sort(() => Math.random() - 0.5);
-        } else {
-            this.speakingExam.data = [];
-            const topics = Object.keys(speakingExamData);
-            topics.forEach(t => {
-                this.speakingExam.data.push(...speakingExamData[t]);
-            });
-            this.speakingExam.data.sort(() => Math.random() - 0.5);
-        }
 
         this.seTopicsContainer.classList.add('hidden');
         this.seResultContainer.classList.add('hidden');
         this.sePlayContainer.classList.remove('hidden');
-        this.seScoreTracker.classList.add('hidden');
+        this.seScoreTracker.classList.remove('hidden');
         this.seFeedback.classList.add('hidden');
 
-        this.seTopicBadge.textContent = topicName || 'Volledig Examen';
+        const domainSuffix = this.speakingExam.domainFilter !== 'all'
+            ? ` • ${this.speakingExam.domainFilter}`
+            : '';
+        this.seTopicBadge.textContent = mode === 'weak'
+            ? 'Herhaling Aandachtspunten'
+            : (topicName || `Gebalanceerde Set (${selectedData.length})`);
+        this.seStudyModeBadge.textContent = this.speakingExam.studyMode === 'learn' ? '📖 Leren' : '🎯 Examen-oefening';
+        this.seStudyModeBadge.className = `se-mode-badge ${this.speakingExam.studyMode === 'learn' ? 'learn' : 'practice'}`;
+        this.seDomainBadge.textContent = this.speakingExam.domainFilter === 'all' ? 'Alle domeinen' : this.speakingExam.domainFilter;
+        this.seDomainBadge.title = `Filter${domainSuffix}`;
+
+        this.setSpeakingExamRate(this.speakingExam.playbackRate);
+        this.updateSEScoreTracker();
         this.renderSEProgressDots();
         this.renderSpeakingExamQuestion();
     }
@@ -3370,152 +3638,423 @@ class FlashcardGame {
         const q = this.speakingExam.data[this.speakingExam.index];
         if (!q) return;
 
+        this.cleanupSpeakingExamMedia({ keepSelfAudio: false });
+
         this.speakingExam.isAnswered = false;
         this.speakingExam.isRecording = false;
+        this.speakingExam.peekedModel = false;
         this.speakingExam.transcript = '';
+        this.speakingExam.typedAnswer = '';
         this.speakingExam.selectedChoice = null;
+        this.speakingExam.checkedPoints = [];
+        this.speakingExam.currentRating = null;
         this.speakingExam.timerSeconds = 20;
-        this.clearSpeakingExamTimer();
+
+        this.seTopicBadge.textContent = this.speakingExam.mode === 'topic' && this.speakingExam.topic
+            ? this.speakingExam.topic
+            : `${q.partLabel} • ${q.topicKey}`;
+        this.seDomainBadge.textContent = q.domain || 'DUO Basisexamen';
 
         this.seMicBtn.classList.remove('listening');
-        this.seStatusText.textContent = 'Klik op de microfoon om te spreken';
+        this.seMicBtn.setAttribute('aria-pressed', 'false');
+        this.seStatusText.textContent = 'Klik op de microfoon om je antwoord op te nemen';
+        this.seMicSupportNote.classList.add('hidden');
+        this.seMicSupportNote.textContent = '';
+        this.seAudioNotice.classList.add('hidden');
+        this.seAudioNotice.textContent = '';
+        this.seLiveTranscript.classList.add('hidden');
         this.seLiveTranscript.textContent = '';
+        this.seSelfAudioWrap.classList.add('hidden');
+        this.seSelfAudioPlayer.removeAttribute('src');
+        this.seTypedAnswerInput.value = '';
         this.seFeedback.classList.add('hidden');
+        this.seAttemptActions.classList.remove('hidden');
+        this.seFooter.classList.add('hidden');
+
         this.seTimer.classList.remove('warning', 'danger');
+        this.seTimerCircle.setAttribute('stroke', 'var(--primary)');
+        this.seTimerCircle.setAttribute('stroke-dashoffset', '0');
+        this.seTimerText.textContent = '20';
 
         this.sePromptText.textContent = q.promptNL;
 
-        if (q.images && q.images.length > 0) {
+        this.renderSpeakingHints(q);
+        this.renderSpeakingImages(q);
+        this.renderSpeakingChoices(q);
+
+        const isLearn = this.speakingExam.studyMode === 'learn';
+        this.seTimer.classList.toggle('hidden', isLearn);
+        this.sePeekModelBtn.classList.toggle('hidden', !isLearn);
+        this.sePeekModelBtn.textContent = '👁️ Bekijk voorbeeld alvast';
+
+        const isLast = this.speakingExam.index >= this.speakingExam.data.length - 1;
+        this.seNextBtn.textContent = isLast ? 'Bekijk Oefenoverzicht →' : 'Volgende Vraag →';
+
+        setTimeout(() => {
+            if (this.mode === 'speakingexam' && this.speakingExam.isStarted) {
+                this.speakExamPrompt();
+            }
+        }, 350);
+    }
+
+    renderSpeakingHints(q) {
+        const visibility = getSpeakingVisibility(this.speakingExam.studyMode, this.speakingExam.isAnswered);
+        const hints = getFallbackTypeHints(q);
+        const hasAnyHint = Boolean(hints.sentenceStarter || hints.grammarTip || hints.pronunciationTip);
+
+        this.seHintsPanel.classList.toggle('hidden', !(visibility.showHints && hasAnyHint));
+        this.seHintsGenericTag.classList.toggle('hidden', !hints.isGenericFallback);
+
+        this.seHintStarterRow.classList.toggle('hidden', !hints.sentenceStarter);
+        this.seHintStarter.textContent = hints.sentenceStarter;
+
+        this.seHintGrammarRow.classList.toggle('hidden', !hints.grammarTip);
+        this.seHintGrammar.textContent = hints.grammarTip;
+
+        this.seHintPronunciationRow.classList.toggle('hidden', !hints.pronunciationTip);
+        this.seHintPronunciation.textContent = hints.pronunciationTip;
+    }
+
+    renderSpeakingImages(q) {
+        this.seImagesGrid.textContent = '';
+        if (q.images && q.images.length > 0 && q.type !== 'kiezenUitleggen') {
             this.seImagesGrid.classList.remove('hidden');
-            this.seImagesGrid.innerHTML = q.images.map(img => `
-                <div class="se-image-card">
-                    ${this.getPlaceholderSVG(img.svg, img.alt)}
-                </div>
-            `).join('');
+            q.images.forEach(img => {
+                const card = document.createElement('div');
+                card.className = 'se-image-card';
+                card.appendChild(this.createSpeakingImageNode(img));
+                this.seImagesGrid.appendChild(card);
+            });
         } else {
             this.seImagesGrid.classList.add('hidden');
-            this.seImagesGrid.innerHTML = '';
         }
+    }
 
-        if (q.type === 'kiezenUitleggen') {
+    renderSpeakingChoices(q) {
+        this.seChoiceGrid.textContent = '';
+        if (q.type === 'kiezenUitleggen' && Array.isArray(q.images) && q.images.length > 0) {
             this.seChoicePrompt.classList.remove('hidden');
             this.seChoicePrompt.textContent = q.choicePrompt || 'Kies één van de plaatjes:';
             this.seChoiceGrid.classList.remove('hidden');
-            this.seChoiceGrid.innerHTML = q.images.map((img, i) => `
-                <button class="se-choice-btn" data-choice="${i}">
-                    ${this.getPlaceholderSVG(img.svg, img.alt)}
-                    <span class="se-choice-label">Keuze ${i + 1}</span>
-                </button>
-            `).join('');
 
-            this.seChoiceGrid.querySelectorAll('.se-choice-btn').forEach(btn => {
+            q.images.forEach((img, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'se-choice-btn';
+                btn.dataset.choice = String(i);
+                btn.setAttribute('aria-pressed', 'false');
+                btn.appendChild(this.createSpeakingImageNode(img));
+
+                const label = document.createElement('span');
+                label.className = 'se-choice-label';
+                label.textContent = img.alt ? `Keuze ${i + 1}: ${img.alt}` : `Keuze ${i + 1}`;
+                btn.appendChild(label);
+
                 btn.addEventListener('click', () => {
-                    this.seChoiceGrid.querySelectorAll('.se-choice-btn').forEach(b => b.classList.remove('selected'));
+                    this.seChoiceGrid.querySelectorAll('.se-choice-btn').forEach(b => {
+                        b.classList.remove('selected');
+                        b.setAttribute('aria-pressed', 'false');
+                    });
                     btn.classList.add('selected');
-                    this.speakingExam.selectedChoice = parseInt(btn.dataset.choice);
+                    btn.setAttribute('aria-pressed', 'true');
+                    this.speakingExam.selectedChoice = i;
                 });
+
+                this.seChoiceGrid.appendChild(btn);
             });
         } else {
             this.seChoicePrompt.classList.add('hidden');
             this.seChoiceGrid.classList.add('hidden');
-            this.seChoiceGrid.innerHTML = '';
+        }
+    }
+
+    setSpeakingExamRate(rate) {
+        const nextRate = rate === 0.75 ? 0.75 : 1.0;
+        this.speakingExam.playbackRate = nextRate;
+
+        const isSlow = nextRate === 0.75;
+        this.seRateSlowBtn.classList.toggle('active', isSlow);
+        this.seRateSlowBtn.setAttribute('aria-pressed', String(isSlow));
+        this.seRateNormalBtn.classList.toggle('active', !isSlow);
+        this.seRateNormalBtn.setAttribute('aria-pressed', String(!isSlow));
+    }
+
+    speakSpeakingExamText(text, triggerBtn = null) {
+        if (!text) return;
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+            this.seAudioNotice.textContent = 'Nederlandse spraaksynthese is niet beschikbaar in deze browser. Lees de tekst op het scherm.';
+            this.seAudioNotice.classList.remove('hidden');
+            return;
         }
 
-        this.seNextBtn.parentElement.classList.add('hidden');
+        this.seAudioNotice.classList.add('hidden');
+        window.speechSynthesis.cancel();
+        this.speakingExamSection
+            ?.querySelectorAll('.speaking')
+            .forEach(el => el.classList.remove('speaking'));
 
-        setTimeout(() => this.speakExamPrompt(), 500);
+        const utterance = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const dutchVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('nl-nl'))
+            || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('nl'));
+        if (dutchVoice) utterance.voice = dutchVoice;
+        utterance.lang = 'nl-NL';
+        utterance.rate = this.speakingExam.playbackRate || 1.0;
+
+        if (triggerBtn) {
+            triggerBtn.classList.add('speaking');
+            const clearBtn = () => triggerBtn.classList.remove('speaking');
+            utterance.onend = clearBtn;
+            utterance.onerror = clearBtn;
+        }
+
+        try {
+            window.speechSynthesis.speak(utterance);
+        } catch {
+            if (triggerBtn) triggerBtn.classList.remove('speaking');
+            this.seAudioNotice.textContent = 'Audio afspelen mislukt in deze browser. Lees de tekst op het scherm.';
+            this.seAudioNotice.classList.remove('hidden');
+        }
     }
 
     speakExamPrompt() {
         const q = this.speakingExam.data[this.speakingExam.index];
-        if (!q || !('speechSynthesis' in window)) return;
+        if (!q) return;
+        this.speakSpeakingExamText(q.promptNL, this.seReplayPromptBtn);
+    }
 
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(q.promptNL);
-        const voices = window.speechSynthesis.getVoices();
-        const dutchVoice = voices.find(v => v.lang.startsWith('nl')) || voices.find(v => v.lang.startsWith('nl-NL'));
-        if (dutchVoice) utterance.voice = dutchVoice;
-        utterance.lang = 'nl-NL';
-        utterance.rate = 0.9;
-        window.speechSynthesis.speak(utterance);
+    speakSpeakingStarter() {
+        const q = this.speakingExam.data[this.speakingExam.index];
+        if (!q) return;
+        const hints = getFallbackTypeHints(q);
+        if (hints.sentenceStarter) {
+            this.speakSpeakingExamText(hints.sentenceStarter, this.seSpeakStarterBtn);
+        }
     }
 
     speakModelAnswer() {
         const q = this.speakingExam.data[this.speakingExam.index];
-        if (!q || !('speechSynthesis' in window)) return;
+        if (!q || !q.modelAnswer) return;
+        this.speakSpeakingExamText(q.modelAnswer, this.seListenModelBtn);
+    }
 
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(q.modelAnswer);
-        const voices = window.speechSynthesis.getVoices();
-        const dutchVoice = voices.find(v => v.lang.startsWith('nl')) || voices.find(v => v.lang.startsWith('nl-NL'));
-        if (dutchVoice) utterance.voice = dutchVoice;
-        utterance.lang = 'nl-NL';
-        utterance.rate = 0.85;
-        window.speechSynthesis.speak(utterance);
+    speakAlternativeAnswer() {
+        const q = this.speakingExam.data[this.speakingExam.index];
+        if (!q || !q.alternativeAnswer) return;
+        this.speakSpeakingExamText(q.alternativeAnswer, this.seListenAltBtn);
     }
 
     // ============================================================
-    //  SPEAKING EXAM — RECORDING & TIMER
+    //  SPEAKING EXAM — LOCAL RECORDING, PLAYBACK & FALLBACKS
     // ============================================================
     toggleSpeakingExamRecording() {
-        if (this.speakingExam.isAnswered) return;
-
         if (this.speakingExam.isRecording) {
             this.stopSpeakingExamRecording();
+        } else if (this.speakingExam.isAnswered) {
+            this.seStatusText.textContent = 'Klik op "Probeer opnieuw" onderaan om nog een opname te maken.';
         } else {
             this.startSpeakingExamRecording();
         }
     }
 
-    startSpeakingExamRecording() {
-        if (!this.speakingExamRecognition || this.speakingExam.isRecording || this.speakingExam.isAnswered) return;
-
+    async startSpeakingExamRecording() {
+        if (this.speakingExam.isRecording || this.speakingExam.recordingPending) return;
         const q = this.speakingExam.data[this.speakingExam.index];
         if (!q) return;
 
-        window.speechSynthesis.cancel();
-        this.speakingExam.isRecording = true;
-        this.speakingExam.transcript = '';
-        this.seLiveTranscript.textContent = '...';
-        this.seStatusText.textContent = 'Aan het luisteren... spreek Nederlands';
-        this.seMicBtn.classList.add('listening');
-        this.speakingExam.timerSeconds = 20;
-        this.seTimer.classList.remove('warning', 'danger');
-        this.updateSETimerDisplay();
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
 
-        try {
-            this.speakingExamRecognition.start();
-        } catch (e) { }
+        const hasMediaRecorder = Boolean(
+            typeof navigator !== 'undefined' &&
+            navigator.mediaDevices &&
+            typeof navigator.mediaDevices.getUserMedia === 'function' &&
+            typeof window.MediaRecorder !== 'undefined'
+        );
 
-        this.clearSpeakingExamTimer();
-        this.speakingExam.timerInterval = setInterval(() => {
-            this.speakingExam.timerSeconds--;
-            this.updateSETimerDisplay();
+        if (!hasMediaRecorder && !this.speakingExamRecognition) {
+            this.showMicFallbackNotice('Microfoonopname wordt niet ondersteund in deze browser. Typ hieronder je antwoord of oefen hardop en gebruik de checklist.');
+            this.seTypedAnswerInput.focus();
+            return;
+        }
 
-            if (this.speakingExam.timerSeconds <= 0) {
-                this.stopSpeakingExamRecording();
+        this.seMicSupportNote.classList.add('hidden');
+        this.seMicSupportNote.textContent = '';
+
+        if (hasMediaRecorder) {
+            try {
+                const generation = (this.speakingExam.mediaGeneration || 0) + 1;
+                this.speakingExam.mediaGeneration = generation;
+                this.speakingExam.recordingPending = true;
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                if (this.speakingExam.mediaGeneration !== generation) {
+                    stream.getTracks().forEach(track => track.stop());
+                    return;
+                }
+                this.speakingExam.recordingPending = false;
+                this.speakingExam.mediaStream = stream;
+                this.speakingExam.recordedChunks = [];
+
+                const mimeCandidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+                const supportedMime = typeof MediaRecorder.isTypeSupported === 'function'
+                    ? mimeCandidates.find(m => MediaRecorder.isTypeSupported(m))
+                    : '';
+                const recorder = supportedMime
+                    ? new MediaRecorder(stream, { mimeType: supportedMime })
+                    : new MediaRecorder(stream);
+
+                recorder.ondataavailable = (event) => {
+                    if (this.speakingExam.mediaGeneration === generation && event.data && event.data.size > 0) {
+                        this.speakingExam.recordedChunks.push(event.data);
+                    }
+                };
+
+                recorder.onstop = () => {
+                    stream.getTracks().forEach(track => track.stop());
+                    if (this.speakingExam.mediaGeneration !== generation) return;
+                    this.stopMediaStreamTracks();
+                    if (this.speakingExam.recordedChunks.length > 0) {
+                        const blobType = recorder.mimeType || 'audio/webm';
+                        const blob = new Blob(this.speakingExam.recordedChunks, { type: blobType });
+                        this.revokeRecordedAudioUrl();
+                        const url = URL.createObjectURL(blob);
+                        this.speakingExam.recordedAudioUrl = url;
+                        this.seSelfAudioPlayer.src = url;
+                        this.seSelfAudioWrap.classList.remove('hidden');
+                        this.seStatusText.textContent = 'Opname klaar! Beluister jezelf en vergelijk met het voorbeeld.';
+                    } else {
+                        this.seStatusText.textContent = 'Opname gestopt. Klik op "Vergelijk met voorbeeld & checklist".';
+                    }
+                };
+
+                recorder.onerror = () => {
+                    this.stopMediaStreamTracks();
+                    this.showMicFallbackNotice('Er ging iets mis bij de microfoonopname. Gebruik gerust het tekstveld of spreek hardop mee.');
+                };
+
+                this.speakingExam.mediaRecorder = recorder;
+                recorder.start();
+            } catch (err) {
+                this.speakingExam.recordingPending = false;
+                this.stopMediaStreamTracks();
+                const isDenied = err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError');
+                const isMissing = err && (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError');
+                const msg = isDenied
+                    ? 'Microfoontoegang is geweigerd. Geen probleem: typ je antwoord hieronder of spreek hardop en controleer jezelf met de checklist.'
+                    : isMissing
+                        ? 'Geen microfoon gevonden. Typ je antwoord hieronder of spreek hardop en controleer jezelf met de checklist.'
+                        : 'Microfoon kon niet worden gestart. Typ je antwoord hieronder of spreek hardop en gebruik de checklist.';
+                this.showMicFallbackNotice(msg);
+                this.seTypedAnswerInput.focus();
+                return;
             }
-        }, 1000);
+        }
+
+        // Optional SpeechRecognition alongside local recording (never blocks MediaRecorder)
+        if (this.speakingExamRecognition) {
+            try {
+                this.speakingExamRecognition.start();
+            } catch {
+                // Ignore if browser disallows concurrent capture
+            }
+        }
+
+        this.speakingExam.isRecording = true;
+        this.seMicBtn.classList.add('listening');
+        this.seMicBtn.setAttribute('aria-pressed', 'true');
+        this.seStatusText.textContent = 'Aan het opnemen... spreek rustig Nederlands (klik nogmaals om te stoppen)';
+
+        if (this.speakingExam.studyMode === 'practice') {
+            this.speakingExam.timerSeconds = 20;
+            this.seTimer.classList.remove('warning', 'danger');
+            this.updateSETimerDisplay();
+            this.clearSpeakingExamTimer();
+            this.speakingExam.timerInterval = setInterval(() => {
+                this.speakingExam.timerSeconds--;
+                this.updateSETimerDisplay();
+                if (this.speakingExam.timerSeconds <= 0) {
+                    this.clearSpeakingExamTimer();
+                    this.seStatusText.textContent = '20 seconden geoefend. Neem gerust meer tijd; klik om te stoppen.';
+                }
+            }, 1000);
+        }
     }
 
     stopSpeakingExamRecording() {
-        if (!this.speakingExamRecognition || !this.speakingExam.isRecording) return;
-
+        if (!this.speakingExam.isRecording) return;
         this.speakingExam.isRecording = false;
         this.clearSpeakingExamTimer();
 
-        try { this.speakingExamRecognition.stop(); } catch (e) { }
         this.seMicBtn.classList.remove('listening');
-        this.seStatusText.textContent = 'Verwerken...';
+        this.seMicBtn.setAttribute('aria-pressed', 'false');
 
-        setTimeout(() => {
-            const transcript = this.speakingExam.transcript || this.seLiveTranscript.textContent || '';
-            if (transcript && transcript !== '...' && !this.speakingExam.isAnswered) {
-                this.evaluateSpeakingAnswer(transcript);
-            } else if (!this.speakingExam.isAnswered) {
-                this.seStatusText.textContent = 'Geen antwoord gehoord. Probeer opnieuw.';
+        if (this.speakingExamRecognition) {
+            try { this.speakingExamRecognition.stop(); } catch { }
+        }
+
+        if (this.speakingExam.mediaRecorder && this.speakingExam.mediaRecorder.state !== 'inactive') {
+            this.seStatusText.textContent = 'Opname afronden...';
+            try {
+                this.speakingExam.mediaRecorder.stop();
+            } catch {
+                this.stopMediaStreamTracks();
             }
-        }, 600);
+        } else {
+            this.stopMediaStreamTracks();
+            this.seStatusText.textContent = 'Opname gestopt. Vergelijk je antwoord met het voorbeeld.';
+        }
+    }
+
+    showMicFallbackNotice(message) {
+        this.seMicSupportNote.textContent = message;
+        this.seMicSupportNote.classList.remove('hidden');
+        this.seStatusText.textContent = 'Microfoon niet actief — gebruik tekstveld of hardop oefenen';
+    }
+
+    stopMediaStreamTracks() {
+        if (this.speakingExam.mediaStream) {
+            this.speakingExam.mediaStream.getTracks().forEach(track => {
+                try { track.stop(); } catch { }
+            });
+            this.speakingExam.mediaStream = null;
+        }
+    }
+
+    revokeRecordedAudioUrl() {
+        if (this.speakingExam.recordedAudioUrl) {
+            try { URL.revokeObjectURL(this.speakingExam.recordedAudioUrl); } catch { }
+            this.speakingExam.recordedAudioUrl = null;
+        }
+    }
+
+    cleanupSpeakingExamMedia({ keepSelfAudio = false } = {}) {
+        this.speakingExam.mediaGeneration = (this.speakingExam.mediaGeneration || 0) + 1;
+        this.speakingExam.recordingPending = false;
+        if (this.speakingExam.isRecording) {
+            this.speakingExam.isRecording = false;
+            if (this.speakingExamRecognition) {
+                try { this.speakingExamRecognition.stop(); } catch { }
+            }
+            if (this.speakingExam.mediaRecorder && this.speakingExam.mediaRecorder.state !== 'inactive') {
+                try { this.speakingExam.mediaRecorder.stop(); } catch { }
+            }
+        }
+        this.speakingExam.mediaRecorder = null;
+        this.stopMediaStreamTracks();
+        this.clearSpeakingExamTimer();
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+        if (!keepSelfAudio) {
+            this.revokeRecordedAudioUrl();
+            if (this.seSelfAudioPlayer) {
+                this.seSelfAudioPlayer.removeAttribute('src');
+            }
+            if (this.seSelfAudioWrap) {
+                this.seSelfAudioWrap.classList.add('hidden');
+            }
+        }
     }
 
     updateSETimerDisplay() {
@@ -3524,7 +4063,7 @@ class FlashcardGame {
         const circle = this.seTimerCircle;
         const circumference = 131.95;
         const offset = circumference * (1 - remaining / total);
-        circle.setAttribute('stroke-dashoffset', offset);
+        circle.setAttribute('stroke-dashoffset', String(offset));
 
         if (remaining <= 5) {
             circle.setAttribute('stroke', 'var(--danger)');
@@ -3534,9 +4073,12 @@ class FlashcardGame {
             circle.setAttribute('stroke', 'var(--warning)');
             this.seTimer.classList.add('warning');
             this.seTimer.classList.remove('danger');
+        } else {
+            circle.setAttribute('stroke', 'var(--primary)');
+            this.seTimer.classList.remove('warning', 'danger');
         }
 
-        this.seTimerText.textContent = remaining;
+        this.seTimerText.textContent = String(remaining);
     }
 
     clearSpeakingExamTimer() {
@@ -3547,85 +4089,226 @@ class FlashcardGame {
     }
 
     // ============================================================
-    //  SPEAKING EXAM — EVALUATION
+    //  SPEAKING EXAM — REVIEW, CHECKLIST & SELF-ASSESSMENT
     // ============================================================
-    evaluateSpeakingAnswer(transcript) {
+    togglePeekModelInLearn() {
+        if (this.speakingExam.studyMode !== 'learn') return;
         const q = this.speakingExam.data[this.speakingExam.index];
         if (!q) return;
 
-        this.speakingExam.isAnswered = true;
+        this.speakingExam.peekedModel = !this.speakingExam.peekedModel;
+        if (this.speakingExam.peekedModel) {
+            this.populateModelComparisonCards(q);
+            this.seFeedback.classList.remove('hidden');
+            this.seChecklistBox.classList.add('hidden');
+            this.seFeedbackKeywords.classList.add('hidden');
+            this.seSelfAssessRow.classList.add('hidden');
+            this.sePeekModelBtn.textContent = '🙈 Verberg voorbeeld';
+        } else if (!this.speakingExam.isAnswered) {
+            this.seFeedback.classList.add('hidden');
+            this.sePeekModelBtn.textContent = '👁️ Bekijk voorbeeld alvast';
+        }
+    }
+
+    submitSpeakingAttempt() {
+        const q = this.speakingExam.data[this.speakingExam.index];
+        if (!q) return;
+
         if (this.speakingExam.isRecording) {
             this.stopSpeakingExamRecording();
         }
+        this.clearSpeakingExamTimer();
 
-        const cleaned = transcript.toLowerCase().replace(/[.,!?;:(){}[\]'"«»„""'…–—]/g, ' ').replace(/\s+/g, ' ').trim();
-        const words = cleaned.split(' ').filter(w => w.length > 1);
+        const firstSubmitForCurrent = !this.speakingExam.isAnswered;
+        this.speakingExam.isAnswered = true;
 
-        const matchedKeywords = q.keywords.filter(kw => cleaned.includes(kw.toLowerCase()));
+        // Reveal hints after attempt in Practice mode as well
+        this.renderSpeakingHints(q);
 
-        let wordWeight = 25;
-        let keywordWeight = 75;
-        let choiceWeight = 0;
+        const combinedResponse = [
+            this.speakingExam.typedAnswer,
+            this.speakingExam.transcript
+        ].filter(Boolean).join(' ').trim();
 
-        if (q.type === 'kiezenUitleggen') {
-            wordWeight = 15;
-            keywordWeight = 60;
-            choiceWeight = 25;
-        } else if (q.type === 'vraagAntwoord') {
-            wordWeight = 25;
-            keywordWeight = 75;
-        } else if (q.type === 'plaatjesBeschrijven') {
-            wordWeight = 20;
-            keywordWeight = 80;
-        } else if (q.type === 'verhaalVertellen') {
-            wordWeight = 20;
-            keywordWeight = 80;
-        }
+        const indicative = analyzeIndicativeResponse(combinedResponse, q, this.speakingExam.selectedChoice);
 
-        const wordScore = Math.min(words.length / Math.max(q.minWords, 1), 1.0) * wordWeight;
-        const keywordScore = q.keywords.length > 0
-            ? (matchedKeywords.length / q.keywords.length) * keywordWeight
-            : keywordWeight;
-        let choiceScore = 0;
-        if (choiceWeight > 0) {
-            choiceScore = this.speakingExam.selectedChoice !== null ? choiceWeight : 0;
-        }
+        this.showSpeakingExamFeedback(q, indicative);
 
-        const totalScore = Math.round(wordScore + keywordScore + choiceScore);
-        const passed = totalScore >= 60;
+        const { progress } = saveSpeakingQuestionProgress(null, q.id, {
+            incrementAttempt: firstSubmitForCurrent,
+            checkedPoints: this.speakingExam.checkedPoints
+        });
+        this.speakingProgress = progress;
 
-        this.speakingExam.score += totalScore;
-        this.speakingExam.maxScore += 100;
-        this.speakingExam.scores.push({ totalScore, passed, qId: q.id });
+        this.recordSessionAttempt(q, {
+            checkedPoints: this.speakingExam.checkedPoints,
+            selfRating: this.speakingExam.currentRating,
+            hadAudio: Boolean(this.speakingExam.recordedAudioUrl),
+            hadText: indicative.hasText
+        });
 
-        if (!passed) {
-            this.speakingExam.wrongQuestions.push({ question: q, score: totalScore });
-        }
-
-        this.showSpeakingExamFeedback(totalScore, passed, matchedKeywords, q, words.length);
         this.updateSEScoreTracker();
         this.updateSEProgressDots();
 
-        this.seNextBtn.parentElement.classList.remove('hidden');
+        this.seAttemptActions.classList.add('hidden');
+        this.seFooter.classList.remove('hidden');
         this.seNextBtn.focus();
     }
 
-    showSpeakingExamFeedback(score, passed, matchedKeywords, q, wordCount) {
-        this.seFeedback.classList.remove('hidden');
-        this.seFeedback.className = `se-feedback ${passed ? 'correct' : 'wrong'}`;
-        this.seFeedbackScore.textContent = `${score}/100`;
-
-        const foundList = matchedKeywords.map(k => `<span class="kw-found">✓${k}</span>`).join(', ');
-        const missedList = q.keywords.filter(k => !matchedKeywords.includes(k)).map(k => `<span class="kw-missed">${k}</span>`).join(', ');
-        this.seFeedbackKeywords.innerHTML = `
-            ${foundList ? 'Gevonden: ' + foundList + '<br>' : ''}
-            Gemist: ${missedList}<br>
-            Woorden: ${wordCount} (min. ${q.minWords})
-        `;
-
+    populateModelComparisonCards(q) {
         this.seFeedbackModel.classList.remove('hidden');
         this.seModelText.textContent = q.modelAnswer;
-        this.seListenModelBtn.style.display = 'inline-block';
+        this.seListenModelBtn.style.display = q.modelAnswer ? 'inline-flex' : 'none';
+
+        if (q.alternativeAnswer) {
+            this.seFeedbackAlt.classList.remove('hidden');
+            this.seAltModelText.textContent = q.alternativeAnswer;
+            this.seListenAltBtn.style.display = 'inline-flex';
+        } else {
+            this.seFeedbackAlt.classList.add('hidden');
+            this.seAltModelText.textContent = '';
+        }
+    }
+
+    showSpeakingExamFeedback(q, indicative) {
+        this.seFeedback.classList.remove('hidden');
+        this.seFeedback.className = 'se-feedback se-feedback-review';
+
+        // 1. Checklist (prioritized)
+        this.seChecklistBox.classList.remove('hidden');
+        const points = getChecklistPoints(q);
+        this.seChecklistItems.textContent = '';
+
+        points.forEach((pointText, idx) => {
+            const li = document.createElement('li');
+            li.className = 'se-checklist-item';
+
+            const label = document.createElement('label');
+            label.className = 'se-checklist-label';
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.className = 'se-checklist-checkbox';
+            checkbox.checked = this.speakingExam.checkedPoints.includes(idx);
+            checkbox.addEventListener('change', () => {
+                if (checkbox.checked) {
+                    if (!this.speakingExam.checkedPoints.includes(idx)) {
+                        this.speakingExam.checkedPoints.push(idx);
+                    }
+                } else {
+                    this.speakingExam.checkedPoints = this.speakingExam.checkedPoints.filter(i => i !== idx);
+                }
+                const { progress } = saveSpeakingQuestionProgress(null, q.id, {
+                    checkedPoints: this.speakingExam.checkedPoints
+                });
+                this.speakingProgress = progress;
+                this.recordSessionAttempt(q, { checkedPoints: [...this.speakingExam.checkedPoints] });
+            });
+
+            const span = document.createElement('span');
+            span.textContent = pointText;
+
+            label.appendChild(checkbox);
+            label.appendChild(span);
+            li.appendChild(label);
+            this.seChecklistItems.appendChild(li);
+        });
+
+        // 2. Model & Alternative Answers
+        this.populateModelComparisonCards(q);
+
+        // 3. Optional indicative keyword/word-count helper (no official score or pass/fail!)
+        this.seFeedbackKeywords.textContent = '';
+        if (indicative.hasText) {
+            this.seFeedbackKeywords.classList.remove('hidden');
+            const prefix = document.createElement('span');
+            prefix.textContent = `Indicatieve tekstcheck (geen officiële beoordeling): ${indicative.wordCount} woorden (richtlijn: ca. ${indicative.minWords}+)`;
+            this.seFeedbackKeywords.appendChild(prefix);
+
+            if (indicative.matchedKeywords.length > 0 || indicative.missedKeywords.length > 0) {
+                this.seFeedbackKeywords.appendChild(document.createElement('br'));
+                if (indicative.matchedKeywords.length > 0) {
+                    this.seFeedbackKeywords.appendChild(document.createTextNode('Herkende themawoorden: '));
+                    indicative.matchedKeywords.forEach((kw, i) => {
+                        if (i > 0) this.seFeedbackKeywords.appendChild(document.createTextNode(', '));
+                        const s = document.createElement('span');
+                        s.className = 'kw-found';
+                        s.textContent = `✓ ${kw}`;
+                        this.seFeedbackKeywords.appendChild(s);
+                    });
+                }
+                if (indicative.missedKeywords.length > 0) {
+                    if (indicative.matchedKeywords.length > 0) {
+                        this.seFeedbackKeywords.appendChild(document.createTextNode(' • '));
+                    }
+                    this.seFeedbackKeywords.appendChild(document.createTextNode('Voorbeeldwoorden niet letterlijk gebruikt: '));
+                    indicative.missedKeywords.forEach((kw, i) => {
+                        if (i > 0) this.seFeedbackKeywords.appendChild(document.createTextNode(', '));
+                        const s = document.createElement('span');
+                        s.className = 'kw-missed';
+                        s.textContent = kw;
+                        this.seFeedbackKeywords.appendChild(s);
+                    });
+                }
+            }
+        } else {
+            this.seFeedbackKeywords.classList.add('hidden');
+        }
+
+        // 4. Self-assessment buttons
+        this.seSelfAssessRow.classList.remove('hidden');
+        this.updateSelfAssessButtonsUI();
+    }
+
+    setSpeakingSelfRating(rating) {
+        const q = this.speakingExam.data[this.speakingExam.index];
+        if (!q) return;
+
+        this.speakingExam.currentRating = rating;
+        this.updateSelfAssessButtonsUI();
+
+        const { progress } = saveSpeakingQuestionProgress(null, q.id, {
+            selfRating: rating,
+            checkedPoints: this.speakingExam.checkedPoints
+        });
+        this.speakingProgress = progress;
+
+        this.recordSessionAttempt(q, { selfRating: rating });
+        this.updateSEScoreTracker();
+        this.updateSEProgressDots();
+    }
+
+    updateSelfAssessButtonsUI() {
+        const r = this.speakingExam.currentRating;
+        this.seRateGoodBtn.classList.toggle('active', r === 'good');
+        this.seRateGoodBtn.setAttribute('aria-pressed', String(r === 'good'));
+        this.seRatePracticeBtn.classList.toggle('active', r === 'practice');
+        this.seRatePracticeBtn.setAttribute('aria-pressed', String(r === 'practice'));
+    }
+
+    retryCurrentSpeakingQuestion() {
+        this.renderSpeakingExamQuestion();
+    }
+
+    recordSessionAttempt(q, patch = {}) {
+        const existingIdx = this.speakingExam.attempts.findIndex(a => a.qId === q.id);
+        const base = existingIdx >= 0
+            ? this.speakingExam.attempts[existingIdx]
+            : {
+                qId: q.id,
+                question: q,
+                selfRating: null,
+                checkedPoints: [],
+                hadAudio: false,
+                hadText: false
+            };
+
+        const merged = { ...base, ...patch };
+        if (existingIdx >= 0) {
+            this.speakingExam.attempts[existingIdx] = merged;
+        } else {
+            this.speakingExam.attempts.push(merged);
+        }
     }
 
     // ============================================================
@@ -3634,13 +4317,10 @@ class FlashcardGame {
     nextSpeakingExamQuestion() {
         this.speakingExam.index++;
 
-        this.seFeedback.classList.add('hidden');
-        this.seListenModelBtn.style.display = 'none';
-
         if (this.speakingExam.index >= this.speakingExam.data.length) {
+            this.cleanupSpeakingExamMedia();
             this.showSpeakingExamResults();
         } else {
-            this.seScoreTracker.classList.remove('hidden');
             this.renderSEProgressDots();
             this.renderSpeakingExamQuestion();
         }
@@ -3648,17 +4328,18 @@ class FlashcardGame {
 
     renderSEProgressDots() {
         const total = this.speakingExam.data.length;
-        this.seProgressDots.innerHTML = '';
+        this.seProgressDots.textContent = '';
 
         for (let i = 0; i < total; i++) {
+            const q = this.speakingExam.data[i];
+            const attempt = this.speakingExam.attempts.find(a => a.qId === q.id);
             const dot = document.createElement('span');
             dot.className = 'se-dot';
             if (i === this.speakingExam.index) dot.classList.add('current');
-            else if (i < this.speakingExam.index) {
-                const record = this.speakingExam.scores[i];
-                if (record) {
-                    dot.classList.add(record.passed ? 'correct' : 'wrong');
-                }
+            else if (attempt) {
+                if (attempt.selfRating === 'good') dot.classList.add('correct');
+                else if (attempt.selfRating === 'practice') dot.classList.add('needs-practice');
+                else dot.classList.add('practiced');
             }
             this.seProgressDots.appendChild(dot);
         }
@@ -3670,80 +4351,152 @@ class FlashcardGame {
 
     updateSEScoreTracker() {
         const total = this.speakingExam.data.length;
-        const answered = this.speakingExam.scores.length;
-        const avgScore = answered > 0
-            ? Math.round(this.speakingExam.scores.reduce((s, r) => s + r.totalScore, 0) / answered)
-            : 0;
+        const practiced = this.speakingExam.attempts.length;
+        const goodCount = this.speakingExam.attempts.filter(a => a.selfRating === 'good').length;
 
         this.seScoreTracker.classList.remove('hidden');
-        this.seScoreFill.style.width = answered > 0 ? `${(answered / total) * 100}%` : '0%';
-        this.seScoreCount.textContent = `${answered}/${total} beantwoord`;
-        this.seScorePct.textContent = `Gem. ${avgScore}%`;
+        this.seScoreFill.style.width = total > 0 ? `${(practiced / total) * 100}%` : '0%';
+        this.seScoreCount.textContent = `${practiced}/${total} geoefend`;
+        this.seScorePct.textContent = `${goodCount} zelf als goed beoordeeld`;
     }
 
     showSpeakingExamResults() {
         this.sePlayContainer.classList.add('hidden');
         this.seResultContainer.classList.remove('hidden');
 
-        const total = this.speakingExam.scores.length;
-        const avgScore = total > 0
-            ? Math.round(this.speakingExam.scores.reduce((s, r) => s + r.totalScore, 0) / total)
-            : 0;
-        const passedCount = this.speakingExam.scores.filter(r => r.passed).length;
-        const overallPassed = avgScore >= 60;
+        const total = this.speakingExam.data.length;
+        const practiced = this.speakingExam.attempts.length;
+        const goodCount = this.speakingExam.attempts.filter(a => a.selfRating === 'good').length;
+        const needsPractice = this.speakingExam.attempts.filter(a => a.selfRating === 'practice');
 
-        const circumference = 364.4;
-        const offset = circumference * (1 - avgScore / 100);
-        this.seResultRing.setAttribute('stroke-dashoffset', offset);
-        this.seResultRing.setAttribute('stroke', overallPassed ? 'var(--success)' : 'var(--danger)');
-        this.seResultPct.textContent = `${avgScore}%`;
-
-        this.seResultMsg.textContent = overallPassed
-            ? `✅ Geslaagd! (${passedCount}/${total} vragen ≥60%)`
-            : `❌ Nog niet geslaagd (${passedCount}/${total} vragen ≥60%)`;
-        this.seResultMsg.className = `se-result-msg ${overallPassed ? 'passed' : 'failed'}`;
+        this.seResultSummaryPill.textContent = `${practiced} / ${total} vragen geoefend`;
+        this.seResultMsg.textContent = needsPractice.length > 0
+            ? `Goed geoefend! ${goodCount} als 'Goed gelukt' gemarkeerd en ${needsPractice.length} om nog eens te oefenen.`
+            : `Goed bezig! Je hebt ${practiced} vragen geoefend (${goodCount} zelf als 'Goed gelukt' gemarkeerd).`;
+        this.seResultMsg.className = 'se-result-msg passed';
 
         const byType = {};
-        this.speakingExam.data.forEach((q, i) => {
-            const record = this.speakingExam.scores[i];
-            if (!record) return;
-            if (!byType[q.type]) byType[q.type] = { total: 0, count: 0 };
-            byType[q.type].total += record.totalScore;
-            byType[q.type].count++;
+        SPEAKING_TYPE_ORDER.forEach(type => {
+            byType[type] = { total: 0, practiced: 0, good: 0 };
         });
 
-        const typeLabels = {
-            'vraagAntwoord': 'Vraag & Antwoord',
-            'plaatjesBeschrijven': 'Plaatjes Beschrijven',
-            'kiezenUitleggen': 'Kiezen & Uitleggen',
-            'verhaalVertellen': 'Verhaal Vertellen'
-        };
+        this.speakingExam.data.forEach(q => {
+            if (!byType[q.type]) byType[q.type] = { total: 0, practiced: 0, good: 0 };
+            byType[q.type].total++;
+            const attempt = this.speakingExam.attempts.find(a => a.qId === q.id);
+            if (attempt) {
+                byType[q.type].practiced++;
+                if (attempt.selfRating === 'good') byType[q.type].good++;
+            }
+        });
 
-        this.seResultBreakdown.innerHTML = Object.entries(byType).map(([type, data]) => {
-            const avg = Math.round(data.total / data.count);
-            let cls = 'bad';
-            if (avg >= 80) cls = 'good';
-            else if (avg >= 60) cls = 'ok';
-            return `<div class="se-breakdown-row">
-                <span class="se-bd-label">${typeLabels[type] || type}</span>
-                <span class="se-bd-score ${cls}">${avg}%</span>
-            </div>`;
-        }).join('');
+        this.seResultBreakdown.textContent = '';
+        SPEAKING_TYPE_ORDER.forEach(type => {
+            const stats = byType[type];
+            if (!stats || stats.total === 0) return;
 
-        if (this.speakingExam.wrongQuestions.length > 0) {
+            const row = document.createElement('div');
+            row.className = 'se-breakdown-row';
+
+            const label = document.createElement('span');
+            label.className = 'se-bd-label';
+            label.textContent = `${SPEAKING_TYPE_META[type].partLabel}: ${SPEAKING_TYPE_META[type].key}`;
+
+            const scoreSpan = document.createElement('span');
+            scoreSpan.className = 'se-bd-score';
+            scoreSpan.textContent = `${stats.practiced}/${stats.total} geoefend (${stats.good} goed)`;
+
+            row.appendChild(label);
+            row.appendChild(scoreSpan);
+            this.seResultBreakdown.appendChild(row);
+        });
+
+        this.seWeakList.textContent = '';
+        if (needsPractice.length > 0) {
             this.seResultWeak.classList.remove('hidden');
-            this.seWeakList.innerHTML = this.speakingExam.wrongQuestions.map(wq =>
-                `<li><strong>${wq.question.promptNLShort}</strong> — ${wq.score}%</li>`
-            ).join('');
+            this.seRetryWeakBtn.classList.remove('hidden');
+            needsPractice.forEach(item => {
+                const li = document.createElement('li');
+                const strong = document.createElement('strong');
+                strong.textContent = item.question.promptNLShort;
+                li.appendChild(strong);
+                li.appendChild(document.createTextNode(` (${item.question.domain})`));
+                this.seWeakList.appendChild(li);
+            });
         } else {
             this.seResultWeak.classList.add('hidden');
+            this.seRetryWeakBtn.classList.add('hidden');
+        }
+    }
+
+    retryWeakSpeakingQuestions() {
+        const weakQuestions = this.speakingExam.attempts
+            .filter(a => a.selfRating === 'practice')
+            .map(a => a.question);
+        if (weakQuestions.length > 0) {
+            this.startSpeakingExam('weak', 'Aandachtspunten', weakQuestions);
         }
     }
 
     // ============================================================
-    //  SPEAKING EXAM — SVG PLACEHOLDERS
+    //  SPEAKING EXAM — SVG PLACEHOLDERS (SAFE DOM CREATION)
     // ============================================================
-    getPlaceholderSVG(type, alt) {
+    createSpeakingImageNode(img) {
+        if (img && img.src) {
+            const imageEl = document.createElement('img');
+            imageEl.src = img.src;
+            imageEl.alt = img.alt || 'Afbeelding bij spreekvraag';
+            imageEl.className = 'se-question-photo';
+            return imageEl;
+        }
+        const svgMarkup = this.getPlaceholderSVG(img?.svg || '', img?.alt || '');
+        if (svgMarkup) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(svgMarkup, 'image/svg+xml');
+            const parsedSvg = doc.documentElement;
+            if (parsedSvg && parsedSvg.tagName.toLowerCase() === 'svg' && !doc.querySelector('parsererror')) {
+                if (img?.alt) parsedSvg.setAttribute('aria-label', img.alt);
+                parsedSvg.setAttribute('role', 'img');
+                return document.importNode(parsedSvg, true);
+            }
+        }
+        return this.createFallbackSvgElement(img?.alt || img?.svg || 'Plaatje');
+    }
+
+    createFallbackSvgElement(labelText) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 200 150');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', '#94a3b8');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('width', '120');
+        svg.setAttribute('height', '90');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', labelText);
+
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', '10');
+        rect.setAttribute('y', '10');
+        rect.setAttribute('width', '180');
+        rect.setAttribute('height', '130');
+        rect.setAttribute('rx', '8');
+        rect.setAttribute('fill', '#f8fafc');
+
+        const text = document.createElementNS(ns, 'text');
+        text.setAttribute('x', '100');
+        text.setAttribute('y', '80');
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('font-size', '11');
+        text.setAttribute('fill', '#64748b');
+        text.textContent = labelText.slice(0, 28);
+
+        svg.appendChild(rect);
+        svg.appendChild(text);
+        return svg;
+    }
+
+    getPlaceholderSVG(type) {
         const svgs = {
             // Deel 2 placeholders
             womanRunning: `<svg viewBox="0 0 200 150" fill="none" stroke="#6366f1" stroke-width="3" width="130" height="100"><rect x="10" y="10" width="180" height="130" rx="8" fill="#eef2ff"/><circle cx="100" cy="55" r="14" stroke-width="2.5"/><line x1="100" y1="69" x2="100" y2="105"/><line x1="100" y1="80" x2="80" y2="95"/><line x1="100" y1="80" x2="120" y2="95"/><line x1="100" y1="105" x2="78" y2="130"/><line x1="100" y1="105" x2="118" y2="118"/><text x="100" y="145" text-anchor="middle" font-size="9" fill="#64748b">park</text></svg>`,
@@ -3812,7 +4565,7 @@ class FlashcardGame {
             withBrother: `<svg viewBox="0 0 200 150" fill="none" stroke="#6366f1" stroke-width="3" width="100" height="80"><circle cx="70" cy="50" r="12"/><line x1="70" y1="62" x2="70" y2="85"/><circle cx="130" cy="55" r="12"/><line x1="130" y1="67" x2="130" y2="85"/><line x1="70" y1="75" x2="130" y2="78"/><text x="100" y="130" text-anchor="middle" font-size="9" fill="#64748b">met broer</text></svg>`,
         };
 
-        return svgs[type] || `<svg viewBox="0 0 200 150" fill="none" stroke="#94a3b8" stroke-width="2" width="100" height="80"><rect x="10" y="10" width="180" height="130" rx="8" fill="#f8fafc"/><text x="100" y="80" text-anchor="middle" font-size="12" fill="#94a3b8">${alt || type}</text></svg>`;
+        return svgs[type] || null;
     }
 }
 

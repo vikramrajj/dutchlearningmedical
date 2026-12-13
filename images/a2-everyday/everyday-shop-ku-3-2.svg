@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Plastic tasje kopen</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#f8fafc"/>
+  <rect y="150" width="320" height="70" fill="#e2e8f0"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><path d="M118,52 L118,80 L102,175 L218,175 L202,80 L202,52 L182,52 L182,78 L138,78 L138,52 Z" fill="#e0f2fe" stroke="#60a5fa" stroke-width="3"/><rect x="132" y="114" width="56" height="24" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="160" y="130" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f172a">€ 0,50</text>
+</svg>

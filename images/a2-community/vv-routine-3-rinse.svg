@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <clipPath id="cardClip"><rect x="4" y="4" width="312" height="232" rx="16"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+<rect x="4" y="4" width="312" height="168" fill="#e0f2fe"/>
+    <rect x="4" y="172" width="312" height="64" fill="#cbd5e1"/>
+    <line x1="4" y1="172" x2="316" y2="172" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="86" y="24" width="118" height="74" rx="8" fill="#f0f9ff" stroke="#64748b" stroke-width="3"/>
+<g transform="translate(144,74) scale(0.86,0.86)">
+    <line x1="-6" y1="68" x2="-6" y2="104" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+    <line x1="6" y1="68" x2="6" y2="104" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="-8" cy="107" rx="7" ry="4" fill="#0f172a"/>
+    <ellipse cx="9" cy="107" rx="7" ry="4" fill="#0f172a"/>
+    <rect x="-15" y="30" width="30" height="42" rx="10" fill="#ec4899"/>
+    <path d="M-13 38 L-20 58" fill="none" stroke="#ec4899" stroke-width="7" stroke-linecap="round"/>
+    <path d="M13 38 L34 44" fill="none" stroke="#ec4899" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="36" cy="44" r="4.5" fill="#f4c7a1"/>
+    <path d="M-17 10 Q-19 32 -12 34 L12 34 Q19 32 17 10 Q14 -6 0 -6 Q-14 -6 -17 10Z" fill="#92400e"/>
+    <circle cx="0" cy="13" r="14.5" fill="#f4c7a1"/>
+    <path d="M-14 10 Q-14 -3 0 -3 Q14 -3 14 10 Q6 1 0 3 Q-6 1 -14 10Z" fill="#92400e"/>
+    <circle cx="-5" cy="12" r="1.7" fill="#0f172a"/>
+    <circle cx="5" cy="12" r="1.7" fill="#0f172a"/>
+    <path d="M-5 19 Q0 24 5 19" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+<polygon points="168,108 186,108 183,130 171,130" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+<rect x="74" y="138" width="142" height="16" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<rect x="132" y="154" width="24" height="26" fill="#e2e8f0"/>
+  </g>
+</svg>

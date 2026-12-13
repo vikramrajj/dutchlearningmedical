@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Papieren brieven in de brievenbus</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="145" fill="#dbeafe"/>
+  <rect y="145" width="320" height="75" fill="#86efac"/><rect x="115" y="54" width="90" height="82" rx="6" fill="#16a34a" stroke="#14532d" stroke-width="3"/><line x1="160" y1="136" x2="160" y2="195" stroke="#475569" stroke-width="8"/><rect x="132" y="72" width="56" height="10" fill="#0f172a"/><rect x="138" y="84" width="44" height="26" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+</svg>

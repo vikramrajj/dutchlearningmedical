@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>'s Avonds werken</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#1e293b"/>
+  <rect y="150" width="320" height="70" fill="#334155"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><circle cx="65" cy="52" r="20" fill="#fef08a"/><circle cx="74" cy="46" r="18" fill="#1e293b"/><circle cx="112" cy="36" r="2.5" fill="#ffffff"/><circle cx="272" cy="48" r="2.5" fill="#ffffff"/><circle cx="250" cy="32" r="2" fill="#ffffff"/><circle cx="200" cy="96" r="46" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <line x1="200" y1="96" x2="179.3" y2="108.0" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="200" y1="96" x2="200.0" y2="60.1" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="200" cy="96" r="2.5" fill="#0f172a"/>
+  <rect x="178" y="146" width="44" height="16" rx="4" fill="#1e293b"/><text x="200" y="157" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#ffffff">20:00</text>
+</svg>

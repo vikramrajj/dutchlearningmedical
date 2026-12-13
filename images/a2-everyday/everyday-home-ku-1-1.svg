@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Appartement met balkon</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="145" fill="#dbeafe"/>
+  <rect y="145" width="320" height="75" fill="#cbd5e1"/><circle cx="275" cy="36" r="16" fill="#facc15"/>
+  <g stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round">
+    <line x1="275" y1="12" x2="275" y2="17"/>
+    <line x1="275" y1="55" x2="275" y2="60"/>
+    <line x1="251" y1="36" x2="256" y2="36"/>
+    <line x1="294" y1="36" x2="299" y2="36"/>
+  </g><rect x="80" y="30" width="150" height="145" rx="4" fill="#e11d48" opacity="0.85" stroke="#881337" stroke-width="2"/><rect x="98" y="46" width="34" height="32" fill="#e0f2fe" stroke="#fff" stroke-width="2"/><rect x="178" y="46" width="34" height="32" fill="#e0f2fe" stroke="#fff" stroke-width="2"/><rect x="98" y="96" width="40" height="38" fill="#e0f2fe" stroke="#fff" stroke-width="2"/><rect x="172" y="96" width="40" height="38" fill="#e0f2fe" stroke="#fff" stroke-width="2"/><rect x="86" y="120" width="64" height="16" fill="none" stroke="#1e293b" stroke-width="3"/><rect x="160" y="120" width="64" height="16" fill="none" stroke="#1e293b" stroke-width="3"/><circle cx="105" cy="118" r="5" fill="#facc15"/><circle cx="118" cy="118" r="5" fill="#f43f5e"/><circle cx="131" cy="118" r="5" fill="#22c55e"/>
+</svg>

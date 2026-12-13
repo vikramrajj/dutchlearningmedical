@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Zelf koken</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#fefce8"/>
+  <rect y="150" width="320" height="70" fill="#cbd5e1"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><rect x="65" y="110" width="190" height="80" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><ellipse cx="160" cy="110" rx="45" ry="7" fill="#334155"/><rect x="122" y="65" width="76" height="44" rx="5" fill="#94a3b8" stroke="#475569" stroke-width="2"/><path d="M140,56 Q135,44 142,34 M160,54 Q155,40 162,30 M180,56 Q175,44 182,34" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="176" y1="68" x2="210" y2="38" stroke="#92400e" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="100" r="9" fill="#ef4444"/><ellipse cx="235" cy="103" rx="16" ry="7" fill="#f97316"/>
+</svg>

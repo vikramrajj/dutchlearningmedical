@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Gemeente repareert de straatlamp</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="145" fill="#1e293b"/>
+  <rect y="145" width="320" height="75" fill="#475569"/><line x1="215" y1="45" x2="215" y2="170" stroke="#94a3b8" stroke-width="6"/><circle cx="235" cy="54" r="12" fill="#facc15"/><circle cx="235" cy="54" r="24" fill="#fef08a" opacity="0.35"/><rect x="55" y="112" width="110" height="58" rx="6" fill="#f97316"/><circle cx="80" cy="172" r="10" fill="#0f172a"/><circle cx="145" cy="172" r="10" fill="#0f172a"/><line x1="115" y1="112" x2="185" y2="62" stroke="#cbd5e1" stroke-width="5"/>
+</svg>

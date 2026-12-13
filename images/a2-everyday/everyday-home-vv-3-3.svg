@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Monteur repareert de verwarming</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#fff7ed"/>
+  <rect y="150" width="320" height="70" fill="#cbd5e1"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><rect x="175" y="102" width="90" height="60" rx="5" fill="#ffffff" stroke="#ef4444" stroke-width="3"/><path d="M195,92 Q200,82 195,72 M220,92 Q225,82 220,72 M245,92 Q250,82 245,72" stroke="#f97316" stroke-width="2.5" fill="none"/><rect x="200" y="34" width="46" height="28" rx="6" fill="#16a34a"/><text x="223" y="53" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#fff">20°C</text><g transform="translate(105,118) scale(1.0)">
+  <line x1="-7" y1="36" x2="-9" y2="68" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+  <line x1="7" y1="36" x2="9" y2="68" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="-10" cy="70" rx="6" ry="3" fill="#334155"/>
+  <ellipse cx="10" cy="70" rx="6" ry="3" fill="#334155"/>
+  <rect x="-14" y="4" width="28" height="34" rx="8" fill="#f59e0b"/>
+  <path d="M-13,10 L-22,28" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="-22" cy="30" r="4" fill="#f1c29b"/>
+  <path d="M13,10 L46,18" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/><line x1="46" y1="18" x2="66" y2="18" stroke="#475569" stroke-width="5"/>
+  <circle cx="0" cy="-12" r="14" fill="#f1c29b"/>
+  <path d="M-14,-14 C-14,-29 14,-29 14,-14 C10,-21 -10,-21 -14,-14 Z" fill="#3f2d21"/>
+  <circle cx="-5" cy="-13" r="1.7" fill="#1e293b"/>
+  <circle cx="5" cy="-13" r="1.7" fill="#1e293b"/>
+  <path d="M-5,-7 Q0,-3 5,-7" stroke="#7c2d12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g><rect x="42" y="158" width="38" height="26" rx="3" fill="#dc2626"/>
+</svg>

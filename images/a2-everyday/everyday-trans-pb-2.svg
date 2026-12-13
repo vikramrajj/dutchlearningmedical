@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Trein heeft vertraging op perron</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="145" fill="#e2e8f0"/>
+  <rect y="145" width="320" height="75" fill="#94a3b8"/><rect x="75" y="24" width="170" height="58" rx="6" fill="#1e3a8a" stroke="#ffffff" stroke-width="3"/><text x="160" y="48" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">Utrecht CS</text><rect x="112" y="54" width="96" height="22" rx="4" fill="#ef4444"/><text x="160" y="69" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#ffffff">+15 min</text><g transform="translate(85,125) scale(1.0)">
+  <line x1="-7" y1="36" x2="-9" y2="68" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+  <line x1="7" y1="36" x2="9" y2="68" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="-10" cy="70" rx="6" ry="3" fill="#334155"/>
+  <ellipse cx="10" cy="70" rx="6" ry="3" fill="#334155"/>
+  <rect x="-14" y="4" width="28" height="34" rx="8" fill="#0ea5e9"/>
+  <path d="M-13,10 L-22,28" stroke="#0ea5e9" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="-22" cy="30" r="4" fill="#f1c29b"/>
+  <path d="M13,10 L22,28" stroke="#0ea5e9" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="22" cy="30" r="4" fill="#f1c29b"/>
+  <circle cx="0" cy="-12" r="14" fill="#f1c29b"/>
+  <path d="M-14,-14 C-14,-29 14,-29 14,-14 C10,-21 -10,-21 -14,-14 Z" fill="#3f2d21"/>
+  <circle cx="-5" cy="-13" r="1.7" fill="#1e293b"/>
+  <circle cx="5" cy="-13" r="1.7" fill="#1e293b"/>
+  <path d="M-5,-5 Q0,-9 5,-5" stroke="#7c2d12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g><g transform="translate(175,125) scale(1.0)">
+  <line x1="-7" y1="36" x2="-9" y2="68" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+  <line x1="7" y1="36" x2="9" y2="68" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="-10" cy="70" rx="6" ry="3" fill="#334155"/>
+  <ellipse cx="10" cy="70" rx="6" ry="3" fill="#334155"/>
+  <rect x="-14" y="4" width="28" height="34" rx="8" fill="#f43f5e"/>
+  <path d="M-13,10 L-22,28" stroke="#f43f5e" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="-22" cy="30" r="4" fill="#f1c29b"/>
+  <path d="M13,10 L22,28" stroke="#f43f5e" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="22" cy="30" r="4" fill="#f1c29b"/>
+  <circle cx="0" cy="-12" r="14" fill="#f1c29b"/>
+  <path d="M-14,-14 C-14,-29 14,-29 14,-14 C10,-21 -10,-21 -14,-14 Z" fill="#3f2d21"/>
+  <circle cx="-5" cy="-13" r="1.7" fill="#1e293b"/>
+  <circle cx="5" cy="-13" r="1.7" fill="#1e293b"/>
+  <path d="M-5,-7 Q0,-3 5,-7" stroke="#7c2d12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g><rect x="195" y="152" width="24" height="36" rx="3" fill="#475569"/>
+</svg>

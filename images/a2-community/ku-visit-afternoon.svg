@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <clipPath id="cardClip"><rect x="4" y="4" width="312" height="232" rx="16"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+<rect x="4" y="4" width="312" height="168" fill="#fefce8"/>
+    <rect x="4" y="172" width="312" height="64" fill="#fef3c7"/>
+    <line x1="4" y1="172" x2="316" y2="172" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="36" y="36" width="68" height="54" rx="4" fill="#bae6fd" stroke="#94a3b8" stroke-width="2.5"/>
+    <circle cx="86" cy="52" r="9" fill="#fde047"/>
+    <path d="M48 68 Q58 60 68 68 Q72 72 48 72Z" fill="#ffffff" opacity="0.9"/>
+    <line x1="70" y1="36" x2="70" y2="90" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="36" y1="63" x2="104" y2="63" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="212" cy="92" r="46" fill="#ffffff" stroke="#334155" stroke-width="2.5"/><line x1="254.0" y1="92.0" x2="256.5" y2="92.0" stroke="#64748b" stroke-width="1.2"/><line x1="248.4" y1="113.0" x2="250.5" y2="114.2" stroke="#64748b" stroke-width="1.2"/><line x1="233.0" y1="128.4" x2="234.2" y2="130.5" stroke="#64748b" stroke-width="1.2"/><line x1="212.0" y1="134.0" x2="212.0" y2="136.5" stroke="#64748b" stroke-width="1.2"/><line x1="191.0" y1="128.4" x2="189.8" y2="130.5" stroke="#64748b" stroke-width="1.2"/><line x1="175.6" y1="113.0" x2="173.5" y2="114.2" stroke="#64748b" stroke-width="1.2"/><line x1="170.0" y1="92.0" x2="167.5" y2="92.0" stroke="#64748b" stroke-width="1.2"/><line x1="175.6" y1="71.0" x2="173.5" y2="69.8" stroke="#64748b" stroke-width="1.2"/><line x1="191.0" y1="55.6" x2="189.7" y2="53.5" stroke="#64748b" stroke-width="1.2"/><line x1="212.0" y1="50.0" x2="212.0" y2="47.5" stroke="#64748b" stroke-width="1.2"/><line x1="233.0" y1="55.6" x2="234.2" y2="53.5" stroke="#64748b" stroke-width="1.2"/><line x1="248.4" y1="71.0" x2="250.5" y2="69.7" stroke="#64748b" stroke-width="1.2"/><line x1="212" y1="92" x2="235.9" y2="92.0" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/><line x1="212" y1="92" x2="212.0" y2="57.0" stroke="#ef4444" stroke-width="1.8" stroke-linecap="round"/><circle cx="212" cy="92" r="2.2" fill="#0f172a"/>
+<polygon points="104,48 168,172 80,172" fill="#fde047" opacity="0.2"/>
+  </g>
+</svg>

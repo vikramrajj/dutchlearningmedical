@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Wandelen in het bos</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="145" fill="#dbeafe"/>
+  <rect y="145" width="320" height="75" fill="#4ade80"/><g transform="translate(65,130) scale(1.1)">
+    <rect x="-6" y="0" width="12" height="36" fill="#92400e"/>
+    <circle cx="0" cy="-14" r="24" fill="#22c55e"/>
+    <circle cx="-14" cy="-4" r="16" fill="#16a34a"/>
+    <circle cx="14" cy="-4" r="16" fill="#16a34a"/>
+  </g><g transform="translate(135,122) scale(1.2)">
+    <rect x="-6" y="0" width="12" height="36" fill="#92400e"/>
+    <circle cx="0" cy="-14" r="24" fill="#22c55e"/>
+    <circle cx="-14" cy="-4" r="16" fill="#16a34a"/>
+    <circle cx="14" cy="-4" r="16" fill="#16a34a"/>
+  </g><g transform="translate(215,128) scale(1.0)">
+    <rect x="-6" y="0" width="12" height="36" fill="#92400e"/>
+    <circle cx="0" cy="-14" r="24" fill="#22c55e"/>
+    <circle cx="-14" cy="-4" r="16" fill="#16a34a"/>
+    <circle cx="14" cy="-4" r="16" fill="#16a34a"/>
+  </g><g transform="translate(275,134) scale(0.9)">
+    <rect x="-6" y="0" width="12" height="36" fill="#92400e"/>
+    <circle cx="0" cy="-14" r="24" fill="#22c55e"/>
+    <circle cx="-14" cy="-4" r="16" fill="#16a34a"/>
+    <circle cx="14" cy="-4" r="16" fill="#16a34a"/>
+  </g><path d="M130,220 L165,145 L185,145 L220,220 Z" fill="#d97706"/>
+</svg>

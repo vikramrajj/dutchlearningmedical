@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Leren uit een papieren boek</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#fffbeb"/>
+  <rect y="150" width="320" height="70" fill="#e2e8f0"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><rect x="65" y="54" width="94" height="118" rx="4" fill="#ffffff" stroke="#3b82f6" stroke-width="4"/><rect x="161" y="54" width="94" height="118" rx="4" fill="#ffffff" stroke="#3b82f6" stroke-width="4"/><line x1="82" y1="80" x2="142" y2="80" stroke="#94a3b8" stroke-width="4"/><line x1="82" y1="102" x2="142" y2="102" stroke="#94a3b8" stroke-width="4"/><line x1="178" y1="80" x2="238" y2="80" stroke="#facc15" stroke-width="6"/><line x1="178" y1="102" x2="238" y2="102" stroke="#94a3b8" stroke-width="4"/>
+</svg>

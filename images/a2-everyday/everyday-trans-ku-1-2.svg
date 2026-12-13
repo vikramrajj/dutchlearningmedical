@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Met de tram reizen</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="145" fill="#dbeafe"/>
+  <rect y="145" width="320" height="75" fill="#cbd5e1"/><line x1="0" y1="184" x2="320" y2="184" stroke="#475569" stroke-width="4"/><rect x="55" y="74" width="210" height="88" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="4"/><rect x="55" y="128" width="210" height="34" rx="8" fill="#0284c7"/><rect x="75" y="88" width="42" height="32" fill="#bae6fd"/><rect x="135" y="88" width="50" height="32" fill="#bae6fd"/><rect x="202" y="88" width="42" height="32" fill="#bae6fd"/><circle cx="105" cy="170" r="10" fill="#0f172a"/><circle cx="215" cy="170" r="10" fill="#0f172a"/><path d="M140,74 L160,48 L180,74" stroke="#334155" stroke-width="3" fill="none"/>
+</svg>

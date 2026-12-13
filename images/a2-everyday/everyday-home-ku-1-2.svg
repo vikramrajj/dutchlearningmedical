@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Huis met tuin</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="145" fill="#dbeafe"/>
+  <rect y="145" width="320" height="75" fill="#4ade80"/><circle cx="42" cy="36" r="16" fill="#facc15"/>
+  <g stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round">
+    <line x1="42" y1="12" x2="42" y2="17"/>
+    <line x1="42" y1="55" x2="42" y2="60"/>
+    <line x1="18" y1="36" x2="23" y2="36"/>
+    <line x1="61" y1="36" x2="66" y2="36"/>
+  </g><polygon points="160,34 85,84 235,84" fill="#b91c1c"/><rect x="100" y="84" width="120" height="72" fill="#fde68a" stroke="#b45309" stroke-width="2"/><rect x="118" y="102" width="30" height="28" fill="#bae6fd" stroke="#78350f" stroke-width="2"/><rect x="168" y="108" width="28" height="48" fill="#78350f"/><g transform="translate(52,130) scale(0.9)">
+    <rect x="-6" y="0" width="12" height="36" fill="#92400e"/>
+    <circle cx="0" cy="-14" r="24" fill="#22c55e"/>
+    <circle cx="-14" cy="-4" r="16" fill="#16a34a"/>
+    <circle cx="14" cy="-4" r="16" fill="#16a34a"/>
+  </g><rect x="228" y="162" width="54" height="10" rx="2" fill="#92400e"/><circle cx="115" cy="182" r="6" fill="#f43f5e"/><circle cx="135" cy="186" r="6" fill="#facc15"/><circle cx="155" cy="180" r="6" fill="#a855f7"/>
+</svg>

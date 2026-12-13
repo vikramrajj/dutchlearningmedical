@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Gewone fiets met mandje</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="145" fill="#fefce8"/>
+  <rect y="145" width="320" height="75" fill="#cbd5e1"/><circle cx="105" cy="148" r="28" fill="none" stroke="#1e293b" stroke-width="5"/><circle cx="215" cy="148" r="28" fill="none" stroke="#1e293b" stroke-width="5"/><path d="M105,148 L145,105 L195,105 L215,148 M145,105 L160,148 L105,148" stroke="#16a34a" stroke-width="5" fill="none"/><rect x="202" y="82" width="28" height="20" rx="3" fill="#b45309"/>
+</svg>

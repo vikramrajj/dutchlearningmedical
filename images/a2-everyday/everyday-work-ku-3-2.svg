@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Vijf dagen per week werken</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#f8fafc"/>
+  <rect y="150" width="320" height="70" fill="#e2e8f0"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><rect x="40" y="38" width="240" height="140" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/><rect x="52" y="62" width="40" height="90" rx="4" fill="#2563eb"/><text x="72" y="112" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#fff">MA</text><rect x="96" y="62" width="40" height="90" rx="4" fill="#2563eb"/><text x="116" y="112" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#fff">DI</text><rect x="140" y="62" width="40" height="90" rx="4" fill="#2563eb"/><text x="160" y="112" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#fff">WO</text><rect x="184" y="62" width="40" height="90" rx="4" fill="#2563eb"/><text x="204" y="112" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#fff">DO</text><rect x="228" y="62" width="40" height="90" rx="4" fill="#2563eb"/><text x="248" y="112" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#fff">VR</text>
+</svg>

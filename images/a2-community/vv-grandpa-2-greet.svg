@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <clipPath id="cardClip"><rect x="4" y="4" width="312" height="232" rx="16"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+<rect x="4" y="4" width="312" height="168" fill="#f8fafc"/>
+    <rect x="4" y="172" width="312" height="64" fill="#e2e8f0"/>
+    <line x1="4" y1="172" x2="316" y2="172" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="168" y="136" width="124" height="14" rx="4" fill="#64748b"/>
+<rect x="172" y="114" width="24" height="22" rx="5" fill="#ffffff"/>
+<circle cx="192" cy="98" r="13" fill="#f4c7a1"/>
+<path d="M179 95 Q179 84 192 84 Q205 84 205 95 Q197 89 179 95Z" fill="#cbd5e1"/>
+<circle cx="188" cy="98" r="1.5" fill="#0f172a"/><circle cx="196" cy="98" r="1.5" fill="#0f172a"/>
+<path d="M188 104 Q192 108 196 104" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+<rect x="178" y="112" width="110" height="26" rx="8" fill="#60a5fa"/>
+<g transform="translate(62,72) scale(0.92,0.92)">
+    <line x1="-6" y1="68" x2="-6" y2="104" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+    <line x1="6" y1="68" x2="6" y2="104" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="-8" cy="107" rx="7" ry="4" fill="#0f172a"/>
+    <ellipse cx="9" cy="107" rx="7" ry="4" fill="#0f172a"/>
+    <rect x="-15" y="30" width="30" height="42" rx="10" fill="#2563eb"/>
+    <path d="M-13 38 L-20 58" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+    <path d="M13 38 L28 16" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="29" cy="14" r="4.5" fill="#f4c7a1"/>
+    <circle cx="0" cy="13" r="14.5" fill="#f4c7a1"/>
+    <path d="M-14 10 Q-14 -4 0 -4 Q14 -4 14 10 Q9 2 0 3 Q-9 2 -14 10Z" fill="#3b2f2f"/>
+    <circle cx="-5" cy="12" r="1.7" fill="#0f172a"/>
+    <circle cx="5" cy="12" r="1.7" fill="#0f172a"/>
+    <path d="M-5 19 Q0 24 5 19" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+<g transform="translate(108,98) scale(0.72,0.72)">
+    <line x1="-6" y1="68" x2="-6" y2="104" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+    <line x1="6" y1="68" x2="6" y2="104" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="-8" cy="107" rx="7" ry="4" fill="#0f172a"/>
+    <ellipse cx="9" cy="107" rx="7" ry="4" fill="#0f172a"/>
+    <rect x="-15" y="30" width="30" height="42" rx="10" fill="#f43f5e"/>
+    <path d="M-13 38 L-21 58" fill="none" stroke="#f43f5e" stroke-width="7" stroke-linecap="round"/>
+    <path d="M13 38 L21 58" fill="none" stroke="#f43f5e" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="22" cy="59" r="4.2" fill="#f4c7a1"/>
+    <circle cx="-22" cy="59" r="4.2" fill="#f4c7a1"/>
+    <path d="M-17 10 Q-19 32 -12 34 L12 34 Q19 32 17 10 Q14 -6 0 -6 Q-14 -6 -17 10Z" fill="#5c3a21"/>
+    <circle cx="0" cy="13" r="14.5" fill="#f4c7a1"/>
+    <path d="M-14 10 Q-14 -3 0 -3 Q14 -3 14 10 Q6 1 0 3 Q-6 1 -14 10Z" fill="#5c3a21"/>
+    <circle cx="-5" cy="12" r="1.7" fill="#0f172a"/>
+    <circle cx="5" cy="12" r="1.7" fill="#0f172a"/>
+    <path d="M-5 19 Q0 24 5 19" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+<g transform="translate(130,118) scale(0.75)">
+    <polygon points="-8,0 8,0 4,22 -4,22" fill="#86efac" stroke="#16a34a" stroke-width="1.5"/>
+    <line x1="0" y1="4" x2="-10" y2="-14" stroke="#15803d" stroke-width="2"/>
+    <circle cx="-10" cy="-14" r="6" fill="#facc15"/>
+    <circle cx="-10" cy="-14" r="2" fill="#92400e"/>
+    <line x1="0" y1="4" x2="0" y2="-18" stroke="#15803d" stroke-width="2"/>
+    <circle cx="0" cy="-18" r="6" fill="#fb923c"/>
+    <circle cx="0" cy="-18" r="2" fill="#92400e"/>
+    <line x1="0" y1="4" x2="10" y2="-12" stroke="#15803d" stroke-width="2"/>
+    <circle cx="10" cy="-12" r="6" fill="#f43f5e"/>
+    <circle cx="10" cy="-12" r="2" fill="#92400e"/>
+    <line x1="0" y1="4" x2="-5" y2="-8" stroke="#15803d" stroke-width="2"/>
+    <circle cx="-5" cy="-8" r="6" fill="#facc15"/>
+    <circle cx="-5" cy="-8" r="2" fill="#92400e"/>
+    <line x1="0" y1="4" x2="6" y2="-6" stroke="#15803d" stroke-width="2"/>
+    <circle cx="6" cy="-6" r="6" fill="#fde047"/>
+    <circle cx="6" cy="-6" r="2" fill="#92400e"/>
+    </g>
+  </g>
+</svg>

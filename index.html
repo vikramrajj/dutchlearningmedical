@@ -809,23 +809,57 @@
         </section>
 
         <!-- ===================== SPEAKING EXAM MODE ===================== -->
-        <section class="speaking-exam-section hidden" id="speakingExamSection">
+        <section class="speaking-exam-section hidden" id="speakingExamSection" aria-label="A2 Spreken Oefenen en Examen">
             <!-- TOPICS SCREEN -->
             <div id="seTopicsContainer" class="se-topics-container">
-                <h2 class="section-title">🗣️ Spreken Examen (A2)</h2>
-                <p class="section-subtitle">Oefen voor het officiële A2 Spreekexamen — 4 vraagtypen, 42 vragen</p>
+                <h2 class="section-title">🗣️ Spreken Oefenen &amp; Examen (A2)</h2>
+                <p class="section-subtitle" id="seBankSubtitle">Oefen voor het A2 Spreekexamen — 4 vraagtypen</p>
 
-                <!-- Full Exam Hero Button -->
+                <!-- Saved Progress Summary -->
+                <div class="se-progress-summary" id="seSavedProgressBar" aria-live="polite">
+                    <span id="seSavedProgressText">Voortgang: 0 vragen geoefend</span>
+                    <button type="button" class="btn-text se-reset-progress-btn hidden" id="seResetProgressBtn">
+                        Wis voortgang
+                    </button>
+                </div>
+
+                <!-- Learn vs Practice Mode Toggle -->
+                <div class="se-setup-panel">
+                    <div class="se-setup-row">
+                        <span class="se-setup-label" id="seStudyModeLabel">Oefenmodus</span>
+                        <div class="se-segmented" role="group" aria-labelledby="seStudyModeLabel">
+                            <button type="button" class="se-seg-btn active" id="seModeLearnBtn" aria-pressed="true">
+                                📖 Leren (met hints)
+                            </button>
+                            <button type="button" class="se-seg-btn" id="seModePracticeBtn" aria-pressed="false">
+                                🎯 Examen-oefening (hints verborgen)
+                            </button>
+                        </div>
+                        <p class="se-setup-hint" id="seStudyModeDescription">
+                            Leren toont direct zinsstarters, grammatica- en uitspraaktips.
+                        </p>
+                    </div>
+
+                    <!-- Domain Filters -->
+                    <div class="se-setup-row">
+                        <span class="se-setup-label" id="seDomainFilterLabel">Onderwerp / Domein</span>
+                        <div class="se-domain-filters" id="seDomainFilters" role="group" aria-labelledby="seDomainFilterLabel">
+                            <!-- Injected safely by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Balanced 16-Question Set Hero -->
                 <div class="full-exam-hero">
-                    <p class="hero-hint">Doe een volledig proefexamen met willekeurige vragen</p>
-                    <button class="btn btn-primary btn-large" id="seStartFullExamBtn">
-                        🎯 Start Volledig Examen (16 vragen)
+                    <p class="hero-hint" id="seFullExamHint">Gebalanceerde set van 16 vragen (4 per vraagtype, zonder herhalingen)</p>
+                    <button type="button" class="btn btn-primary btn-large" id="seStartFullExamBtn">
+                        🎯 Start Gebalanceerde Set (16 vragen)
                     </button>
                 </div>
 
                 <!-- Per-Type Accordion -->
                 <div class="se-accordion" id="seAccordion">
-                    <!-- Injected by JS -->
+                    <!-- Injected safely by JS -->
                 </div>
             </div>
 
@@ -834,45 +868,85 @@
                 <div class="se-card">
                     <div class="se-header">
                         <div class="se-header-left">
-                            <span class="se-topic-badge" id="seTopicBadge">Vraagtype</span>
-                            <button class="btn-text se-back-btn" id="seBackToTopics">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                            <div class="se-badges-row">
+                                <span class="se-topic-badge" id="seTopicBadge">Vraagtype</span>
+                                <span class="se-mode-badge" id="seStudyModeBadge">Leren</span>
+                                <span class="se-domain-badge" id="seDomainBadge">Domein</span>
+                            </div>
+                            <button type="button" class="btn-text se-back-btn" id="seBackToTopics">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                                 Terug naar onderwerpen
                             </button>
                         </div>
-                        <div class="se-timer" id="seTimer">
-                            <svg width="50" height="50" viewBox="0 0 50 50" class="se-timer-ring">
-                                <circle cx="25" cy="25" r="21" fill="none" stroke="var(--bg-tertiary)" stroke-width="4"/>
-                                <circle cx="25" cy="25" r="21" fill="none" stroke="var(--primary)" stroke-width="4"
-                                    stroke-dasharray="131.95" stroke-dashoffset="0" stroke-linecap="round"
-                                    transform="rotate(-90 25 25)" id="seTimerCircle"/>
-                            </svg>
-                            <span class="se-timer-text" id="seTimerText">20</span>
+                        <div class="se-header-right">
+                            <div class="se-rate-toggle" role="group" aria-label="Afspeelsnelheid Nederlands">
+                                <button type="button" class="se-rate-btn" id="seRateSlowBtn" aria-pressed="false" title="Langzaam Nederlands afspelen">
+                                    🐢 0.75×
+                                </button>
+                                <button type="button" class="se-rate-btn active" id="seRateNormalBtn" aria-pressed="true" title="Normale snelheid afspelen">
+                                    🔊 1.0×
+                                </button>
+                            </div>
+                            <div class="se-timer" id="seTimer" title="Richttijd voor dit antwoord">
+                                <svg width="50" height="50" viewBox="0 0 50 50" class="se-timer-ring" aria-hidden="true">
+                                    <circle cx="25" cy="25" r="21" fill="none" stroke="var(--bg-tertiary)" stroke-width="4"/>
+                                    <circle cx="25" cy="25" r="21" fill="none" stroke="var(--primary)" stroke-width="4"
+                                        stroke-dasharray="131.95" stroke-dashoffset="0" stroke-linecap="round"
+                                        transform="rotate(-90 25 25)" id="seTimerCircle"/>
+                                </svg>
+                                <span class="se-timer-text" id="seTimerText">20</span>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Progress Dots -->
-                    <div class="se-progress-dots" id="seProgressDots"></div>
+                    <div class="se-progress-dots" id="seProgressDots" aria-label="Voortgang van de vragen"></div>
 
-                    <!-- Score Tracker -->
+                    <!-- Session Tracker -->
                     <div class="se-score-tracker hidden" id="seScoreTracker">
                         <div class="se-score-bar">
                             <div class="se-score-fill" id="seScoreFill"></div>
                         </div>
                         <div class="se-score-info">
-                            <span class="se-score-count" id="seScoreCount">0/0</span>
-                            <span class="se-score-pct" id="seScorePct">0%</span>
+                            <span class="se-score-count" id="seScoreCount">0/0 geoefend</span>
+                            <span class="se-score-pct" id="seScorePct">0 goed gelukt</span>
                         </div>
                     </div>
 
                     <!-- Question Content -->
                     <div class="se-question-container">
-                        <!-- Prompt (auto-spoken) -->
+                        <!-- Prompt -->
                         <div class="se-prompt-box">
                             <p class="se-prompt-text" id="sePromptText"></p>
-                            <button class="speak-btn se-replay-btn" id="seReplayPromptBtn" title="Herhaal de vraag">
+                            <button type="button" class="speak-btn se-replay-btn" id="seReplayPromptBtn" title="Herhaal de vraag in het Nederlands">
                                 🔊 Herhalen
                             </button>
+                        </div>
+                        <p class="se-audio-notice hidden" id="seAudioNotice" aria-live="polite"></p>
+
+                        <!-- Learn Mode Hints Panel -->
+                        <div class="se-hints-panel hidden" id="seHintsPanel">
+                            <div class="se-hints-header">
+                                <span>💡 Spreekhulp &amp; Tips</span>
+                                <span class="se-hints-tag hidden" id="seHintsGenericTag">Algemene A2-tip</span>
+                            </div>
+                            <div class="se-hints-grid">
+                                <div class="se-hint-item" id="seHintStarterRow">
+                                    <span class="se-hint-label">Zinsbegin</span>
+                                    <div class="se-hint-value-row">
+                                        <span class="se-hint-value" id="seHintStarter"></span>
+                                        <button type="button" class="se-mini-speak-btn" id="seSpeakStarterBtn" aria-label="Beluister zinsbegin">🔊</button>
+                                    </div>
+                                </div>
+                                <div class="se-hint-item" id="seHintGrammarRow">
+                                    <span class="se-hint-label">Grammaticatip</span>
+                                    <span class="se-hint-value" id="seHintGrammar"></span>
+                                </div>
+                                <div class="se-hint-item" id="seHintPronunciationRow">
+                                    <span class="se-hint-label">Uitspraaktip</span>
+                                    <span class="se-hint-value" id="seHintPronunciation"></span>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Images Grid (for types 2, 3, 4) -->
@@ -882,40 +956,115 @@
                         <div class="se-choice-prompt hidden" id="seChoicePrompt"></div>
                         <div class="se-choice-grid hidden" id="seChoiceGrid"></div>
 
-                        <!-- Recording Area -->
+                        <!-- Recording & Typed Input Area -->
                         <div class="se-recording-area">
-                            <button class="se-mic-btn" id="seMicBtn" aria-label="Klik om te spreken">
-                                <span class="se-pulse-ring" id="sePulseRing"></span>
-                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-                                    <line x1="12" y1="19" x2="12" y2="23"/>
-                                    <line x1="8" y1="23" x2="16" y2="23"/>
-                                </svg>
-                            </button>
-                            <p class="se-status" id="seStatusText">Klik op de microfoon om te spreken</p>
-                            <p class="se-transcript" id="seLiveTranscript"></p>
+                            <div class="se-mic-controls">
+                                <button type="button" class="se-mic-btn" id="seMicBtn" aria-label="Start of stop microfoonopname" aria-pressed="false">
+                                    <span class="se-pulse-ring" id="sePulseRing" aria-hidden="true"></span>
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                        <line x1="12" y1="19" x2="12" y2="23"/>
+                                        <line x1="8" y1="23" x2="16" y2="23"/>
+                                    </svg>
+                                </button>
+                                <div class="se-mic-text-col">
+                                    <p class="se-status" id="seStatusText" aria-live="polite">Klik op de microfoon om je antwoord op te nemen</p>
+                                    <p class="se-mic-support-note hidden" id="seMicSupportNote" aria-live="polite"></p>
+                                </div>
+                            </div>
+
+                            <!-- Local Playback for Self-Listening -->
+                            <div class="se-self-audio hidden" id="seSelfAudioWrap">
+                                <label for="seSelfAudioPlayer" class="se-self-audio-label">🎧 Luister naar je eigen opname:</label>
+                                <audio id="seSelfAudioPlayer" controls preload="metadata"></audio>
+                            </div>
+
+                            <!-- Optional Live Transcript -->
+                            <p class="se-transcript hidden" id="seLiveTranscript" aria-live="polite"></p>
+
+                            <!-- Typed / Self-Assessment Fallback Input (always available) -->
+                            <div class="se-typed-box">
+                                <label for="seTypedAnswerInput" class="se-typed-label">
+                                    ✏️ Typ je antwoord in het Nederlands (of gebruik als spreeknotitie — werkt altijd zonder microfoon):
+                                </label>
+                                <textarea id="seTypedAnswerInput" class="se-typed-input" rows="3"
+                                    placeholder="Typ hier je antwoord in het Nederlands... (optioneel als je hardop spreekt)"></textarea>
+                            </div>
+
+                            <div class="se-attempt-actions" id="seAttemptActions">
+                                <button type="button" class="btn btn-primary" id="seSubmitAttemptBtn">
+                                    ✅ Vergelijk met voorbeeld &amp; checklist
+                                </button>
+                                <button type="button" class="btn btn-secondary hidden" id="sePeekModelBtn">
+                                    👁️ Bekijk voorbeeld alvast
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Feedback Panel -->
-                    <div class="se-feedback hidden" id="seFeedback">
+                    <!-- Feedback & Self-Review Panel -->
+                    <div class="se-feedback hidden" id="seFeedback" aria-live="polite">
                         <div class="se-feedback-content">
-                            <div class="se-feedback-score" id="seFeedbackScore"></div>
-                            <p class="se-feedback-keywords" id="seFeedbackKeywords"></p>
-                            <div class="se-feedback-model hidden" id="seFeedbackModel">
-                                <p class="se-model-label">✅ Voorbeeld antwoord:</p>
-                                <p class="se-model-text" id="seModelText"></p>
+                            <!-- 1. User Checklist (Prioritized) -->
+                            <div class="se-checklist-box" id="seChecklistBox">
+                                <h3 class="se-checklist-title">☑️ Antwoordchecklist — controleer je eigen antwoord</h3>
+                                <p class="se-checklist-sub">Vink aan wat je hebt gezegd of geschreven:</p>
+                                <ul class="se-checklist-list" id="seChecklistItems"></ul>
                             </div>
-                            <button class="btn btn-secondary" id="seListenModelBtn" style="margin-top: 8px; display: none;">
-                                🔊 Beluister voorbeeld
-                            </button>
+
+                            <!-- 2. Model & Alternative Answers -->
+                            <div class="se-models-grid">
+                                <div class="se-feedback-model" id="seFeedbackModel">
+                                    <div class="se-model-header">
+                                        <p class="se-model-label">✅ Voorbeeldantwoord</p>
+                                        <button type="button" class="btn btn-secondary se-listen-btn" id="seListenModelBtn">
+                                            🔊 Beluister voorbeeld
+                                        </button>
+                                    </div>
+                                    <p class="se-model-text" id="seModelText"></p>
+                                </div>
+
+                                <div class="se-feedback-model se-feedback-alt hidden" id="seFeedbackAlt">
+                                    <div class="se-model-header">
+                                        <p class="se-model-label se-alt-label">💬 Alternatief antwoord</p>
+                                        <button type="button" class="btn btn-secondary se-listen-btn" id="seListenAltBtn">
+                                            🔊 Beluister alternatief
+                                        </button>
+                                    </div>
+                                    <p class="se-model-text" id="seAltModelText"></p>
+                                </div>
+                            </div>
+
+                            <!-- 3. Indicative Text Note & Transcript Limitations -->
+                            <div class="se-indicative-box" id="seIndicativeBox">
+                                <p class="se-feedback-keywords hidden" id="seFeedbackKeywords"></p>
+                                <p class="se-limitation-note" id="seLimitationNote">
+                                    ℹ️ <strong>Let op:</strong> Automatische spraakherkenning en woordherkenning maken soms fouten bij uitspraak of accenten en beoordelen geen grammatica, synoniemen of echte uitspraak. Er is geen officiële examenscore; gebruik je eigen opname, het voorbeeldantwoord en de checklist hierboven.
+                                </p>
+                            </div>
+
+                            <!-- 4. Self-Assessment Controls -->
+                            <div class="se-self-assess" id="seSelfAssessRow">
+                                <span class="se-assess-label">Hoe ging deze vraag?</span>
+                                <div class="se-assess-buttons">
+                                    <button type="button" class="se-assess-btn se-assess-good" id="seRateGoodBtn" aria-pressed="false">
+                                        👍 Goed gelukt
+                                    </button>
+                                    <button type="button" class="se-assess-btn se-assess-practice" id="seRatePracticeBtn" aria-pressed="false">
+                                        🔁 Nog oefenen
+                                    </button>
+                                    <button type="button" class="btn btn-secondary se-retry-q-btn" id="seRetryQuestionBtn">
+                                        🎙️ Probeer opnieuw
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Footer -->
-                    <div class="se-footer">
-                        <button class="btn btn-primary btn-large" id="seNextBtn">
+                    <div class="se-footer hidden" id="seFooter">
+                        <button type="button" class="btn btn-primary btn-large" id="seNextBtn">
                             Volgende Vraag <span class="arrow">→</span>
                         </button>
                     </div>
@@ -925,28 +1074,23 @@
             <!-- RESULTS SCREEN -->
             <div id="seResultContainer" class="se-result-container hidden">
                 <div class="se-result-card">
-                    <h2>Examen Resultaat</h2>
-                    <div class="se-result-circle" id="seResultCircle">
-                        <svg width="140" height="140" viewBox="0 0 140 140">
-                            <circle cx="70" cy="70" r="58" fill="none" stroke="var(--bg-tertiary)" stroke-width="12"/>
-                            <circle cx="70" cy="70" r="58" fill="none" stroke="var(--primary)" stroke-width="12"
-                                stroke-dasharray="364.4" stroke-dashoffset="364.4" stroke-linecap="round"
-                                transform="rotate(-90 70 70)" id="seResultRing"/>
-                        </svg>
-                        <span class="se-result-pct" id="seResultPct">0%</span>
-                    </div>
+                    <h2>🗣️ Oefenoverzicht</h2>
+                    <div class="se-result-summary-pill" id="seResultSummaryPill">0 vragen geoefend</div>
                     <p class="se-result-msg" id="seResultMsg"></p>
 
                     <div class="se-result-breakdown" id="seResultBreakdown"></div>
 
                     <div class="se-result-weak hidden" id="seResultWeak">
-                        <h3>Aandachtspunten</h3>
+                        <h3>Nog een keer oefenen</h3>
                         <ul id="seWeakList"></ul>
+                        <button type="button" class="btn btn-secondary hidden" id="seRetryWeakBtn" style="margin-top: 0.75rem;">
+                            🔁 Oefen deze vragen opnieuw
+                        </button>
                     </div>
 
                     <div class="se-result-actions">
-                        <button class="btn btn-primary" id="seRestartBtn">Opnieuw proberen</button>
-                        <button class="btn btn-secondary" id="seFinishBtn">Terug naar onderwerpen</button>
+                        <button type="button" class="btn btn-primary" id="seRestartBtn">Nieuwe set starten</button>
+                        <button type="button" class="btn btn-secondary" id="seFinishBtn">Terug naar onderwerpen</button>
                     </div>
                 </div>
             </div>

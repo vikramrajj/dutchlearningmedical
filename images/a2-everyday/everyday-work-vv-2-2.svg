@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Ziek melden bij de manager</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#fefce8"/>
+  <rect y="150" width="320" height="70" fill="#e2e8f0"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><circle cx="62" cy="54" r="24" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <line x1="62" y1="54" x2="51.2" y2="60.2" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="62" y1="54" x2="62.0" y2="35.3" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="62" cy="54" r="2.5" fill="#0f172a"/>
+  <rect x="40" y="82" width="44" height="16" rx="4" fill="#1e293b"/><text x="62" y="93" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#ffffff">08:00</text><g transform="translate(165,115) scale(1.0)">
+  <line x1="-7" y1="36" x2="-9" y2="68" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+  <line x1="7" y1="36" x2="9" y2="68" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="-10" cy="70" rx="6" ry="3" fill="#334155"/>
+  <ellipse cx="10" cy="70" rx="6" ry="3" fill="#334155"/>
+  <rect x="-14" y="4" width="28" height="34" rx="8" fill="#fb7185"/>
+  <path d="M-13,10 L-22,28" stroke="#fb7185" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="-22" cy="30" r="4" fill="#f1c29b"/>
+  <path d="M13,10 L22,-10" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/><rect x="18" y="-24" width="12" height="20" rx="2" fill="#0f172a"/>
+  <circle cx="0" cy="-12" r="14" fill="#f1c29b"/>
+  <path d="M-14,-14 C-14,-29 14,-29 14,-14 C10,-21 -10,-21 -14,-14 Z" fill="#3f2d21"/>
+  <circle cx="-5" cy="-13" r="1.7" fill="#1e293b"/>
+  <circle cx="5" cy="-13" r="1.7" fill="#1e293b"/>
+  <path d="M-5,-5 Q0,-9 5,-5" stroke="#7c2d12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

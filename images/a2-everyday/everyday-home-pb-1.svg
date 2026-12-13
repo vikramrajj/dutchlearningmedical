@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Lekkende keukenkraan</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#fefce8"/>
+  <rect y="150" width="320" height="70" fill="#e2e8f0"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><rect x="25" y="22" width="65" height="50" rx="3" fill="#bae6fd" stroke="#78716c" stroke-width="3"/>
+  <line x1="57" y1="22" x2="57" y2="72" stroke="#78716c" stroke-width="2"/>
+  <line x1="25" y1="47" x2="90" y2="47" stroke="#78716c" stroke-width="2"/><rect x="50" y="110" width="220" height="80" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><rect x="110" y="102" width="100" height="22" rx="4" fill="#94a3b8"/><path d="M160,104 L160,65 C160,52 182,52 182,68" stroke="#475569" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="182" cy="82" rx="4" ry="7" fill="#38bdf8"/><ellipse cx="182" cy="98" rx="4" ry="6" fill="#0284c7"/><ellipse cx="170" cy="116" rx="46" ry="8" fill="#38bdf8" opacity="0.75"/><ellipse cx="165" cy="196" rx="58" ry="12" fill="#38bdf8" opacity="0.7"/><rect x="230" y="96" width="30" height="14" rx="3" fill="#f97316"/><path d="M235,190 L265,175" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+</svg>

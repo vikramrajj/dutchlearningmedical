@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Wasdroger gebruiken</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#f1f5f9"/>
+  <rect y="150" width="320" height="70" fill="#cbd5e1"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><rect x="105" y="45" width="110" height="135" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/><rect x="115" y="55" width="90" height="18" rx="3" fill="#e2e8f0"/><circle cx="132" cy="64" r="4" fill="#22c55e"/><circle cx="190" cy="64" r="5" fill="#64748b"/><circle cx="160" cy="122" r="36" fill="#bae6fd" stroke="#475569" stroke-width="5"/><path d="M140,122 Q160,104 180,122 Q160,140 140,122 Z" fill="#3b82f6" opacity="0.6"/><rect x="235" y="138" width="52" height="42" rx="6" fill="#d97706"/>
+</svg>

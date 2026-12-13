@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Grote supermarkt</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#f8fafc"/>
+  <rect y="150" width="320" height="70" fill="#e2e8f0"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><rect x="35" y="34" width="250" height="115" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><line x1="35" y1="74" x2="285" y2="74" stroke="#64748b" stroke-width="3"/><line x1="35" y1="114" x2="285" y2="114" stroke="#64748b" stroke-width="3"/><rect x="50" y="46" width="28" height="26" fill="#ef4444"/><rect x="90" y="46" width="28" height="26" fill="#3b82f6"/><rect x="130" y="46" width="28" height="26" fill="#facc15"/><rect x="170" y="46" width="28" height="26" fill="#22c55e"/><polygon points="110,130 220,130 205,172 125,172" fill="none" stroke="#334155" stroke-width="4"/><circle cx="132" cy="182" r="7" fill="#0f172a"/><circle cx="198" cy="182" r="7" fill="#0f172a"/>
+</svg>

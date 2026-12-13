@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Ziek wakker worden in bed</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#fef2f2"/>
+  <rect y="150" width="320" height="70" fill="#e2e8f0"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><rect x="50" y="120" width="170" height="52" rx="10" fill="#f43f5e"/><rect x="50" y="108" width="44" height="18" rx="4" fill="#ffffff"/><g transform="translate(90,98) scale(1.0)">
+  <path d="M-9,36 L-9,55 L6,55" stroke="#1e293b" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M9,36 L9,55 L22,55" stroke="#1e293b" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <rect x="-14" y="4" width="28" height="34" rx="8" fill="#fb7185"/>
+  <path d="M-13,10 L-22,28" stroke="#fb7185" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="-22" cy="30" r="4" fill="#f1c29b"/>
+  <path d="M13,10 L22,28" stroke="#fb7185" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="22" cy="30" r="4" fill="#f1c29b"/>
+  <circle cx="0" cy="-12" r="14" fill="#f1c29b"/>
+  <path d="M-14,-14 C-14,-29 14,-29 14,-14 C10,-21 -10,-21 -14,-14 Z" fill="#3f2d21"/>
+  <circle cx="-5" cy="-13" r="1.7" fill="#1e293b"/>
+  <circle cx="5" cy="-13" r="1.7" fill="#1e293b"/>
+  <path d="M-5,-5 Q0,-9 5,-5" stroke="#7c2d12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g><rect x="242" y="130" width="38" height="24" rx="4" fill="#bae6fd"/>
+</svg>

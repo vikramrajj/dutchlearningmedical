@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Collega neemt het werk over</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#f0fdf4"/>
+  <rect y="150" width="320" height="70" fill="#e2e8f0"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><rect x="175" y="128" width="110" height="44" fill="#92400e"/><rect x="205" y="88" width="52" height="38" fill="#1e293b"/><g transform="translate(95,115) scale(1.0)">
+  <line x1="-7" y1="36" x2="-9" y2="68" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+  <line x1="7" y1="36" x2="9" y2="68" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="-10" cy="70" rx="6" ry="3" fill="#334155"/>
+  <ellipse cx="10" cy="70" rx="6" ry="3" fill="#334155"/>
+  <rect x="-14" y="4" width="28" height="34" rx="8" fill="#14b8a6"/>
+  <path d="M-13,10 L-22,28" stroke="#14b8a6" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="-22" cy="30" r="4" fill="#f1c29b"/>
+  <path d="M13,10 L34,-8" stroke="#14b8a6" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="0" cy="-12" r="14" fill="#f1c29b"/>
+  <path d="M-14,-14 C-14,-29 14,-29 14,-14 C10,-21 -10,-21 -14,-14 Z" fill="#3f2d21"/>
+  <circle cx="-5" cy="-13" r="1.7" fill="#1e293b"/>
+  <circle cx="5" cy="-13" r="1.7" fill="#1e293b"/>
+  <path d="M-5,-7 Q0,-3 5,-7" stroke="#7c2d12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

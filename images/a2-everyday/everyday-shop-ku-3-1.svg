@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Stevige herbruikbare tas</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#f0fdf4"/>
+  <rect y="150" width="320" height="70" fill="#e2e8f0"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><path d="M125,74 C125,38 195,38 195,74" stroke="#15803d" stroke-width="7" fill="none"/><rect x="100" y="74" width="120" height="106" rx="8" fill="#22c55e" stroke="#15803d" stroke-width="3"/><circle cx="138" cy="70" r="14" fill="#ef4444"/><ellipse cx="176" cy="68" rx="14" ry="18" fill="#f97316"/><path d="M140,126 L154,140 L182,110" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>

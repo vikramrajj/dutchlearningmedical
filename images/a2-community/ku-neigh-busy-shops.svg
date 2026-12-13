@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <clipPath id="cardClip"><rect x="4" y="4" width="312" height="232" rx="16"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+<rect x="4" y="4" width="312" height="168" fill="#e0f2fe"/>
+    <rect x="4" y="172" width="312" height="64" fill="#cbd5e1"/>
+    <circle cx="265" cy="42" r="18" fill="#fde047"/>
+    <circle cx="265" cy="42" r="24" fill="#fde047" opacity="0.25"/>
+<rect x="16" y="48" width="132" height="124" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+<polygon points="10,96 154,96 146,114 18,114" fill="#ef4444"/>
+<rect x="34" y="118" width="96" height="54" fill="#bae6fd" stroke="#475569" stroke-width="2"/>
+<rect x="164" y="42" width="140" height="130" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+<polygon points="158,92 310,92 302,110 166,110" fill="#16a34a"/>
+<rect x="184" y="116" width="98" height="56" fill="#fef08a" stroke="#475569" stroke-width="2"/>
+<g transform="translate(74,86) scale(0.82,0.82)">
+    <line x1="-6" y1="68" x2="-10" y2="104" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+    <line x1="6" y1="68" x2="10" y2="104" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="-12" cy="107" rx="7" ry="4" fill="#0f172a"/>
+    <ellipse cx="13" cy="107" rx="7" ry="4" fill="#0f172a"/>
+    <rect x="-15" y="30" width="30" height="42" rx="10" fill="#f97316"/>
+    <path d="M-13 38 L-21 58" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+    <path d="M13 38 L21 58" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="22" cy="59" r="4.2" fill="#f4c7a1"/>
+    <circle cx="-22" cy="59" r="4.2" fill="#f4c7a1"/>
+    <circle cx="0" cy="13" r="14.5" fill="#f4c7a1"/>
+    <path d="M-14 10 Q-14 -4 0 -4 Q14 -4 14 10 Q9 2 0 3 Q-9 2 -14 10Z" fill="#1e293b"/>
+    <circle cx="-5" cy="12" r="1.7" fill="#0f172a"/>
+    <circle cx="5" cy="12" r="1.7" fill="#0f172a"/>
+    <path d="M-5 19 Q0 24 5 19" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+<g transform="translate(228,86) scale(0.82,0.82)">
+    <line x1="-6" y1="68" x2="-10" y2="104" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+    <line x1="6" y1="68" x2="10" y2="104" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="-12" cy="107" rx="7" ry="4" fill="#0f172a"/>
+    <ellipse cx="13" cy="107" rx="7" ry="4" fill="#0f172a"/>
+    <rect x="-15" y="30" width="30" height="42" rx="10" fill="#ec4899"/>
+    <path d="M-13 38 L-21 58" fill="none" stroke="#ec4899" stroke-width="7" stroke-linecap="round"/>
+    <path d="M13 38 L21 58" fill="none" stroke="#ec4899" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="22" cy="59" r="4.2" fill="#d8a27c"/>
+    <circle cx="-22" cy="59" r="4.2" fill="#d8a27c"/>
+    <path d="M-17 10 Q-19 32 -12 34 L12 34 Q19 32 17 10 Q14 -6 0 -6 Q-14 -6 -17 10Z" fill="#3b2f2f"/>
+    <circle cx="0" cy="13" r="14.5" fill="#d8a27c"/>
+    <path d="M-14 10 Q-14 -3 0 -3 Q14 -3 14 10 Q6 1 0 3 Q-6 1 -14 10Z" fill="#3b2f2f"/>
+    <circle cx="-5" cy="12" r="1.7" fill="#0f172a"/>
+    <circle cx="5" cy="12" r="1.7" fill="#0f172a"/>
+    <path d="M-5 19 Q0 24 5 19" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

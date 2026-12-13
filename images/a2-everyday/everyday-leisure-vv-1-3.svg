@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Samen een ijsje eten op een bankje</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="145" fill="#dbeafe"/>
+  <rect y="145" width="320" height="75" fill="#86efac"/><rect x="75" y="138" width="170" height="22" fill="#92400e"/><g transform="translate(115,108) scale(1.0)">
+  <path d="M-9,36 L-9,55 L6,55" stroke="#1e293b" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M9,36 L9,55 L22,55" stroke="#1e293b" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <rect x="-14" y="4" width="28" height="34" rx="8" fill="#3b82f6"/>
+  <path d="M-13,10 L-22,28" stroke="#3b82f6" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="-22" cy="30" r="4" fill="#f1c29b"/>
+  <path d="M13,10 L26,0" stroke="#3b82f6" stroke-width="7" stroke-linecap="round"/><polygon points="24,-4 34,-4 29,12" fill="#f59e0b"/><circle cx="29" cy="-8" r="6" fill="#f43f5e"/>
+  <circle cx="0" cy="-12" r="14" fill="#f1c29b"/>
+  <path d="M-14,-14 C-14,-29 14,-29 14,-14 C10,-21 -10,-21 -14,-14 Z" fill="#3f2d21"/>
+  <circle cx="-5" cy="-13" r="1.7" fill="#1e293b"/>
+  <circle cx="5" cy="-13" r="1.7" fill="#1e293b"/>
+  <path d="M-5,-7 Q0,-3 5,-7" stroke="#7c2d12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g><g transform="translate(205,108) scale(1.0)">
+  <path d="M-9,36 L-9,55 L6,55" stroke="#1e293b" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M9,36 L9,55 L22,55" stroke="#1e293b" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <rect x="-14" y="4" width="28" height="34" rx="8" fill="#ec4899"/>
+  <path d="M-13,10 L-26,0" stroke="#ec4899" stroke-width="7" stroke-linecap="round"/><polygon points="-34,-4 -24,-4 -29,12" fill="#f59e0b"/><circle cx="-29" cy="-8" r="6" fill="#fef08a"/>
+  <path d="M13,10 L22,28" stroke="#ec4899" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="22" cy="30" r="4" fill="#f1c29b"/>
+  <circle cx="0" cy="-12" r="14" fill="#f1c29b"/>
+  <path d="M-14,-14 C-14,-29 14,-29 14,-14 C10,-21 -10,-21 -14,-14 Z" fill="#3f2d21"/>
+  <circle cx="-5" cy="-13" r="1.7" fill="#1e293b"/>
+  <circle cx="5" cy="-13" r="1.7" fill="#1e293b"/>
+  <path d="M-5,-7 Q0,-3 5,-7" stroke="#7c2d12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

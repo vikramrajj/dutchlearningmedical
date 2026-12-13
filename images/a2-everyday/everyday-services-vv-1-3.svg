@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Bevestigingsbrief van de gemeente ontvangen</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="145" fill="#dbeafe"/>
+  <rect y="145" width="320" height="75" fill="#86efac"/><rect x="115" y="54" width="90" height="82" rx="6" fill="#16a34a"/><line x1="160" y1="136" x2="160" y2="195" stroke="#475569" stroke-width="8"/><rect x="135" y="82" width="50" height="30" fill="#ffffff" stroke="#22c55e" stroke-width="2"/><path d="M148,96 L156,104 L172,88" stroke="#16a34a" stroke-width="4" fill="none"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <clipPath id="cardClip"><rect x="4" y="4" width="312" height="232" rx="16"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+<rect x="4" y="4" width="312" height="162" fill="#475569"/>
+    <rect x="4" y="166" width="312" height="70" fill="#cbd5e1"/>
+<rect x="4" y="166" width="312" height="70" fill="#334155"/>
+<rect x="4" y="148" width="312" height="22" fill="#cbd5e1"/>
+<line x1="4" y1="169" x2="316" y2="169" stroke="#94a3b8" stroke-width="2"/>
+<g transform="translate(82,162) rotate(12)">
+<rect x="-4" y="-116" width="8" height="118" fill="#334155"/>
+<path d="M0 -116 Q22 -128 36 -114" fill="none" stroke="#334155" stroke-width="6"/>
+<ellipse cx="38" cy="-111" rx="12" ry="6" fill="#1e293b" stroke="#64748b" stroke-width="2" transform="rotate(24 38 -111)"/>
+<path d="M28 -102 L48 -96 M36 -104 L42 -94" stroke="#ef4444" stroke-width="2"/>
+</g>
+<rect x="206" y="106" width="38" height="54" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+<ellipse cx="225" cy="106" rx="18" ry="10" fill="#94a3b8"/>
+<rect x="214" y="94" width="12" height="12" fill="#facc15" transform="rotate(20 214 94)"/>
+<ellipse cx="178" cy="154" rx="16" ry="14" fill="#1e293b"/>
+<polygon points="172,140 184,140 178,132" fill="#1e293b"/>
+<ellipse cx="264" cy="156" rx="18" ry="15" fill="#0f172a"/>
+<polygon points="258,141 270,141 264,133" fill="#0f172a"/>
+  </g>
+</svg>

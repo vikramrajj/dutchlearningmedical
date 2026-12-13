@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Elektrische fiets</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="145" fill="#eff6ff"/>
+  <rect y="145" width="320" height="75" fill="#cbd5e1"/><circle cx="105" cy="148" r="28" fill="none" stroke="#1e293b" stroke-width="5"/><circle cx="215" cy="148" r="28" fill="none" stroke="#1e293b" stroke-width="5"/><path d="M105,148 L145,105 L195,105 L215,148 M145,105 L160,148 L105,148" stroke="#0284c7" stroke-width="6" fill="none"/><rect x="135" y="118" width="38" height="14" rx="4" fill="#0f172a"/><polygon points="164,45 148,74 162,74 154,96 176,66 162,66" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+</svg>

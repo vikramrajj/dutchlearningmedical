@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Zwemmen in het zwembad</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#e0f2fe"/>
+  <rect y="150" width="320" height="70" fill="#38bdf8"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><rect y="110" width="320" height="110" fill="#0284c7"/><line x1="0" y1="150" x2="320" y2="150" stroke="#facc15" stroke-width="4" stroke-dasharray="10,6"/><circle cx="145" cy="128" r="11" fill="#f1c29b"/><path d="M120,136 Q160,126 190,138" stroke="#f43f5e" stroke-width="8" fill="none"/>
+</svg>

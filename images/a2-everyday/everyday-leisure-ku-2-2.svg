@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <title>Sporten in de sportschool</title>
+  <rect width="320" height="220" rx="14" fill="#f8fafc"/>
+<rect width="320" height="150" fill="#f1f5f9"/>
+  <rect y="150" width="320" height="70" fill="#cbd5e1"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#a8a29e" stroke-width="2"/><rect x="65" y="128" width="110" height="44" rx="6" fill="#334155"/><line x1="65" y1="128" x2="88" y2="75" stroke="#475569" stroke-width="7"/><line x1="205" y1="150" x2="265" y2="150" stroke="#0f172a" stroke-width="6"/><circle cx="205" cy="150" r="14" fill="#ef4444"/><circle cx="265" cy="150" r="14" fill="#ef4444"/>
+</svg>
