@@ -10,10 +10,21 @@ export const PICTURE_WORDS_DOMAINS = [
     { id: 'all', label: 'Alle categorieën', shortLabel: 'Alle', en: 'All' },
     { id: 'household', label: 'Huis & Wonen', shortLabel: 'Huis & Wonen', en: 'Household' },
     { id: 'supermarket', label: 'Supermarkt', shortLabel: 'Supermarkt', en: 'Supermarket' },
-    { id: 'transport', label: 'Vervoer', shortLabel: 'Vervoer', en: 'Transport' }
+    { id: 'transport', label: 'Vervoer', shortLabel: 'Vervoer', en: 'Transport' },
+    { id: 'doctor', label: 'Bij de huisarts', shortLabel: 'Bij de huisarts', en: 'Doctor visit' },
+    { id: 'office', label: 'Op kantoor', shortLabel: 'Op kantoor', en: 'Office' },
+    { id: 'weather', label: 'Het weer', shortLabel: 'Het weer', en: 'Weather' },
+    { id: 'leisure', label: 'Vrije tijd', shortLabel: 'Vrije tijd', en: 'Leisure' }
 ];
 
-const VALID_DOMAINS = new Set(['household', 'supermarket', 'transport']);
+const scenarioPrompts = {
+    doctor: 'U bent bij de huisarts. Wat vertelt u over dit lichaamsdeel?',
+    office: 'U praat met een collega. Hoe gebruikt u dit woord in het gesprek?',
+    weather: 'U maakt plannen voor vandaag. Wat zegt u over het weer?',
+    leisure: 'U praat met een vriend over het weekend. Wat vertelt of vraagt u?'
+};
+
+const VALID_DOMAINS = new Set(PICTURE_WORDS_DOMAINS.slice(1).map(domain => domain.id));
 
 const DOMAIN_META_MAP = new Map(PICTURE_WORDS_DOMAINS.map(d => [d.id, d]));
 
@@ -189,12 +200,8 @@ export function mergePictureWordsBanks(...sources) {
     }
 
     const words = Array.from(byId.values());
-    const domainCounts = {
-        all: words.length,
-        household: 0,
-        supermarket: 0,
-        transport: 0
-    };
+    const domainCounts = Object.fromEntries(PICTURE_WORDS_DOMAINS.map(({ id }) => [id, 0]));
+    domainCounts.all = words.length;
 
     for (const w of words) {
         if (Object.prototype.hasOwnProperty.call(domainCounts, w.domain)) {
@@ -720,6 +727,7 @@ function stopStreamTracks(stream) {
 const practiceParts = new Map(`
 ta-fel vloer-kleed gor-dijn te-le-vi-sie schil-de-rij kus-sen de-ken bu-reau boe-ken-kast wek-ker kleer-han-ger lap-top koel-kast for-nuis mag-ne-tron brood-roos-ter wa-ter-ko-ker kof-fie-zet-ap-pa-raat koe-ken-pan snij-plank kop-je le-pel thee-pot toi-let spie-gel hand-doek tan-den-bor-stel tand-pas-ta toi-let-pa-pier was-ma-chi-ne stof-zui-ger be-zem em-mer prul-len-bak strijk-ij-zer sleu-tel pa-ra-plu
 win-kel-wa-gen win-kel-mand-je bood-schap-pen-tas kas-sa zelf-scan-kas-sa pin-pas kas-sa-bon prijs-kaart-je weeg-schaal bood-schap-pen-lijst bo-ter yog-hurt kof-fie ap-pel ba-naan si-naas-ap-pel aard-bei to-maat kom-kom-mer wor-tel aard-ap-pel pa-pri-ka me-tro veer-pont trein-kaart-je kaart-au-to-maat kof-fer rug-zak sta-ti-on per-ron bus-hal-te poort-je in-check-paal lo-ket rol-trap wacht-ruim-te fiet-sen-stal-ling ver-trek-bord dienst-re-ge-ling uit-gang stop-licht
+schou-der el-le-boog lon-gen af-spraak no-ti-tie col-le-ga's gra-fiek ta-ken-lijst be-richt te-le-foon-ge-sprek con-tract ar-chief-kast ak-te-tas prul-len-mand do-cu-ment wol-ken re-gen re-gen-boog tem-pe-ra-tuur voet-bal ten-nis-rac-ket gi-taar pi-a-no pa-let hen-gel toe-gangs-kaart-je dob-bel-steen
 hand-schoe-nen sok-ken sport-schoen zon-ne-bril hor-lo-ge hand-tas te-le-foon ca-me-ra ra-di-o kop-te-le-foon prin-ter toet-sen-bord pa-per-clip pot-lood li-ni-aal en-ve-lop ka-len-der drui-ven wa-ter-me-loen ker-sen per-zik ci-troen a-na-nas ki-wi a-vo-ca-do au-ber-gi-ne broc-co-li ma-ïs knof-look pad-den-stoel pin-da crois-sant ho-ning cho-co-la-de koek-je au-to ta-xi scoo-ter vracht-wa-gen vlieg-tuig he-li-kop-ter snel-weg ben-zi-ne-pomp
 `.trim().split(/\s+/).map(parts => [parts.replaceAll('-', ''), parts.replaceAll('-', ' · ')]));
 practiceParts.set('ov-chipkaart', 'O · V · chip · kaart');
@@ -1627,6 +1635,15 @@ export class PictureWordsController {
         els.emptyState?.classList.add('hidden');
         els.card?.classList.remove('hidden');
 
+        const scene = this.doc.getElementById('pwScene');
+        if (scene) {
+            const item = this.state.getCurrentItem();
+            const show = snapshot.attempt.revealed && Boolean(scenarioPrompts[item.domain]);
+            scene.hidden = !show;
+            if (!show) scene.open = false;
+            scene.querySelector('p').textContent = show ? scenarioPrompts[item.domain] : '';
+            scene.querySelector('blockquote').textContent = show ? item.exampleNL : '';
+        }
         if (els.hint) els.hint.textContent = this.state.getCurrentItem().english;
         // Pre-reveal visible metadata (category + image only)
         if (els.categoryBadge) {

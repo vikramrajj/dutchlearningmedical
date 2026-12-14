@@ -1,0 +1,1 @@
+Hexadecimal filenames identify unmodified [OpenMoji](https://openmoji.org/) illustrations licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The named anatomical diagrams are original illustrations. The dot indicates the body part named on the card.

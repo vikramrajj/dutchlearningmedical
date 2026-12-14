@@ -192,7 +192,7 @@ test('Record normalization, deduplication, and anti-leak image alt guard work sa
         all: 3,
         household: 2,
         supermarket: 0,
-        transport: 1
+        transport: 1, doctor: 0, office: 0, weather: 0, leisure: 0
     });
 });
 
@@ -458,7 +458,7 @@ test('Shipped picture vocabulary loads completely with existing safe image asset
     const { pictureHouseholdWords } = await import('../scripts/pictureHouseholdData.js');
     const { picturePlacesWords } = await import('../scripts/picturePlacesData.js');
     const rows = [...pictureHouseholdWords, ...picturePlacesWords];
-    assert.equal(rows.length, 182);
+    assert.equal(rows.length, 237);
     assert.equal(new Set(rows.map(row => row.id)).size, rows.length);
     for (const row of rows) {
         assert.match(row.dutch, /^(de|het) /);
@@ -470,7 +470,7 @@ test('Shipped picture vocabulary loads completely with existing safe image asset
         assert.ok(row.exampleNL && row.pronunciationTip && row.sourceUrls.length, row.id);
     }
     const loaded = await loadPictureWordsBank();
-    assert.equal(loaded.words.length, 182);
+    assert.equal(loaded.words.length, 237);
     assert.equal(loaded.missingSources.length, 0);
 });
 
