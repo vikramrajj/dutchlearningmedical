@@ -1107,9 +1107,10 @@
         <!-- ===================== PICTURE WORDS MODE ===================== -->
         <section class="picture-words-section hidden" id="pictureWordsSection" aria-label="Plaatjeswoorden — Picture Words">
             <div class="pw-header-panel">
+                <button type="button" id="pwExitBtn" class="btn-text">← All activities</button>
                 <div class="pw-title-row">
                     <div>
-                        <h2 class="section-title">🖼️ Plaatjeswoorden <span class="pw-subtitle-en">Picture Words</span></h2>
+                        <h2 class="section-title">Picture Words</h2>
                         <p class="section-subtitle">Bekijk het plaatje, probeer het Nederlandse woord (met de/het) hardop of getypt, en klik daarna op &lsquo;Toon antwoord&rsquo;.</p>
                     </div>
                     <div class="pw-session-actions">
@@ -1206,8 +1207,8 @@
                         <button type="button" id="pwTriedAloudBtn" class="btn btn-secondary pw-aloud-btn" aria-pressed="false">
                             🗣️ Ik heb het hardop geprobeerd
                         </button>
-                        <button type="button" id="pwRevealBtn" class="btn btn-primary btn-large pw-reveal-btn" disabled>
-                            👁️ Toon antwoord
+                        <button type="button" id="pwRevealBtn" class="btn btn-primary btn-large pw-reveal-btn">
+                            Show word
                         </button>
                     </div>
                     <p class="pw-reveal-hint" id="pwRevealHint">
@@ -1224,10 +1225,10 @@
                         </div>
                         <div class="pw-model-audio-controls">
                             <button type="button" id="pwSpeakNormalBtn" class="btn btn-secondary pw-speak-btn" title="Luister op normale snelheid">
-                                🔊 Normaal (1.0&times;)
+                                🔊 Listen
                             </button>
                             <button type="button" id="pwSpeakSlowBtn" class="btn btn-secondary pw-speak-btn" title="Luister langzaam">
-                                🐢 Langzaam (0.75&times;)
+                                Slow
                             </button>
                             <button type="button" id="pwSpeakExampleBtn" class="btn btn-secondary pw-speak-btn" title="Luister naar de voorbeeldzin">
                                 💬 Voorbeeldzin

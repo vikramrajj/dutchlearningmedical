@@ -477,12 +477,7 @@ export class PictureWordsSessionState {
     }
 
     canReveal() {
-        if (!this.getCurrentItem()) return false;
-        return Boolean(
-            this.attempt.submittedTypedGuess ||
-            this.attempt.hasRecordingWithData ||
-            this.attempt.triedAloud
-        );
+        return Boolean(this.getCurrentItem());
     }
 
     canPlayModelAudio() {
@@ -573,7 +568,7 @@ export class PictureWordsSessionState {
                 ? 'recording'
                 : this.attempt.submittedTypedGuess
                     ? 'typed'
-                    : 'aloud';
+                    : 'view';
             const res = savePictureWordsProgress(this.storage, item.id, {
                 incrementReveal: true,
                 attemptMethod: method
@@ -1638,7 +1633,8 @@ export class PictureWordsController {
 
         // Reveal button gating
         if (els.revealBtn) {
-            els.revealBtn.disabled = !snapshot.attempt.canReveal || snapshot.attempt.revealed;
+            els.revealBtn.disabled = !snapshot.attempt.canReveal;
+            els.revealBtn.classList.toggle('hidden', snapshot.attempt.revealed);
         }
         if (els.revealHint) {
             els.revealHint.classList.toggle('hidden', snapshot.attempt.canReveal || snapshot.attempt.revealed);

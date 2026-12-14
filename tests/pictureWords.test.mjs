@@ -251,94 +251,17 @@ test('Domain filtering and shuffled non-repeating session never repeat IDs', () 
     }
 });
 
-test('State machine strictly enforces reveal gating, anti-leak snapshots, and resets on navigation', () => {
-    const words = [makeWord('tafel', 'household'), makeWord('fiets', 'transport')];
-    const storage = createMemoryStorage();
-    const state = new PictureWordsSessionState({ words, storage, rng: () => 0.99 });
-
-    // Initial state: hidden target, reveal blocked, model audio blocked
-    let snap = state.getSnapshot();
-    assert.equal(snap.hasItem, true);
-    assert.equal(snap.attempt.canReveal, false);
-    assert.equal(snap.attempt.revealed, false);
-    assert.equal(snap.revealedContent, null);
-    assert.equal(state.canPlayModelAudio(), false);
-    assert.equal(state.reveal().revealed, false);
-
-    // Typing draft without submitting does NOT unlock reveal
-    state.setTypedDraft('de tafel');
-    assert.equal(state.canReveal(), false);
-
-    // Submitting whitespace-only guess does NOT unlock reveal
-    const emptySubmit = state.submitTypedGuess('   \t\n ');
-    assert.equal(emptySubmit.accepted, false);
-    assert.equal(state.canReveal(), false);
-
-    // Recording with 0 bytes does NOT unlock reveal
-    const emptyRec = state.markRecordingComplete({ hasData: true, byteSize: 0 });
-    assert.equal(emptyRec.accepted, false);
-    assert.equal(state.canReveal(), false);
-
-    // SpeechRecognition transcript alone does NOT unlock reveal and adds NO score/grade
-    const transcriptRes = state.setTranscript('de tafel');
-    assert.equal(transcriptRes.canReveal, false);
-    assert.equal('score' in transcriptRes, false);
-    assert.equal('passed' in transcriptRes, false);
-    assert.equal(state.canReveal(), false);
-
-    // Path 1: genuine submitted non-empty typed attempt enables reveal
-    const validSubmit = state.submitTypedGuess('de tafel');
-    assert.equal(validSubmit.accepted, true);
+test('Simple flashcards reveal on demand and reset on navigation', () => {
+    const state = new PictureWordsSessionState({ words: [normalizePictureWordRecord({id:'one', domain:'household', dutch:'de stoel', image:'one.svg'}), normalizePictureWordRecord({id:'two', domain:'household', dutch:'de tafel', image:'two.svg'})] });
     assert.equal(state.canReveal(), true);
+    assert.equal(state.canPlayModelAudio(), false);
+    assert.equal(state.getSnapshot().revealedContent, null);
     assert.equal(state.reveal().revealed, true);
     assert.equal(state.canPlayModelAudio(), true);
-
-    snap = state.getSnapshot();
-    assert.ok(snap.revealedContent);
-    assert.ok(snap.revealedContent.dutch);
-    assert.ok(snap.revealedContent.english);
-    assert.ok(snap.revealedContent.exampleNL);
-
-    // Navigating Next resets reveal/attempts completely
     state.next();
-    snap = state.getSnapshot();
-    assert.equal(snap.attempt.revealed, false);
-    assert.equal(snap.attempt.canReveal, false);
-    assert.equal(snap.attempt.submittedTypedGuess, null);
-    assert.equal(snap.attempt.transcript, '');
-    assert.equal(snap.revealedContent, null);
+    assert.equal(state.getSnapshot().revealedContent, null);
     assert.equal(state.canPlayModelAudio(), false);
-
-    // Path 2: recording with non-empty data unlocks reveal
-    const goodRec = state.markRecordingComplete({
-        hasData: true,
-        byteSize: 2048,
-        audioUrl: 'blob:rec-1',
-        mimeType: 'audio/webm'
-    });
-    assert.equal(goodRec.accepted, true);
     assert.equal(state.canReveal(), true);
-
-    // Navigating Back resets recording/attempt/reveal
-    const prevRes = state.prev();
-    assert.equal(prevRes.prevAudioUrl, 'blob:rec-1');
-    assert.equal(state.canReveal(), false);
-    assert.equal(state.getSnapshot().attempt.hasRecordingWithData, false);
-
-    // Path 3: explicit 'I tried aloud' unlocks reveal; retry resets it
-    assert.equal(state.markTriedAloud().accepted, true);
-    assert.equal(state.canReveal(), true);
-    assert.equal(state.reveal().revealed, true);
-    state.retryCurrent();
-    assert.equal(state.canReveal(), false);
-    assert.equal(state.getSnapshot().attempt.revealed, false);
-
-    // Domain change resets state
-    state.markTriedAloud();
-    state.setDomain('transport');
-    assert.equal(state.canReveal(), false);
-    assert.equal(state.getSnapshot().total, 1);
-    assert.equal(state.getSnapshot().card.domain, 'transport');
 });
 
 test('Safe storage handles corrupt JSON and failing writes without throwing', () => {

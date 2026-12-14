@@ -822,6 +822,7 @@ class FlashcardGame {
             }
         });
         this.modePictureWords.addEventListener('click', () => this.switchMode('picturewords'));
+        document.getElementById('pwExitBtn').addEventListener('click', () => this.switchMode('flashcard'));
         this.modeDerdeRonde.addEventListener('click', () => this.switchMode('derderonde'));
         this.modeConversations.addEventListener('click', () => this.switchMode('conversations'));
         this.seModeLearnBtn.addEventListener('click', () => this.setSpeakingStudyMode('learn'));
@@ -1216,6 +1217,7 @@ class FlashcardGame {
     // ============================================================
     switchMode(newMode) {
         this.mode = newMode;
+        document.body.classList.toggle('picture-focus', newMode === 'picturewords');
 
         this.modeFlashcard.classList.toggle('active', newMode === 'flashcard');
         this.modeSpelling.classList.toggle('active', newMode === 'spelling');
