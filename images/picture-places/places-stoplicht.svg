@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="186" width="312" height="50" fill="#cbd5e1"/>
+    <!-- Mounting pole -->
+    <rect x="150" y="160" width="20" height="72" fill="#475569"/>
+    <!-- Traffic light housing -->
+    <rect x="114" y="24" width="92" height="148" rx="18" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+    <!-- Visor hoods -->
+    <path d="M132 40 C132 30, 188 30, 188 40" fill="none" stroke="#0f172a" stroke-width="5"/>
+    <path d="M132 84 C132 74, 188 74, 188 84" fill="none" stroke="#0f172a" stroke-width="5"/>
+    <path d="M132 128 C132 118, 188 118, 188 128" fill="none" stroke="#0f172a" stroke-width="5"/>
+    <!-- Active bright red lamp + muted amber and green lamps -->
+    <circle cx="160" cy="54" r="21" fill="#ef4444" opacity="0.28"/>
+    <circle cx="160" cy="54" r="17" fill="#ef4444"/>
+    <circle cx="154" cy="48" r="5" fill="#fecaca" opacity="0.8"/>
+    <circle cx="160" cy="98" r="17" fill="#78350f"/>
+    <circle cx="160" cy="142" r="17" fill="#14532d"/>
+    
+  </g>
+</svg>

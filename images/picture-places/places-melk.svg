@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="186" width="312" height="50" fill="#dbeafe"/>
+    <ellipse cx="160" cy="200" rx="88" ry="11" fill="#93c5fd" opacity="0.45"/>
+    <!-- Gable-top milk carton -->
+    <rect x="86" y="84" width="76" height="114" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+    <polygon points="86,84 124,48 162,84" fill="#3b82f6" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="114" y="34" width="20" height="14" rx="2" fill="#2563eb"/>
+    <!-- Blue carton side & wave motif -->
+    <rect x="162" y="84" width="28" height="114" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/>
+    <polygon points="162,84 124,48 152,48 190,84" fill="#2563eb" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Milk drop emblem on front -->
+    <path d="M124 114 C112 132, 108 148, 124 156 C140 148, 136 132, 124 114 Z" fill="#3b82f6"/>
+    <!-- Glass of milk next to carton -->
+    <polygon points="204,132 248,132 242,198 210,198" fill="#e0f2fe" stroke="#0284c7" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="206,146 246,146 241,196 211,196" fill="#ffffff"/>
+    <ellipse cx="226" cy="146" rx="20" ry="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    
+  </g>
+</svg>

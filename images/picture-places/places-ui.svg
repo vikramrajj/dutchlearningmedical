@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="188" width="312" height="48" fill="#fef3c7"/>
+    <ellipse cx="160" cy="202" rx="68" ry="10" fill="#b45309" opacity="0.28"/>
+    <!-- Root tuft -->
+    <path d="M150 194 L144 206 M156 196 L154 208 M164 196 L166 208 M170 194 L176 206" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Onion bulb -->
+    <path d="M160 44 C154 66, 100 84, 100 138 C100 176, 128 196, 160 196 C192 196, 220 176, 220 138 C220 84, 166 66, 160 44 Z"
+          fill="#d97706" stroke="#92400e" stroke-width="3"/>
+    <!-- Vertical papery skin lines -->
+    <path d="M160 54 C140 86, 130 144, 146 194" fill="none" stroke="#b45309" stroke-width="2" opacity="0.7"/>
+    <path d="M160 54 C180 86, 190 144, 174 194" fill="none" stroke="#b45309" stroke-width="2" opacity="0.7"/>
+    <path d="M160 52 L160 195" fill="none" stroke="#f59e0b" stroke-width="2.5" opacity="0.8"/>
+    <!-- Foreground cut half onion showing concentric rings -->
+    <circle cx="222" cy="166" r="32" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
+    <circle cx="222" cy="166" r="27" fill="#fef3c7"/>
+    <circle cx="222" cy="166" r="20" fill="none" stroke="#fde047" stroke-width="2.5"/>
+    <circle cx="222" cy="166" r="12" fill="none" stroke="#fde047" stroke-width="2"/>
+    
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="188" width="312" height="48" fill="#e2e8f0"/>
+    <ellipse cx="160" cy="204" rx="46" ry="9" fill="#94a3b8" opacity="0.4"/>
+    <!-- Screw cap -->
+    <rect x="144" y="26" width="32" height="16" rx="3" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+    <!-- Bottle neck & body -->
+    <path d="M146 42 L174 42 L174 68 C174 82, 196 92, 196 112 L196 192 C196 200, 190 204, 182 204 L138 204 C130 204, 124 200, 124 192 L124 112 C124 92, 146 82, 146 68 Z"
+          fill="#bae6fd" fill-opacity="0.72" stroke="#0284c7" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Liquid inside -->
+    <path d="M126 118 Q160 112, 194 118 L194 192 C194 198, 189 202, 182 202 L138 202 C131 202, 126 198, 126 192 Z"
+          fill="#38bdf8" opacity="0.55"/>
+    <!-- Decorative wave band label (no words) -->
+    <rect x="125" y="130" width="70" height="36" fill="#ffffff" opacity="0.92"/>
+    <path d="M125 148 Q142 140, 160 148 T195 148 L195 166 L125 166 Z" fill="#0284c7" opacity="0.85"/>
+    <!-- Glass highlight -->
+    <line x1="135" y1="108" x2="135" y2="190" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf2f8"/>
+      <stop offset="100%" stop-color="#fce7f3"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <ellipse cx="160" cy="196" rx="102" ry="12" fill="#94a3b8" opacity="0.35"/>
+    <g transform="translate(160,120) rotate(-6)">
+      <!-- Card body -->
+      <rect x="-106" y="-66" width="212" height="132" rx="14" fill="#ffffff" stroke="#db2777" stroke-width="3"/>
+      <!-- Magenta & cyan Dutch transit wave pattern -->
+      <path d="M-106 -10 Q-20 -50, 106 8 L106 66 L-106 66 Z" fill="#ec4899" opacity="0.9"/>
+      <path d="M-106 24 Q10 -12, 106 36 L106 66 L-106 66 Z" fill="#0ea5e9" opacity="0.9"/>
+      <!-- Smart chip -->
+      <rect x="-80" y="-26" width="36" height="28" rx="4" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+      <!-- Contactless wave symbol -->
+      <g fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round">
+        <path d="M64 -38 A8 8 0 0 1 64 -24"/>
+        <path d="M72 -44 A15 15 0 0 1 72 -18"/>
+        <path d="M80 -50 A22 22 0 0 1 80 -12"/>
+      </g>
+      <!-- Transit wave & subtle train/tram emblem -->
+      <circle cx="-54" cy="36" r="15" fill="#ffffff" opacity="0.95"/>
+      <rect x="-62" y="29" width="16" height="12" rx="2" fill="#db2777"/>
+      <rect x="-59" y="31" width="10" height="5" rx="1" fill="#fbcfe8"/>
+      <circle cx="-18" cy="36" r="15" fill="#ffffff" opacity="0.95"/>
+      <rect x="-26" y="28" width="16" height="14" rx="3" fill="#0284c7"/>
+      <rect x="-23" y="31" width="10" height="5" rx="1" fill="#bae6fd"/>
+    </g>
+    
+  </g>
+</svg>

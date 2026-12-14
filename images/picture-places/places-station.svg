@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="180" width="312" height="56" fill="#cbd5e1"/>
+    <!-- Station arched glass canopy & wings -->
+    <rect x="34" y="102" width="252" height="84" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+    <!-- Central curved hall roof -->
+    <path d="M84 102 C84 44, 236 44, 236 102 Z" fill="#7dd3fc" stroke="#1e3a8a" stroke-width="3"/>
+    <!-- Arch ribs -->
+    <path d="M114 102 C114 64, 206 64, 206 102" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+    <line x1="160" y1="58" x2="160" y2="102" stroke="#0284c7" stroke-width="2.5"/>
+    <!-- Station facade clock above doors -->
+    <circle cx="160" cy="88" r="16" fill="#ffffff" stroke="#1e3a8a" stroke-width="3"/>
+    <line x1="160" y1="88" x2="160" y2="78" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="160" y1="88" x2="168" y2="92" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+    <!-- Side brick/glass bays -->
+    <rect x="48" y="118" width="34" height="32" rx="3" fill="#38bdf8" stroke="#475569" stroke-width="2"/>
+    <rect x="238" y="118" width="34" height="32" rx="3" fill="#38bdf8" stroke="#475569" stroke-width="2"/>
+    <!-- Grand entrance glass doors -->
+    <rect x="116" y="122" width="88" height="64" rx="3" fill="#0ea5e9" stroke="#1e3a8a" stroke-width="2.5"/>
+    <line x1="160" y1="122" x2="160" y2="186" stroke="#1e3a8a" stroke-width="3"/>
+    <rect x="104" y="114" width="112" height="10" rx="2" fill="#facc15" stroke="#1e3a8a" stroke-width="2"/>
+    
+  </g>
+</svg>

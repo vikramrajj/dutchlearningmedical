@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fefce8"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="188" width="312" height="48" fill="#fef9c3"/>
+    <ellipse cx="160" cy="196" rx="84" ry="10" fill="#ca8a04" opacity="0.25"/>
+    <!-- Curved banana body -->
+    <path d="M62 146 C86 198, 186 206, 250 112 C260 96, 256 76, 248 64 L238 66 C230 92, 174 166, 76 138 Z"
+          fill="#facc15" stroke="#ca8a04" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Ridge line -->
+    <path d="M74 146 C140 180, 212 148, 244 82" fill="none" stroke="#fef08a" stroke-width="5" stroke-linecap="round"/>
+    <!-- Brown stem & tip -->
+    <path d="M248 64 L256 50 L244 46 L238 66 Z" fill="#78350f"/>
+    <circle cx="63" cy="144" r="5" fill="#78350f"/>
+    
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="184" width="312" height="52" fill="#cbd5e1"/>
+    <!-- Counter base -->
+    <rect x="28" y="130" width="264" height="68" rx="6" fill="#334155"/>
+    <rect x="28" y="122" width="264" height="14" rx="3" fill="#94a3b8"/>
+    <!-- Conveyor belt -->
+    <rect x="38" y="125" width="134" height="10" rx="2" fill="#1e293b"/>
+    <line x1="56" y1="125" x2="56" y2="135" stroke="#475569" stroke-width="2"/>
+    <line x1="84" y1="125" x2="84" y2="135" stroke="#475569" stroke-width="2"/>
+    <line x1="112" y1="125" x2="112" y2="135" stroke="#475569" stroke-width="2"/>
+    <line x1="140" y1="125" x2="140" y2="135" stroke="#475569" stroke-width="2"/>
+    <!-- Divider bar on belt -->
+    <rect x="64" y="117" width="34" height="8" rx="3" fill="#ef4444"/>
+    <!-- Scanner glass & laser stripe -->
+    <rect x="178" y="122" width="34" height="12" rx="2" fill="#0f172a"/>
+    <line x1="183" y1="128" x2="207" y2="128" stroke="#ef4444" stroke-width="2"/>
+    <!-- Cash drawer -->
+    <rect x="218" y="144" width="60" height="22" rx="3" fill="#475569" stroke="#64748b" stroke-width="2"/>
+    <rect x="242" y="152" width="12" height="5" rx="2" fill="#cbd5e1"/>
+    <!-- Register monitor pole & screen -->
+    <rect x="236" y="88" width="10" height="36" fill="#475569"/>
+    <rect x="206" y="48" width="66" height="46" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+    <rect x="212" y="54" width="54" height="32" rx="2" fill="#38bdf8"/>
+    <rect x="218" y="60" width="26" height="6" rx="1" fill="#e0f2fe"/>
+    <rect x="218" y="70" width="42" height="4" rx="1" fill="#bae6fd"/>
+    <rect x="218" y="77" width="32" height="4" rx="1" fill="#bae6fd"/>
+    <!-- Lane light pole -->
+    <rect x="272" y="34" width="6" height="88" fill="#64748b"/>
+    <rect x="263" y="24" width="24" height="20" rx="5" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+    <!-- Card terminal -->
+    <rect x="150" y="96" width="22" height="26" rx="3" fill="#1e293b"/>
+    <rect x="154" y="100" width="14" height="9" rx="1" fill="#7dd3fc"/>
+    
+  </g>
+</svg>

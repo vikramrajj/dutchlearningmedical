@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <ellipse cx="160" cy="212" rx="64" ry="8" fill="#94a3b8" opacity="0.35"/>
+    <!-- Paper receipt with zigzag top & bottom -->
+    <path d="M96 28 L108 36 L120 28 L132 36 L144 28 L156 36 L168 28 L180 36 L192 28 L204 36 L216 28 L224 34 L224 202 L212 194 L200 202 L188 194 L176 202 L164 194 L152 202 L140 194 L128 202 L116 194 L104 202 L96 196 Z"
+          fill="#ffffff" stroke="#94a3b8" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Header icon circle -->
+    <circle cx="160" cy="58" r="12" fill="#e2e8f0"/>
+    <path d="M154 58 L166 58 M160 52 L160 64" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Dotted separator -->
+    <line x1="112" y1="78" x2="208" y2="78" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+    <!-- Line items (abstract bars + price dots, no words) -->
+    <g fill="#64748b">
+      <rect x="112" y="88" width="52" height="5" rx="2"/>
+      <rect x="184" y="88" width="24" height="5" rx="2"/>
+      <rect x="112" y="102" width="60" height="5" rx="2"/>
+      <rect x="184" y="102" width="24" height="5" rx="2"/>
+      <rect x="112" y="116" width="44" height="5" rx="2"/>
+      <rect x="184" y="116" width="24" height="5" rx="2"/>
+      <rect x="112" y="130" width="56" height="5" rx="2"/>
+      <rect x="184" y="130" width="24" height="5" rx="2"/>
+    </g>
+    <line x1="112" y1="146" x2="208" y2="146" stroke="#475569" stroke-width="2"/>
+    <!-- Total bar highlighted -->
+    <rect x="112" y="154" width="38" height="8" rx="2" fill="#0f172a"/>
+    <rect x="176" y="154" width="32" height="8" rx="2" fill="#16a34a"/>
+    <!-- Barcode lines at bottom -->
+    <g fill="#1e293b">
+      <rect x="118" y="172" width="4" height="16"/>
+      <rect x="125" y="172" width="2" height="16"/>
+      <rect x="130" y="172" width="6" height="16"/>
+      <rect x="140" y="172" width="3" height="16"/>
+      <rect x="146" y="172" width="5" height="16"/>
+      <rect x="155" y="172" width="2" height="16"/>
+      <rect x="160" y="172" width="6" height="16"/>
+      <rect x="170" y="172" width="3" height="16"/>
+      <rect x="177" y="172" width="5" height="16"/>
+      <rect x="186" y="172" width="2" height="16"/>
+      <rect x="192" y="172" width="6" height="16"/>
+      <rect x="200" y="172" width="3" height="16"/>
+    </g>
+    
+  </g>
+</svg>

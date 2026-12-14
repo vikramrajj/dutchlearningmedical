@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="182" width="312" height="54" fill="#e2e8f0"/>
+    <ellipse cx="164" cy="204" rx="84" ry="10" fill="#94a3b8" opacity="0.35"/>
+    <!-- Back handle & push bar -->
+    <path d="M62 72 L84 72 L106 168 L236 168" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="52" y="65" width="30" height="12" rx="6" fill="#dc2626"/>
+    <!-- Wire basket body -->
+    <polygon points="94,84 256,92 238,154 104,154" fill="#cbd5e1" fill-opacity="0.35" stroke="#475569" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Child seat flap -->
+    <path d="M96 92 L126 92 L120 124 L100 124" fill="#fca5a5" fill-opacity="0.55" stroke="#dc2626" stroke-width="3"/>
+    <!-- Vertical wire ribs -->
+    <line x1="126" y1="86" x2="128" y2="154" stroke="#64748b" stroke-width="2.5"/>
+    <line x1="152" y1="87" x2="152" y2="154" stroke="#64748b" stroke-width="2.5"/>
+    <line x1="178" y1="88" x2="176" y2="154" stroke="#64748b" stroke-width="2.5"/>
+    <line x1="204" y1="89" x2="200" y2="154" stroke="#64748b" stroke-width="2.5"/>
+    <line x1="230" y1="91" x2="222" y2="154" stroke="#64748b" stroke-width="2.5"/>
+    <!-- Horizontal wire ribs -->
+    <line x1="98" y1="108" x2="251" y2="112" stroke="#64748b" stroke-width="2.5"/>
+    <line x1="101" y1="131" x2="245" y2="133" stroke="#64748b" stroke-width="2.5"/>
+    <!-- Lower frame & tray -->
+    <line x1="106" y1="172" x2="238" y2="172" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+    <line x1="112" y1="172" x2="112" y2="188" stroke="#475569" stroke-width="5"/>
+    <line x1="226" y1="172" x2="226" y2="188" stroke="#475569" stroke-width="5"/>
+    <!-- Caster wheels -->
+    <circle cx="112" cy="194" r="11" fill="#1e293b"/>
+    <circle cx="112" cy="194" r="4" fill="#cbd5e1"/>
+    <circle cx="226" cy="194" r="11" fill="#1e293b"/>
+    <circle cx="226" cy="194" r="4" fill="#cbd5e1"/>
+    
+  </g>
+</svg>

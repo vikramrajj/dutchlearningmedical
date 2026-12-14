@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fee7"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="188" width="312" height="48" fill="#ecfccb"/>
+    <ellipse cx="160" cy="202" rx="52" ry="9" fill="#65a30d" opacity="0.3"/>
+    <!-- Stem & leaf -->
+    <path d="M160 54 C160 40, 168 32, 174 30" fill="none" stroke="#78350f" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M164 42 C182 32, 200 38, 196 52 C182 58, 168 52, 164 42 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+    <!-- Pear silhouette -->
+    <path d="M160 52 C140 52, 130 76, 128 96 C126 114, 102 126, 102 154 C102 184, 128 202, 160 202 C192 202, 218 184, 218 154 C218 126, 194 114, 192 96 C190 76, 180 52, 160 52 Z"
+          fill="#a3e635" stroke="#4d7c0f" stroke-width="3"/>
+    <!-- Highlight & warm blush -->
+    <ellipse cx="130" cy="148" rx="10" ry="20" transform="rotate(-12 130 148)" fill="#ecfccb" opacity="0.65"/>
+    <circle cx="184" cy="160" r="18" fill="#facc15" opacity="0.35"/>
+    
+  </g>
+</svg>

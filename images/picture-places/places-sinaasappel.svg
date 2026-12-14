@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="186" width="312" height="50" fill="#ffedd5"/>
+    <ellipse cx="154" cy="198" rx="86" ry="11" fill="#ea580c" opacity="0.25"/>
+    <!-- Whole orange -->
+    <circle cx="136" cy="128" r="62" fill="#f97316" stroke="#c2410c" stroke-width="3"/>
+    <path d="M136 66 C144 50, 166 44, 174 56 C160 68, 146 70, 136 66 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+    <circle cx="114" cy="102" r="14" fill="#fdba74" opacity="0.45"/>
+    <!-- Subtle peel pores -->
+    <g fill="#c2410c" opacity="0.45">
+      <circle cx="154" cy="104" r="2"/><circle cx="168" cy="120" r="2"/><circle cx="158" cy="142" r="2"/>
+      <circle cx="116" cy="144" r="2"/><circle cx="102" cy="126" r="2"/>
+    </g>
+    <!-- Foreground orange half-slice -->
+    <circle cx="216" cy="158" r="38" fill="#ea580c" stroke="#9a3412" stroke-width="2.5"/>
+    <circle cx="216" cy="158" r="32" fill="#fff7ed"/>
+    <circle cx="216" cy="158" r="27" fill="#fb923c"/>
+    <g stroke="#fff7ed" stroke-width="3">
+      <line x1="216" y1="130" x2="216" y2="186"/>
+      <line x1="188" y1="158" x2="244" y2="158"/>
+      <line x1="196" y1="138" x2="236" y2="178"/>
+      <line x1="236" y1="138" x2="196" y2="178"/>
+    </g>
+    
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <!-- Sky & trackbed -->
+    <rect x="4" y="4" width="312" height="156" fill="#e0f2fe"/>
+    <rect x="4" y="160" width="312" height="76" fill="#78716c"/>
+    <!-- Tracks alongside platform edge -->
+    <g stroke="#cbd5e1" stroke-width="3">
+      <line x1="212" y1="166" x2="296" y2="236"/>
+      <line x1="238" y1="160" x2="316" y2="220"/>
+    </g>
+    <!-- Platform canopy roof & pillars -->
+    <polygon points="10,44 218,64 218,76 10,60" fill="#1e3a8a"/>
+    <rect x="64" y="64" width="10" height="106" fill="#475569"/>
+    <rect x="148" y="72" width="8" height="90" fill="#475569"/>
+    <!-- Hanging platform clock under canopy -->
+    <circle cx="110" cy="88" r="12" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+    <line x1="110" y1="88" x2="110" y2="81" stroke="#0f172a" stroke-width="2"/>
+    <line x1="110" y1="88" x2="116" y2="90" stroke="#dc2626" stroke-width="2"/>
+    <!-- Platform drop wall (concrete side visible) -->
+    <polygon points="196,154 256,236 256,236 196,196" fill="#475569"/>
+    <!-- Raised platform slab in perspective -->
+    <polygon points="4,154 196,154 256,236 4,236" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+    <!-- Yellow tactile safety line along platform edge -->
+    <polygon points="178,154 190,154 246,236 230,236" fill="#facc15"/>
+    <!-- Platform bench -->
+    <rect x="38" y="156" width="66" height="18" rx="4" fill="#2563eb"/>
+    <rect x="44" y="174" width="7" height="14" fill="#1e293b"/>
+    <rect x="91" y="174" width="7" height="14" fill="#1e293b"/>
+    
+  </g>
+</svg>

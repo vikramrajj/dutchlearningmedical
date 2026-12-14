@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="182" width="312" height="54" fill="#e7e5e4"/>
+    <ellipse cx="160" cy="192" rx="108" ry="14" fill="#a8a29e" opacity="0.4"/>
+    <!-- Wooden cutting board -->
+    <rect x="44" y="168" width="232" height="18" rx="6" fill="#a16207"/>
+    <!-- Main bread loaf -->
+    <path d="M62 170 L62 124 C62 82, 214 82, 214 124 L214 170 Z" fill="#d97706" stroke="#92400e" stroke-width="3"/>
+    <!-- Crust top highlight & scoring marks -->
+    <path d="M78 106 Q138 78, 198 106" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+    <line x1="100" y1="98" x2="114" y2="114" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="132" y1="94" x2="146" y2="110" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="164" y1="97" x2="178" y2="113" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Cut bread face & two tilted slices -->
+    <path d="M188 170 L188 124 C188 94, 232 94, 232 124 L232 170 Z" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+    <path d="M222 172 L222 132 C222 104, 262 104, 262 132 L262 172 Z" fill="#fde68a" stroke="#92400e" stroke-width="3"/>
+    <circle cx="208" cy="144" r="2" fill="#d97706" opacity="0.6"/>
+    <circle cx="242" cy="142" r="2" fill="#d97706" opacity="0.6"/>
+    <circle cx="248" cy="155" r="2" fill="#d97706" opacity="0.6"/>
+    
+  </g>
+</svg>

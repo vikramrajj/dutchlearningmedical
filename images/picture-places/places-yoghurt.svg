@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="182" width="312" height="54" fill="#e2e8f0"/>
+    <ellipse cx="160" cy="196" rx="76" ry="11" fill="#94a3b8" opacity="0.4"/>
+    <!-- Yogurt tub / bowl -->
+    <path d="M84 114 C84 184, 116 194, 160 194 C204 194, 236 184, 236 114 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+    <ellipse cx="160" cy="114" rx="76" ry="18" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+    <!-- Creamy white yogurt swirl -->
+    <ellipse cx="160" cy="114" rx="66" ry="13" fill="#f8fafc"/>
+    <path d="M126 114 Q146 104, 166 114 T202 112" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+    <!-- Blueberries on top -->
+    <circle cx="142" cy="112" r="7" fill="#4338ca"/>
+    <circle cx="154" cy="117" r="6.5" fill="#3730a3"/>
+    <circle cx="176" cy="113" r="6" fill="#e11d48"/>
+    <!-- Metal spoon sticking out -->
+    <path d="M188 112 L226 54" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M188 112 L226 54" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+    
+  </g>
+</svg>

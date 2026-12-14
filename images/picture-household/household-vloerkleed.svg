@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <rect width="320" height="240" rx="18" fill="#f8fafc"/>
+  <g stroke="#94a3b8" stroke-width="2">
+    <line x1="36" y1="162" x2="48" y2="162"/><line x1="40" y1="146" x2="53" y2="146"/>
+    <line x1="45" y1="130" x2="58" y2="130"/><line x1="50" y1="114" x2="63" y2="114"/>
+    <line x1="55" y1="98" x2="68" y2="98"/><line x1="60" y1="84" x2="73" y2="84"/>
+    <line x1="272" y1="162" x2="284" y2="162"/><line x1="267" y1="146" x2="280" y2="146"/>
+    <line x1="262" y1="130" x2="275" y2="130"/><line x1="257" y1="114" x2="270" y2="114"/>
+    <line x1="252" y1="98" x2="265" y2="98"/><line x1="247" y1="84" x2="260" y2="84"/>
+  </g>
+  <polygon points="44,172 276,172 250,74 70,74" fill="#c2410c" stroke="#7c2d12" stroke-width="2.5"/>
+  <polygon points="62,160 258,160 238,86 82,86" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+  <polygon points="160,94 218,123 160,152 102,123" fill="#ea580c" stroke="#9a3412" stroke-width="2"/>
+  <polygon points="160,106 194,123 160,140 126,123" fill="#fef3c7"/>
+  <polygon points="94,104 114,123 90,142 74,123" fill="#0d9488"/>
+  <polygon points="226,104 246,123 230,142 206,123" fill="#0d9488"/>
+</svg>

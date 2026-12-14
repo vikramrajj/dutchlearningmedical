@@ -23,6 +23,7 @@ import {
 import { derdeRondeVulinData } from './derdeRondeVulinData.js';
 import { medicalVulinData } from './medicalVulinData.js';
 import { conversationsData } from './conversationsData.js';
+import { PictureWordsController } from './pictureWords.js';
 
 
 class FlashcardGame {
@@ -652,6 +653,8 @@ class FlashcardGame {
         this.modeFlashcard = document.getElementById('modeFlashcard');
         this.modeSpelling = document.getElementById('modeSpelling');
         this.modeKnsQuiz = document.getElementById('modeKnsQuiz');
+        this.modePictureWords = document.getElementById('modePictureWords');
+        this.pictureWordsSection = document.getElementById('pictureWordsSection');
 
         // DOM — speaking exam mode
         this.modeSpeakingExam = document.getElementById('modeSpeakingExam');
@@ -811,6 +814,14 @@ class FlashcardGame {
         // ---- Speaking Exam events ----
         this.ensureSpeakingBankLoaded();
         this.modeSpeakingExam.addEventListener('click', () => this.switchMode('speakingexam'));
+        this.pictureWordsController = new PictureWordsController({
+            onProgressChange: ({ current, total }) => {
+                if (this.mode !== 'picturewords') return;
+                this.progressCount.textContent = `${current}/${total}`;
+                this.progressFill.style.width = total > 0 ? `${(current / total) * 100}%` : '0%';
+            }
+        });
+        this.modePictureWords.addEventListener('click', () => this.switchMode('picturewords'));
         this.modeDerdeRonde.addEventListener('click', () => this.switchMode('derderonde'));
         this.modeConversations.addEventListener('click', () => this.switchMode('conversations'));
         this.seModeLearnBtn.addEventListener('click', () => this.setSpeakingStudyMode('learn'));
@@ -1215,6 +1226,7 @@ class FlashcardGame {
         this.modePicWrite.classList.toggle('active', newMode === 'picwriting');
         this.modeKnsQuiz.classList.toggle('active', newMode === 'knsquiz');
         this.modeSpeakingExam.classList.toggle('active', newMode === 'speakingexam');
+        this.modePictureWords.classList.toggle('active', newMode === 'picturewords');
         this.modeDerdeRonde.classList.toggle('active', newMode === 'derderonde');
         this.modeConversations.classList.toggle('active', newMode === 'conversations');
 
@@ -1227,11 +1239,16 @@ class FlashcardGame {
         this.picWritingSection.classList.toggle('hidden', newMode !== 'picwriting');
         this.knsQuizSection.classList.toggle('hidden', newMode !== 'knsquiz');
         this.speakingExamSection.classList.toggle('hidden', newMode !== 'speakingexam');
+        this.pictureWordsSection.classList.toggle('hidden', newMode !== 'picturewords');
         this.derdeRondeSection.classList.toggle('hidden', newMode !== 'derderonde');
         this.conversationsSection.classList.toggle('hidden', newMode !== 'conversations');
 
         if (newMode !== 'speakingexam') {
             this.cleanupSpeakingExamMedia();
+        }
+
+        if (newMode !== 'picturewords') {
+            this.pictureWordsController?.deactivate();
         }
 
         if (newMode === 'knsquiz') {
@@ -1240,6 +1257,10 @@ class FlashcardGame {
 
         if (newMode === 'speakingexam') {
             this.initSpeakingExamTopics();
+        }
+
+        if (newMode === 'picturewords') {
+            this.pictureWordsController?.activate();
         }
 
         if (newMode === 'derderonde') {
@@ -1301,10 +1322,11 @@ class FlashcardGame {
             this.vinayakSiddhiToggle.checked = (newDomain === 'medical');
         }
 
-        // Show Pic Write, KNS Quiz, and Speaking Exam buttons only for General domain
+        // Show Pic Write, KNS Quiz, Speaking Exam, and Picture Words buttons only for General domain
         this.modePicWrite.style.display = (newDomain === 'general') ? '' : 'none';
         this.modeKnsQuiz.style.display = (newDomain === 'general') ? '' : 'none';
         this.modeSpeakingExam.style.display = (newDomain === 'general') ? '' : 'none';
+        this.modePictureWords.style.display = (newDomain === 'general') ? '' : 'none';
         // Derde Ronde + Conversations are Medical-only
         this.modeDerdeRonde.style.display = (newDomain === 'medical') ? '' : 'none';
         this.modeConversations.style.display = (newDomain === 'medical') ? '' : 'none';
@@ -1319,7 +1341,7 @@ class FlashcardGame {
                 this.switchMode('flashcard');
                 return;
             }
-            if (this.mode === 'speakingexam') {
+            if (this.mode === 'speakingexam' || this.mode === 'picturewords') {
                 this.switchMode('flashcard');
                 return;
             }
@@ -1455,6 +1477,10 @@ class FlashcardGame {
                     <img src="${img.src}" alt="Taak afbeelding"
                         onerror="this.style.display='none'">
                 </div>`).join('');
+            return;
+        }
+
+        if (this.mode === 'picturewords') {
             return;
         }
 
@@ -1635,6 +1661,10 @@ class FlashcardGame {
             return;
         }
 
+        if (this.mode === 'picturewords') {
+            return;
+        }
+
         const item = this.filteredVocab[this.currentIndex];
         if (!item) return;
 
@@ -1675,6 +1705,10 @@ class FlashcardGame {
     }
 
     toggleHint() {
+        if (this.mode === 'picturewords') {
+            return;
+        }
+
         const item = this.filteredVocab[this.currentIndex];
         if (!item) return;
 
@@ -1780,6 +1814,10 @@ class FlashcardGame {
     }
 
     speakCurrentWord() {
+        if (this.mode === 'picturewords') {
+            return;
+        }
+
         const item = this.filteredVocab[this.currentIndex];
         if (!item) return;
         if (!('speechSynthesis' in window)) return;
@@ -1887,6 +1925,10 @@ class FlashcardGame {
             return;
         }
 
+        if (this.mode === 'picturewords') {
+            return;
+        }
+
         const item = this.filteredVocab[this.currentIndex];
         if (!item || this.speakingChecked) return;
 
@@ -1932,6 +1974,10 @@ class FlashcardGame {
 
     checkSpeakingFormat(transcript) {
         if (this.speakingChecked) return;
+
+        if (this.mode === 'picturewords') {
+            return;
+        }
 
         const item = this.filteredVocab[this.currentIndex];
         if (!item) return;
@@ -2006,6 +2052,10 @@ class FlashcardGame {
     }
 
     speakCurrentWordEnglish() {
+        if (this.mode === 'picturewords') {
+            return;
+        }
+
         const item = this.filteredVocab[this.currentIndex];
         if (!item) return;
         if (!('speechSynthesis' in window)) return;
@@ -2026,6 +2076,10 @@ class FlashcardGame {
     // ============================================================
     checkQuizAnswer(selectedDutch, btn) {
         if (this.quizChecked) return;
+
+        if (this.mode === 'picturewords') {
+            return;
+        }
 
         const item = this.filteredVocab[this.currentIndex];
         if (!item) return;
@@ -2080,6 +2134,10 @@ class FlashcardGame {
     checkVulinAnswer(selectedDutch, btn) {
         if (this.vulinChecked) return;
 
+        if (this.mode === 'picturewords') {
+            return;
+        }
+
         const item = this.filteredVocab[this.currentIndex];
         if (!item) return;
 
@@ -2133,6 +2191,10 @@ class FlashcardGame {
     }
 
     speakVulinSentence() {
+        if (this.mode === 'picturewords') {
+            return;
+        }
+
         const item = this.filteredVocab[this.currentIndex];
         if (!item || !('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();

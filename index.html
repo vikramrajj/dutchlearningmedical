@@ -168,6 +168,14 @@
                             </svg>
                             Sprek Examen
                         </button>
+                        <button class="mode-btn" id="modePictureWords" data-mode="picturewords" style="display:none;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                <circle cx="8.5" cy="9.5" r="1.5"/>
+                                <path d="M21 15l-5-5L5 20"/>
+                            </svg>
+                            Picture Words
+                        </button>
                         <button class="mode-btn" id="modeConversations" data-mode="conversations">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2.5">
@@ -1092,6 +1100,179 @@
                         <button type="button" class="btn btn-primary" id="seRestartBtn">Nieuwe set starten</button>
                         <button type="button" class="btn btn-secondary" id="seFinishBtn">Terug naar onderwerpen</button>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== PICTURE WORDS MODE ===================== -->
+        <section class="picture-words-section hidden" id="pictureWordsSection" aria-label="Plaatjeswoorden — Picture Words">
+            <div class="pw-header-panel">
+                <div class="pw-title-row">
+                    <div>
+                        <h2 class="section-title">🖼️ Plaatjeswoorden <span class="pw-subtitle-en">Picture Words</span></h2>
+                        <p class="section-subtitle">Bekijk het plaatje, probeer het Nederlandse woord (met de/het) hardop of getypt, en klik daarna op &lsquo;Toon antwoord&rsquo;.</p>
+                    </div>
+                    <div class="pw-session-actions">
+                        <button type="button" class="btn btn-secondary pw-shuffle-btn" id="pwShuffleBtn" title="Start een nieuwe geschudde sessie">
+                            🔀 Schudden
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pw-filters-row" role="group" aria-label="Categorie filter" id="pwDomainFilters">
+                    <button type="button" class="pw-filter-btn active" data-pw-domain="all" aria-pressed="true">Alle</button>
+                    <button type="button" class="pw-filter-btn" data-pw-domain="household" aria-pressed="false">Huis &amp; Wonen</button>
+                    <button type="button" class="pw-filter-btn" data-pw-domain="supermarket" aria-pressed="false">Supermarkt</button>
+                    <button type="button" class="pw-filter-btn" data-pw-domain="transport" aria-pressed="false">Vervoer</button>
+                </div>
+
+                <div class="pw-stats-bar" aria-live="polite">
+                    <span class="pw-stat-pill" id="pwCardCounter">Kaart 0 / 0</span>
+                    <span class="pw-stat-pill" id="pwPracticedCounter">Geoefend: 0 / 0</span>
+                    <span class="pw-stat-pill pw-saved-pill" id="pwSavedSummary">Totaal opgeslagen: 0</span>
+                    <button type="button" class="btn-text pw-reset-progress-btn hidden" id="pwResetProgressBtn">Wis voortgang</button>
+                </div>
+
+                <p class="pw-source-note hidden" id="pwSourceStatusNote" aria-live="polite"></p>
+            </div>
+
+            <!-- Empty / Loading State -->
+            <div class="pw-empty-state hidden" id="pwEmptyState" role="status" aria-live="polite">
+                <p id="pwEmptyStateText">Plaatjeswoorden laden...</p>
+            </div>
+
+            <!-- Main Card -->
+            <div class="pw-card hidden" id="pwCard">
+                <div class="pw-card-top">
+                    <span class="category-tag" id="pwCategoryBadge">Categorie</span>
+                    <span class="pw-practiced-badge hidden" id="pwPracticedBadge">✓ Geoefend</span>
+                </div>
+
+                <!-- Picture Frame (no hidden answer in title/caption/alt) -->
+                <div class="pw-image-wrap" id="pwImageWrap">
+                    <img id="pwImage" class="pw-image" alt="Afbeelding om in het Nederlands te benoemen" loading="lazy" />
+                    <div class="pw-image-fallback hidden" id="pwImageFallback" role="img" aria-label="Afbeelding niet beschikbaar">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/>
+                            <circle cx="8.5" cy="9.5" r="1.5"/>
+                            <path d="M21 15l-5-5L5 20"/>
+                        </svg>
+                        <span>Afbeelding niet beschikbaar</span>
+                    </div>
+                </div>
+
+                <!-- Learner Attempt Area -->
+                <div class="pw-attempt-area" id="pwAttemptArea">
+                    <p class="pw-attempt-prompt">Wat zie je? Probeer het Nederlandse woord met lidwoord (<strong>de</strong> / <strong>het</strong>):</p>
+
+                    <!-- 1. Microphone Recording -->
+                    <div class="pw-mic-row">
+                        <button type="button" class="se-mic-btn pw-mic-btn" id="pwMicBtn" aria-label="Start of stop microfoonopname" aria-pressed="false">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="23"/>
+                                <line x1="8" y1="23" x2="16" y2="23"/>
+                            </svg>
+                        </button>
+                        <div class="pw-mic-meta">
+                            <p class="pw-mic-status" id="pwMicStatus" aria-live="polite">Klik op de microfoon om hardop te oefenen</p>
+                            <p class="pw-mic-notice hidden" id="pwMicNotice" aria-live="polite"></p>
+                        </div>
+                    </div>
+
+                    <div class="pw-transcript-box hidden" id="pwTranscriptBox" aria-live="polite">
+                        <span class="pw-transcript-label">Herkende woorden (indicatief — geen uitspraakbeoordeling):</span>
+                        <span class="pw-transcript-text" id="pwTranscriptText"></span>
+                    </div>
+
+                    <div class="pw-attempt-audio-wrap hidden" id="pwAttemptAudioWrap">
+                        <label for="pwAttemptAudio" class="pw-audio-label">🎧 Jouw opname:</label>
+                        <audio id="pwAttemptAudio" controls preload="metadata"></audio>
+                    </div>
+
+                    <!-- 2. Typed Guess -->
+                    <form class="pw-typed-form" id="pwTypedForm">
+                        <label for="pwTypedInput" class="pw-typed-label">Of typ je poging in het Nederlands:</label>
+                        <div class="pw-typed-row">
+                            <input type="text" id="pwTypedInput" class="pw-typed-input" autocomplete="off" spellcheck="false" placeholder="bijv. de tafel" />
+                            <button type="submit" id="pwSubmitTypedBtn" class="btn btn-secondary">Bevestig poging</button>
+                        </div>
+                        <p class="pw-typed-submitted hidden" id="pwTypedSubmittedNote" aria-live="polite"></p>
+                    </form>
+
+                    <!-- 3. Explicit Aloud Fallback + Reveal Gate -->
+                    <div class="pw-action-gate">
+                        <button type="button" id="pwTriedAloudBtn" class="btn btn-secondary pw-aloud-btn" aria-pressed="false">
+                            🗣️ Ik heb het hardop geprobeerd
+                        </button>
+                        <button type="button" id="pwRevealBtn" class="btn btn-primary btn-large pw-reveal-btn" disabled>
+                            👁️ Toon antwoord
+                        </button>
+                    </div>
+                    <p class="pw-reveal-hint" id="pwRevealHint">
+                        Neem eerst op, dien een getypt antwoord in, of klik op &lsquo;Ik heb het hardop geprobeerd&rsquo; om het antwoord te bekijken.
+                    </p>
+                </div>
+
+                <!-- Post-Reveal Answer & Comparison Panel -->
+                <div class="pw-reveal-panel hidden" id="pwRevealPanel" aria-live="polite">
+                    <div class="pw-answer-header">
+                        <div>
+                            <h3 class="pw-dutch-word" id="pwDutchWord"></h3>
+                            <p class="pw-english-word" id="pwEnglishWord"></p>
+                        </div>
+                        <div class="pw-model-audio-controls">
+                            <button type="button" id="pwSpeakNormalBtn" class="btn btn-secondary pw-speak-btn" title="Luister op normale snelheid">
+                                🔊 Normaal (1.0&times;)
+                            </button>
+                            <button type="button" id="pwSpeakSlowBtn" class="btn btn-secondary pw-speak-btn" title="Luister langzaam">
+                                🐢 Langzaam (0.75&times;)
+                            </button>
+                            <button type="button" id="pwSpeakExampleBtn" class="btn btn-secondary pw-speak-btn" title="Luister naar de voorbeeldzin">
+                                💬 Voorbeeldzin
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="pw-voice-warning hidden" id="pwVoiceWarning" role="status" aria-live="polite"></p>
+                    <p class="pw-guess-comparison hidden" id="pwGuessComparison"></p>
+
+                    <div class="pw-example-box">
+                        <span class="pw-detail-label">Voorbeeldzin:</span>
+                        <p class="pw-example-nl" id="pwExampleNL"></p>
+                    </div>
+
+                    <div class="pw-tip-box hidden" id="pwPronunciationTipWrap">
+                        <span class="pw-detail-label">Uitspraaktip:</span>
+                        <p class="pw-pronunciation-tip" id="pwPronunciationTip"></p>
+                    </div>
+
+                    <div class="pw-comparison-audio hidden" id="pwComparisonAudioWrap">
+                        <label for="pwRevealRecordingPlayer" class="pw-audio-label">🎧 Vergelijk met jouw eigen opname:</label>
+                        <audio id="pwRevealRecordingPlayer" controls preload="metadata"></audio>
+                    </div>
+
+                    <p class="pw-transcript-disclaimer hidden" id="pwRevealTranscriptNote"></p>
+                    <p class="pw-source-info hidden" id="pwSourceInfo"></p>
+
+                    <div class="pw-reveal-actions">
+                        <button type="button" id="pwRetryCardBtn" class="btn btn-secondary">
+                            🔁 Probeer dit woord opnieuw
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigation Footer -->
+                <div class="pw-nav-footer">
+                    <button type="button" id="pwPrevBtn" class="btn btn-secondary">← Vorige</button>
+                    <button type="button" id="pwNextBtn" class="btn btn-primary">Volgende →</button>
+                </div>
+
+                <!-- Session Complete Banner -->
+                <div class="pw-session-complete hidden" id="pwSessionCompleteBanner">
+                    <p>🎉 Alle kaarten in deze sessie geoefend!</p>
+                    <button type="button" id="pwRestartSessionBtn" class="btn btn-primary">🔄 Nieuwe geschudde sessie starten</button>
                 </div>
             </div>
         </section>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="176" width="312" height="60" fill="#cbd5e1"/>
+    <!-- Embedded cobblestone street & dual tram rails -->
+    <line x1="4" y1="176" x2="316" y2="176" stroke="#475569" stroke-width="4"/>
+    <line x1="4" y1="184" x2="316" y2="184" stroke="#64748b" stroke-width="3"/>
+    <!-- Overhead tram wire & pantograph -->
+    <line x1="4" y1="30" x2="316" y2="30" stroke="#475569" stroke-width="2.5"/>
+    <path d="M144 74 L164 52 L144 30 M134 30 L154 30" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+    <!-- Sleek city tram (red & white) -->
+    <path d="M40 74 L264 74 C282 74, 290 100, 290 128 L290 162 C290 168, 284 172, 276 172 L40 172 C32 172, 28 166, 28 158 L28 90 C28 80, 32 74, 40 74 Z"
+          fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+    <!-- Red lower skirt & roof band -->
+    <rect x="28" y="136" width="262" height="24" fill="#dc2626"/>
+    <rect x="40" y="74" width="224" height="10" fill="#dc2626"/>
+    <!-- Articulation accordion joint -->
+    <rect x="148" y="74" width="16" height="98" fill="#475569"/>
+    <line x1="152" y1="74" x2="152" y2="172" stroke="#1e293b" stroke-width="2"/>
+    <line x1="160" y1="74" x2="160" y2="172" stroke="#1e293b" stroke-width="2"/>
+    <!-- Large tram windows -->
+    <rect x="42" y="90" width="44" height="40" rx="4" fill="#7dd3fc" stroke="#334155" stroke-width="2"/>
+    <rect x="94" y="90" width="44" height="40" rx="4" fill="#7dd3fc" stroke="#334155" stroke-width="2"/>
+    <rect x="174" y="90" width="44" height="40" rx="4" fill="#7dd3fc" stroke="#334155" stroke-width="2"/>
+    <path d="M226 90 L272 90 C280 98, 284 114, 284 130 L226 130 Z" fill="#38bdf8" stroke="#334155" stroke-width="2"/>
+    <!-- Small steel tram wheels under skirt -->
+    <circle cx="66" cy="170" r="8" fill="#1e293b"/><circle cx="118" cy="170" r="8" fill="#1e293b"/>
+    <circle cx="196" cy="170" r="8" fill="#1e293b"/><circle cx="248" cy="170" r="8" fill="#1e293b"/>
+    <circle cx="282" cy="148" r="5" fill="#fef08a"/>
+    
+  </g>
+</svg>

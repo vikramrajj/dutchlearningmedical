@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="186" width="312" height="50" fill="#e2e8f0"/>
+    <ellipse cx="160" cy="202" rx="84" ry="10" fill="#94a3b8" opacity="0.4"/>
+    <!-- Base unit -->
+    <rect x="86" y="148" width="148" height="46" rx="10" fill="#334155" stroke="#1e293b" stroke-width="2.5"/>
+    <!-- Digital screen on base -->
+    <rect x="108" y="160" width="66" height="22" rx="4" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+    <text x="116" y="176" font-family="monospace" font-size="14" font-weight="700" fill="#14532d">0.50</text>
+    <!-- Buttons -->
+    <circle cx="192" cy="171" r="6" fill="#38bdf8"/>
+    <circle cx="212" cy="171" r="6" fill="#f97316"/>
+    <!-- Center neck & hanging/standing stainless pan -->
+    <rect x="148" y="122" width="24" height="28" fill="#94a3b8"/>
+    <!-- Weighing plate -->
+    <path d="M72 112 L248 112 L232 126 L88 126 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="68" y="106" width="184" height="8" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+    <!-- Upright pole & dial display above -->
+    <rect x="206" y="42" width="10" height="108" fill="#64748b"/>
+    <circle cx="211" cy="58" r="32" fill="#ffffff" stroke="#334155" stroke-width="4"/>
+    <circle cx="211" cy="58" r="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="211" y1="36" x2="211" y2="42" stroke="#334155" stroke-width="2"/>
+    <line x1="233" y1="58" x2="227" y2="58" stroke="#334155" stroke-width="2"/>
+    <line x1="189" y1="58" x2="195" y2="58" stroke="#334155" stroke-width="2"/>
+    <line x1="211" y1="58" x2="225" y2="45" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="211" cy="58" r="4" fill="#1e293b"/>
+    
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="188" width="312" height="48" fill="#e2e8f0"/>
+    <ellipse cx="160" cy="202" rx="68" ry="9" fill="#94a3b8" opacity="0.38"/>
+    <!-- Shoulder straps peeking on sides -->
+    <path d="M108 82 C82 96, 82 158, 102 184" fill="none" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M212 82 C238 96, 238 158, 218 184" fill="none" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>
+    <!-- Top carry loop -->
+    <path d="M142 54 C142 36, 178 36, 178 54" fill="none" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+    <!-- Main backpack body -->
+    <path d="M104 94 C104 58, 216 58, 216 94 L222 184 C222 194, 212 198, 200 198 L120 198 C108 198, 98 194, 98 184 Z"
+          fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+    <!-- Top zipper arc -->
+    <path d="M116 90 C130 74, 190 74, 204 90" fill="none" stroke="#dcfce7" stroke-width="3" stroke-dasharray="5 3"/>
+    <!-- Front pocket -->
+    <rect x="118" y="128" width="84" height="54" rx="10" fill="#15803d" stroke="#14532d" stroke-width="2.5"/>
+    <line x1="128" y1="142" x2="192" y2="142" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+    <rect x="156" y="142" width="8" height="10" rx="2" fill="#facc15"/>
+    
+  </g>
+</svg>

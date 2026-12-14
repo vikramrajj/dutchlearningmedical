@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="186" width="312" height="50" fill="#fef3c7"/>
+    <ellipse cx="160" cy="194" rx="84" ry="12" fill="#92400e" opacity="0.28"/>
+    <!-- Organic lumpy potato -->
+    <path d="M84 128 C78 96, 114 74, 158 78 C206 82, 242 98, 242 134 C242 168, 204 188, 156 184 C110 180, 90 160, 84 128 Z"
+          fill="#d6b47c" stroke="#92400e" stroke-width="3"/>
+    <!-- Shading & potato eyes/dimples -->
+    <path d="M108 102 Q158 88, 212 104" fill="none" stroke="#f3e1ba" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+    <circle cx="122" cy="134" r="3.5" fill="#78350f" opacity="0.65"/>
+    <circle cx="158" cy="118" r="3" fill="#78350f" opacity="0.65"/>
+    <circle cx="192" cy="148" r="3.5" fill="#78350f" opacity="0.65"/>
+    <circle cx="212" cy="126" r="2.5" fill="#78350f" opacity="0.65"/>
+    <path d="M140 156 Q146 160, 152 156" fill="none" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+    
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff1f2"/>
+      <stop offset="100%" stop-color="#ffe4e6"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="188" width="312" height="48" fill="#ffe4e6"/>
+    <ellipse cx="160" cy="204" rx="52" ry="9" fill="#be123c" opacity="0.28"/>
+    <!-- Strawberry body -->
+    <path d="M160 72 C112 72, 92 104, 104 140 C116 176, 144 202, 160 202 C176 202, 204 176, 216 140 C228 104, 208 72, 160 72 Z"
+          fill="#e11d48" stroke="#9f1239" stroke-width="3"/>
+    <!-- Green leafy crown -->
+    <path d="M114 78 C126 60, 144 64, 160 70 C176 64, 194 60, 206 78 C192 84, 180 78, 174 88 C166 78, 154 78, 146 88 C140 78, 128 84, 114 78 Z"
+          fill="#16a34a" stroke="#14532d" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M160 66 L160 44" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+    <!-- Seeds -->
+    <g fill="#fef08a">
+      <ellipse cx="132" cy="108" rx="2.5" ry="4"/><ellipse cx="160" cy="104" rx="2.5" ry="4"/><ellipse cx="188" cy="108" rx="2.5" ry="4"/>
+      <ellipse cx="120" cy="132" rx="2.5" ry="4"/><ellipse cx="146" cy="128" rx="2.5" ry="4"/><ellipse cx="174" cy="128" rx="2.5" ry="4"/><ellipse cx="200" cy="132" rx="2.5" ry="4"/>
+      <ellipse cx="134" cy="156" rx="2.5" ry="4"/><ellipse cx="160" cy="154" rx="2.5" ry="4"/><ellipse cx="186" cy="156" rx="2.5" ry="4"/>
+      <ellipse cx="148" cy="178" rx="2.5" ry="4"/><ellipse cx="172" cy="178" rx="2.5" ry="4"/>
+    </g>
+    
+  </g>
+</svg>

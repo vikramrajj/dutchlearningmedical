@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <!-- Sky & river water -->
+    <rect x="4" y="4" width="312" height="162" fill="#e0f2fe"/>
+    <rect x="4" y="160" width="312" height="76" fill="#0284c7"/>
+    <!-- Distant bank -->
+    <rect x="4" y="150" width="312" height="14" fill="#86efac"/>
+    <!-- Ferry superstructure & wheelhouse -->
+    <rect x="96" y="84" width="128" height="36" rx="4" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2.5"/>
+    <rect x="132" y="56" width="56" height="30" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+    <rect x="140" y="64" width="40" height="14" rx="2" fill="#38bdf8"/>
+    <!-- Passenger cabin windows -->
+    <rect x="108" y="94" width="22" height="16" rx="2" fill="#38bdf8"/>
+    <rect x="138" y="94" width="22" height="16" rx="2" fill="#38bdf8"/>
+    <rect x="168" y="94" width="22" height="16" rx="2" fill="#38bdf8"/>
+    <rect x="198" y="94" width="16" height="16" rx="2" fill="#38bdf8"/>
+    <!-- Ferry hull & loading ramps -->
+    <polygon points="44,132 276,132 254,168 66,168" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="44,132 28,120 34,116 54,132" fill="#f97316"/>
+    <polygon points="276,132 292,120 286,116 266,132" fill="#f97316"/>
+    <rect x="64" y="122" width="192" height="10" fill="#cbd5e1"/>
+    <!-- Water waves -->
+    <path d="M24 176 Q48 168, 72 176 T120 176 T168 176 T216 176 T264 176 T298 176" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+    <path d="M44 198 Q74 190, 104 198 T164 198 T224 198 T284 198" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+    
+  </g>
+</svg>

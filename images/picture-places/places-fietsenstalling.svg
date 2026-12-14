@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="312" height="232" rx="16"/>
+    </clipPath>
+    
+  </defs>
+  <rect x="4" y="4" width="312" height="232" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="4" y="178" width="312" height="58" fill="#cbd5e1"/>
+    <!-- Curved translucent shelter roof & steel columns -->
+    <path d="M32 66 Q160 38, 288 66 L288 80 Q160 52, 32 80 Z" fill="#0284c7" stroke="#1e3a8a" stroke-width="2.5"/>
+    <rect x="46" y="76" width="10" height="114" fill="#334155"/>
+    <rect x="264" y="76" width="10" height="114" fill="#334155"/>
+    <!-- Horizontal rack rail -->
+    <rect x="66" y="182" width="188" height="8" rx="3" fill="#64748b"/>
+    <!-- Wheel stand hoops -->
+    <g fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round">
+      <path d="M78 184 L78 156 A10 10 0 0 1 98 156 L98 184"/>
+      <path d="M150 184 L150 156 A10 10 0 0 1 170 156 L170 184"/>
+      <path d="M222 184 L222 156 A10 10 0 0 1 242 156 L242 184"/>
+    </g>
+    <!-- Two clear parked bicycles -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="88" cy="162" r="20" fill="none" stroke="#0f172a" stroke-width="4"/>
+      <circle cx="136" cy="162" r="20" fill="none" stroke="#0f172a" stroke-width="4"/>
+      <path d="M88 162 L112 162 L128 136 L100 136 Z" fill="none" stroke="#dc2626" stroke-width="4"/>
+      <line x1="136" y1="162" x2="124" y2="128" stroke="#dc2626" stroke-width="4"/>
+      <circle cx="192" cy="162" r="20" fill="none" stroke="#0f172a" stroke-width="4"/>
+      <circle cx="236" cy="162" r="20" fill="none" stroke="#0f172a" stroke-width="4"/>
+      <path d="M192 162 L214 162 L228 136 L202 136 Z" fill="none" stroke="#16a34a" stroke-width="4"/>
+      <line x1="236" y1="162" x2="224" y2="128" stroke="#16a34a" stroke-width="4"/>
+    </g>
+    
+  </g>
+</svg>
