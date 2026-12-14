@@ -1,0 +1,1 @@
+These 60 unmodified color illustrations are by [OpenMoji](https://openmoji.org/), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Filenames correspond to the original Unicode code points in the [OpenMoji color SVG collection](https://github.com/hfg-gmuend/openmoji/tree/master/color/svg).

@@ -716,6 +716,23 @@ function stopStreamTracks(stream) {
     }
 }
 
+// Display word parts for slow repetition. Keep single-syllable nouns together.
+const practiceParts = new Map(`
+ta-fel vloer-kleed gor-dijn te-le-vi-sie schil-de-rij kus-sen de-ken bu-reau boe-ken-kast wek-ker kleer-han-ger lap-top koel-kast for-nuis mag-ne-tron brood-roos-ter wa-ter-ko-ker kof-fie-zet-ap-pa-raat koe-ken-pan snij-plank kop-je le-pel thee-pot toi-let spie-gel hand-doek tan-den-bor-stel tand-pas-ta toi-let-pa-pier was-ma-chi-ne stof-zui-ger be-zem em-mer prul-len-bak strijk-ij-zer sleu-tel pa-ra-plu
+win-kel-wa-gen win-kel-mand-je bood-schap-pen-tas kas-sa zelf-scan-kas-sa pin-pas kas-sa-bon prijs-kaart-je weeg-schaal bood-schap-pen-lijst bo-ter yog-hurt kof-fie ap-pel ba-naan si-naas-ap-pel aard-bei to-maat kom-kom-mer wor-tel aard-ap-pel pa-pri-ka me-tro veer-pont trein-kaart-je kaart-au-to-maat kof-fer rug-zak sta-ti-on per-ron bus-hal-te poort-je in-check-paal lo-ket rol-trap wacht-ruim-te fiet-sen-stal-ling ver-trek-bord dienst-re-ge-ling uit-gang stop-licht
+hand-schoe-nen sok-ken sport-schoen zon-ne-bril hor-lo-ge hand-tas te-le-foon ca-me-ra ra-di-o kop-te-le-foon prin-ter toet-sen-bord pa-per-clip pot-lood li-ni-aal en-ve-lop ka-len-der drui-ven wa-ter-me-loen ker-sen per-zik ci-troen a-na-nas ki-wi a-vo-ca-do au-ber-gi-ne broc-co-li ma-ïs knof-look pad-den-stoel pin-da crois-sant ho-ning cho-co-la-de koek-je au-to ta-xi scoo-ter vracht-wa-gen vlieg-tuig he-li-kop-ter snel-weg ben-zi-ne-pomp
+`.trim().split(/\s+/).map(parts => [parts.replaceAll('-', ''), parts.replaceAll('-', ' · ')]));
+practiceParts.set('ov-chipkaart', 'O · V · chip · kaart');
+practiceParts.set('t-shirt', 'T · shirt');
+
+export function spokenWordFeedback(transcript, item) {
+    const result = evaluateTypedGuess(transcript, item);
+    if (result.matched) return 'Word recognized: ' + transcript;
+    const noun = stripDutchArticle(item.dutch.toLowerCase());
+    return 'Heard “' + transcript + '”. Practise: ' + item.dutch.split(' ')[0] + ' · ' +
+        (practiceParts.get(noun) || noun) + '. Listen slowly, then try again.';
+}
+
 export class PictureWordsController {
     constructor(options = {}) {
         this.doc = options.document || (typeof document !== 'undefined' ? document : null);
@@ -782,6 +799,7 @@ export class PictureWordsController {
         const get = (id) => this.doc.getElementById(id);
         this.els = {
             section: get('pictureWordsSection'),
+            hint: get('pwHint'), say: get('pwSay'), heard: get('pwHeard'),
             domainFilters: get('pwDomainFilters'),
             cardCounter: get('pwCardCounter'),
             practicedCounter: get('pwPracticedCounter'),
@@ -853,6 +871,7 @@ export class PictureWordsController {
             this.render();
         });
 
+        els.say?.addEventListener('click', () => this.checkSpokenWord());
         els.micBtn?.addEventListener('click', () => this.toggleRecording());
 
         els.typedInput?.addEventListener('input', (event) => {
@@ -1044,6 +1063,49 @@ export class PictureWordsController {
     // ============================================================
     //  MEDIA RECORDING & OPTIONAL SPEECH RECOGNITION (NL-NL)
     // ============================================================
+
+    checkSpokenWord() {
+        const item = this.state.getCurrentItem();
+        const { heard, say } = this.els;
+        if (!item || !heard || !say) return;
+        if (!this.SpeechRecognitionCtor) {
+            heard.textContent = 'Speech checking is unavailable in this browser. Reveal the word to practise.';
+            return;
+        }
+        if (this.wordListener) return;
+        this.cancelSpeechSynthesis();
+        const listener = new this.SpeechRecognitionCtor();
+        this.wordListener = listener;
+        listener.lang = 'nl-NL';
+        listener.onresult = event => {
+            if (this.wordListener !== listener) return;
+            const transcript = event.results[0][0].transcript.trim();
+            this.handleReveal();
+            heard.textContent = spokenWordFeedback(transcript, item);
+        };
+        listener.onerror = event => {
+            if (this.wordListener !== listener) return;
+            heard.textContent = event.error === 'not-allowed'
+                ? 'Allow microphone access to check a spoken word.'
+                : 'No clear result. Try saying the word again.';
+        };
+        listener.onend = () => {
+            if (this.wordListener !== listener) return;
+            this.wordListener = null;
+            say.disabled = false;
+            say.textContent = 'Try again';
+            if (heard.textContent === 'Listening…') heard.textContent = 'No word heard. Try again.';
+        };
+        try {
+            say.disabled = true;
+            heard.textContent = 'Listening…';
+            listener.start();
+        } catch {
+            this.wordListener = null;
+            say.disabled = false;
+            heard.textContent = 'Could not start the microphone. Try again.';
+        }
+    }
 
     toggleRecording() {
         if (this.isRecording || this.recordingPending) {
@@ -1330,6 +1392,11 @@ export class PictureWordsController {
     }
 
     cleanupMedia() {
+        const listener = this.wordListener;
+        this.wordListener = null;
+        if (listener) listener.abort();
+        if (this.els.say) { this.els.say.disabled = false; this.els.say.textContent = 'Say the word'; }
+        if (this.els.heard) this.els.heard.textContent = '';
         this.mediaGeneration += 1;
         this.recordingPending = false;
         this.isRecording = false;
@@ -1560,6 +1627,7 @@ export class PictureWordsController {
         els.emptyState?.classList.add('hidden');
         els.card?.classList.remove('hidden');
 
+        if (els.hint) els.hint.textContent = this.state.getCurrentItem().english;
         // Pre-reveal visible metadata (category + image only)
         if (els.categoryBadge) {
             els.categoryBadge.textContent = snapshot.card.domainLabel;

@@ -458,7 +458,7 @@ test('Shipped picture vocabulary loads completely with existing safe image asset
     const { pictureHouseholdWords } = await import('../scripts/pictureHouseholdData.js');
     const { picturePlacesWords } = await import('../scripts/picturePlacesData.js');
     const rows = [...pictureHouseholdWords, ...picturePlacesWords];
-    assert.equal(rows.length, 122);
+    assert.equal(rows.length, 182);
     assert.equal(new Set(rows.map(row => row.id)).size, rows.length);
     for (const row of rows) {
         assert.match(row.dutch, /^(de|het) /);
@@ -470,6 +470,13 @@ test('Shipped picture vocabulary loads completely with existing safe image asset
         assert.ok(row.exampleNL && row.pronunciationTip && row.sourceUrls.length, row.id);
     }
     const loaded = await loadPictureWordsBank();
-    assert.equal(loaded.words.length, 122);
+    assert.equal(loaded.words.length, 182);
     assert.equal(loaded.missingSources.length, 0);
+});
+
+test('Spoken guesses accept a known name and give the relevant word parts on a mismatch', async () => {
+    const { spokenWordFeedback } = await import('../scripts/pictureWords.js');
+    const item = { dutch: 'de watermeloen', acceptedAnswers: ['watermeloen'] };
+    assert.match(spokenWordFeedback('Watermeloen.', item), /Word recognized/);
+    assert.match(spokenWordFeedback('citroen', item), /Heard “citroen”.*wa · ter · me · loen/);
 });

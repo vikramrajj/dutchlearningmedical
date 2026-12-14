@@ -1,5 +1,8 @@
 // Original supermarket and transport vocabulary. Research: plans/picture-places-research.md
+import { extraWords } from './pictureExtraData.js';
+
 export const picturePlacesWords = [
+  ...extraWords,
   {
     "id": "places-winkelwagen",
     "domain": "supermarket",
