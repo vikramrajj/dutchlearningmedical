@@ -3,8 +3,11 @@ import { extraWords } from './pictureExtraData.js';
 
 import { scenarioWords } from './pictureScenarioData.js';
 
+import { colourAnimalWords } from './pictureColourAnimalData.js';
+
 export const picturePlacesWords = [
   ...extraWords,
+  ...colourAnimalWords,
   ...scenarioWords,
   {
     "id": "places-winkelwagen",

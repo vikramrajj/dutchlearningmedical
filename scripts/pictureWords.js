@@ -14,10 +14,14 @@ export const PICTURE_WORDS_DOMAINS = [
     { id: 'doctor', label: 'Bij de huisarts', shortLabel: 'Bij de huisarts', en: 'Doctor visit' },
     { id: 'office', label: 'Op kantoor', shortLabel: 'Op kantoor', en: 'Office' },
     { id: 'weather', label: 'Het weer', shortLabel: 'Het weer', en: 'Weather' },
-    { id: 'leisure', label: 'Vrije tijd', shortLabel: 'Vrije tijd', en: 'Leisure' }
+    { id: 'leisure', label: 'Vrije tijd', shortLabel: 'Vrije tijd', en: 'Leisure' },
+    { id: 'colours', label: 'Kleuren', shortLabel: 'Kleuren', en: 'Colours' },
+    { id: 'animals', label: 'Dieren', shortLabel: 'Dieren', en: 'Animals' }
 ];
 
 const scenarioPrompts = {
+    colours: 'Welke kleur vindt u mooi?',
+    animals: 'Wat kunt u over dit dier vertellen?',
     doctor: 'U bent bij de huisarts. Wat vertelt u over dit lichaamsdeel?',
     office: 'U praat met een collega. Hoe gebruikt u dit woord in het gesprek?',
     weather: 'U maakt plannen voor vandaag. Wat zegt u over het weer?',
@@ -728,6 +732,7 @@ const practiceParts = new Map(`
 ta-fel vloer-kleed gor-dijn te-le-vi-sie schil-de-rij kus-sen de-ken bu-reau boe-ken-kast wek-ker kleer-han-ger lap-top koel-kast for-nuis mag-ne-tron brood-roos-ter wa-ter-ko-ker kof-fie-zet-ap-pa-raat koe-ken-pan snij-plank kop-je le-pel thee-pot toi-let spie-gel hand-doek tan-den-bor-stel tand-pas-ta toi-let-pa-pier was-ma-chi-ne stof-zui-ger be-zem em-mer prul-len-bak strijk-ij-zer sleu-tel pa-ra-plu
 win-kel-wa-gen win-kel-mand-je bood-schap-pen-tas kas-sa zelf-scan-kas-sa pin-pas kas-sa-bon prijs-kaart-je weeg-schaal bood-schap-pen-lijst bo-ter yog-hurt kof-fie ap-pel ba-naan si-naas-ap-pel aard-bei to-maat kom-kom-mer wor-tel aard-ap-pel pa-pri-ka me-tro veer-pont trein-kaart-je kaart-au-to-maat kof-fer rug-zak sta-ti-on per-ron bus-hal-te poort-je in-check-paal lo-ket rol-trap wacht-ruim-te fiet-sen-stal-ling ver-trek-bord dienst-re-ge-ling uit-gang stop-licht
 schou-der el-le-boog lon-gen af-spraak no-ti-tie col-le-ga's gra-fiek ta-ken-lijst be-richt te-le-foon-ge-sprek con-tract ar-chief-kast ak-te-tas prul-len-mand do-cu-ment wol-ken re-gen re-gen-boog tem-pe-ra-tuur voet-bal ten-nis-rac-ket gi-taar pi-a-no pa-let hen-gel toe-gangs-kaart-je dob-bel-steen
+o-ran-je ro-ze licht-blauw don-ker-blauw licht-groen don-ker-groen ko-nijn ham-ster vo-gel var-ken vlin-der kik-ker schild-pad o-li-fant gi-raf pin-gu-ïn dol-fijn
 hand-schoe-nen sok-ken sport-schoen zon-ne-bril hor-lo-ge hand-tas te-le-foon ca-me-ra ra-di-o kop-te-le-foon prin-ter toet-sen-bord pa-per-clip pot-lood li-ni-aal en-ve-lop ka-len-der drui-ven wa-ter-me-loen ker-sen per-zik ci-troen a-na-nas ki-wi a-vo-ca-do au-ber-gi-ne broc-co-li ma-ïs knof-look pad-den-stoel pin-da crois-sant ho-ning cho-co-la-de koek-je au-to ta-xi scoo-ter vracht-wa-gen vlieg-tuig he-li-kop-ter snel-weg ben-zi-ne-pomp
 `.trim().split(/\s+/).map(parts => [parts.replaceAll('-', ''), parts.replaceAll('-', ' · ')]));
 practiceParts.set('ov-chipkaart', 'O · V · chip · kaart');
@@ -737,7 +742,7 @@ export function spokenWordFeedback(transcript, item) {
     const result = evaluateTypedGuess(transcript, item);
     if (result.matched) return 'Word recognized: ' + transcript;
     const noun = stripDutchArticle(item.dutch.toLowerCase());
-    return 'Heard “' + transcript + '”. Practise: ' + item.dutch.split(' ')[0] + ' · ' +
+    return 'Heard “' + transcript + '”. Practise: ' + (/^(de|het) /i.test(item.dutch) ? item.dutch.split(' ')[0] + ' · ' : '') +
         (practiceParts.get(noun) || noun) + '. Listen slowly, then try again.';
 }
 
