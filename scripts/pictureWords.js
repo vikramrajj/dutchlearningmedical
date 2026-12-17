@@ -8,15 +8,15 @@ export const PICTURE_WORDS_STORAGE_KEY = 'pictureWordsProgressV1';
 
 export const PICTURE_WORDS_DOMAINS = [
     { id: 'all', label: 'Alle categorieën', shortLabel: 'Alle', en: 'All' },
+    { id: 'colours', label: 'Kleuren', shortLabel: 'Colours · Kleuren', en: 'Colours' },
+    { id: 'animals', label: 'Dieren', shortLabel: 'Animals · Dieren', en: 'Animals' },
     { id: 'household', label: 'Huis & Wonen', shortLabel: 'Huis & Wonen', en: 'Household' },
     { id: 'supermarket', label: 'Supermarkt', shortLabel: 'Supermarkt', en: 'Supermarket' },
     { id: 'transport', label: 'Vervoer', shortLabel: 'Vervoer', en: 'Transport' },
     { id: 'doctor', label: 'Bij de huisarts', shortLabel: 'Bij de huisarts', en: 'Doctor visit' },
     { id: 'office', label: 'Op kantoor', shortLabel: 'Op kantoor', en: 'Office' },
     { id: 'weather', label: 'Het weer', shortLabel: 'Het weer', en: 'Weather' },
-    { id: 'leisure', label: 'Vrije tijd', shortLabel: 'Vrije tijd', en: 'Leisure' },
-    { id: 'colours', label: 'Kleuren', shortLabel: 'Kleuren', en: 'Colours' },
-    { id: 'animals', label: 'Dieren', shortLabel: 'Dieren', en: 'Animals' }
+    { id: 'leisure', label: 'Vrije tijd', shortLabel: 'Vrije tijd', en: 'Leisure' }
 ];
 
 const scenarioPrompts = {
@@ -870,6 +870,15 @@ export class PictureWordsController {
         const { els } = this;
 
         if (els.domainFilters) {
+            const buttons = PICTURE_WORDS_DOMAINS.map(domain => {
+                const button = this.doc.createElement('button');
+                button.type = 'button';
+                button.className = 'pw-filter-btn';
+                button.dataset.pwDomain = domain.id;
+                button.textContent = domain.shortLabel;
+                return button;
+            });
+            els.domainFilters.replaceChildren(...buttons);
             els.domainFilters.addEventListener('click', (event) => {
                 const btn = event.target?.closest?.('[data-pw-domain]');
                 if (!btn) return;

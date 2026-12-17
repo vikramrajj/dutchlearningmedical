@@ -62,6 +62,7 @@ function createMemoryStorage({ throwOnWrite = false, initial = {} } = {}) {
 function createFakeDom() {
     const elements = new Map();
     const makeEl = (id) => {
+        let children = [];
         const listeners = new Map();
         const classSet = new Set();
         const attrs = new Map();
@@ -101,7 +102,8 @@ function createFakeDom() {
                 if (!listeners.has(ev)) listeners.set(ev, []);
                 listeners.get(ev).push(fn);
             },
-            querySelectorAll: () => [],
+            replaceChildren: (...nodes) => { children = nodes; },
+            querySelectorAll: () => children,
             focus: () => {}
         };
     };
@@ -124,6 +126,7 @@ function createFakeDom() {
         elements.set(id, makeEl(id));
     }
     return {
+        createElement: makeEl,
         getElementById: (id) => elements.get(id) || null,
         _elements: elements
     };
